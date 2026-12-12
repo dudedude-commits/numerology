@@ -284,3 +284,5 @@ button { cursor: pointer; }
 .fc-more > summary::after { content: ' ▾'; color: var(--mist-2); }
 .fc-more[open] > summary::after { content: ' ▴'; }
 @media print { .fc-more:not([open]) > *:not(summary) { display: block; } }
+.pdf-dl { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3, 12px) var(--s4, 16px); margin: var(--s5, 24px) 0; }
+.pdf-dl .form-note { margin: 0; max-width: 36ch; }
