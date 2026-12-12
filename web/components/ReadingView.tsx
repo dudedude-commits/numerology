@@ -4,13 +4,13 @@ import { report, toSky, deg } from '@/lib/engine'
 import { answerQuiz } from '@/lib/answer'
 import { toEngineInput } from '@/lib/validate'
 import type { OrderData } from '@/lib/orders'
-import { getDict, href, type Lang } from '@/i18n'
+import { getDict, href, INTL, type Lang } from '@/i18n'
 
 /** С октября прогноз строится на следующий год, чтобы окна не оказались в прошлом. */
 export function forecastYear() { const d = new Date(); return d.getMonth() >= 9 ? d.getFullYear() + 1 : d.getFullYear() }
 
 /** Страница ответа: карта-созвездие, главное, ответ на вопрос; без оплаты — только первый абзац и Kaspi QR. */
-export default function ReadingView({ data, paid, pay, sample = false, lang = 'ru' }: { data: OrderData; paid: boolean; pay?: { id: string; status: string }; sample?: boolean; lang?: Lang }) {
+export default function ReadingView({ data, paid, pay, paidAt, sample = false, lang = 'ru' }: { data: OrderData; paid: boolean; pay?: { id: string; status: string }; paidAt?: string; sample?: boolean; lang?: Lang }) {
   const T = getDict(lang), t = T.reading
   const r = report({ ...toEngineInput(data.input), forecastYear: forecastYear() }, lang)
   const sky = toSky(r.chart, lang)
@@ -35,6 +35,7 @@ export default function ReadingView({ data, paid, pay, sample = false, lang = 'r
         <Constellation sky={sky} lang={lang} label={t.skyOf(born)} />
         <div className="lift">
           {sample && <span className="sample-flag">{t.sampleFlag}</span>}
+          <p className="method-line">{t.methodLine}</p>
           <p className="who"><b>{i.fullName}</b> · {born}</p>
           <h1 className="display reading-h1">{t.h1(firstName)}</h1>
           <div className="big3">
@@ -72,6 +73,7 @@ export default function ReadingView({ data, paid, pay, sample = false, lang = 'r
         )}
         {paid && (
           <>
+            {!sample && paidAt && <p className="hint">{t.accessUntil(new Date(new Date(paidAt).getTime() + 365 * 864e5).toLocaleDateString(INTL[lang], { day: 'numeric', month: 'long', year: 'numeric' }))}</p>}
             <div className="basis">{t.basis}<ul>{ans.basis.map((b) => <li key={b}>{b}</li>)}</ul></div>
 
             <div className="sect">

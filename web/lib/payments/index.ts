@@ -44,15 +44,3 @@ export async function createInvoice(_order: Order, origin: string, lang: Lang = 
     note: t.noteTest,
   }
 }
-
-/** Уведомление владельцу о заявленной оплате (необязательно): TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID. */
-export async function notifyOwner(text: string) {
-  const token = process.env.TELEGRAM_BOT_TOKEN, chat = process.env.TELEGRAM_CHAT_ID
-  if (!token || !chat) return
-  try {
-    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ chat_id: chat, text, disable_web_page_preview: true }),
-    })
-  } catch { /* уведомление не должно ломать оплату */ }
-}

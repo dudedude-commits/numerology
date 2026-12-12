@@ -46,7 +46,7 @@ button { cursor: pointer; }
 
 /* слои: созвездие под дымом, текст над дымом */
 .smoke { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; mix-blend-mode: screen; display: block; }
-.smoke-fallback { background: url(/img/generated/smoke-1.webp) center / 60vmax repeat,  radial-gradient(80% 60% at 30% 100%, rgba(150, 90, 70, 0.25), transparent 70%), radial-gradient(60% 50% at 80% 10%, rgba(90, 60, 120, 0.3), transparent 70%); }
+.smoke-fallback { opacity: 0.18; background: url(/img/generated/smoke-1.webp) center / cover no-repeat,  radial-gradient(80% 60% at 30% 100%, rgba(150, 90, 70, 0.25), transparent 70%), radial-gradient(60% 50% at 80% 10%, rgba(90, 60, 120, 0.3), transparent 70%); }
 .lift { position: relative; z-index: 2; }
 .constellation { position: relative; z-index: 0; }
 .constellation canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -145,6 +145,7 @@ button { cursor: pointer; }
 /* ——— разбор ——— */
 .reading-top { position: relative; min-height: 94svh; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: var(--s6); align-items: center; padding: var(--s5) var(--pad); max-width: 1440px; margin: 0 auto; }
 .reading-top .constellation { aspect-ratio: 1; width: 100%; max-height: 86svh; }
+.method-line { margin: 0 0 var(--s3); font-size: 0.85rem; letter-spacing: 0.02em; color: var(--star); }
 .who { color: var(--mist-2); font-size: 0.95rem; margin: 0 0 var(--s4); }
 .who b { color: var(--mist); font-weight: 400; }
 .reading-h1 { font-size: clamp(2.2rem, 5vw, 4.4rem); margin: 0; overflow-wrap: anywhere; }

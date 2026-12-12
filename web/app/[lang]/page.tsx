@@ -53,6 +53,11 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           </dl>
         </section>
 
+        <section className="contents method" aria-labelledby="m-h" style={{ paddingTop: 0 }}>
+          <div><h2 id="m-h" className="section-h">{h.methodH}</h2></div>
+          <p className="lede" style={{ margin: 0 }}>{h.methodText}</p>
+        </section>
+
         <section className="contents" aria-labelledby="day-h" style={{ paddingTop: 0 }}>
           <div>
             <h2 id="day-h" className="section-h">{h.dayH}</h2>
