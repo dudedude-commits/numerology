@@ -192,6 +192,7 @@ button { cursor: pointer; }
 .pay-mob summary { cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 0.25em; margin-bottom: var(--s3); }
 .pay-keep { margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--line); color: var(--mist-2); font-size: 0.9rem; }
 .pay-keep p { margin: 0 0 var(--s2); }
+.pay-guarantee { color: var(--mist); }
 .pay-qr { width: 196px; aspect-ratio: 1; border-radius: 16px; background: #f4eef8; padding: 12px; display: grid; place-items: center; }
 .pay-qr svg, .pay-qr img { width: 100%; height: 100%; display: block; }
 .pay-qr .ph { width: 100%; height: 100%; border-radius: 6px; background: repeating-linear-gradient(45deg, #e4dcea 0 6px, #f4eef8 6px 12px); }

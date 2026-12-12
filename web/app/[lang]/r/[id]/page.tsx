@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation'
 import Smoke from '@/components/Smoke'
 import Bar from '@/components/Bar'
 import ReadingView from '@/components/ReadingView'
-import { getOrder } from '@/lib/orders'
+import { getOrder, updateOrder } from '@/lib/orders'
 import { getDict, toLang } from '@/i18n'
 
 export const dynamic = 'force-dynamic'
@@ -15,6 +15,8 @@ export default async function ReadingPage({ params }: { params: Promise<{ lang: 
   const p = await params, lang = toLang(p.lang)
   const o = await getOrder(p.id)
   if (!o) notFound()
+  // Первое открытие оплаченного разбора: от него зависит гарантия возврата (24 часа, если не открывали).
+  if (o.status === 'paid' && o.payment && !o.payment.openedAt) await updateOrder(o.id, (x) => ({ ...x, payment: x.payment && { ...x.payment, openedAt: x.payment.openedAt ?? new Date().toISOString() } }))
   return (
     <>
       <Smoke strength={0.85} />

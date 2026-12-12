@@ -86,6 +86,7 @@ export default function Pay({ id, initialStatus, lang = 'ru' }: { id: string; in
         {err && <p className="form-err" role="alert">{err}</p>}
 
         <div className="pay-keep">
+          <p className="pay-guarantee">{t.guarantee}</p>
           <p>{t.saveLink} <button type="button" className="linkish" onClick={copy}>{copied ? t.copied : t.copyLink}</button></p>
           {inv?.support && <p>{t.help} <a href={`https://wa.me/${inv.support}`} target="_blank" rel="noopener">{t.whatsapp}</a></p>}
         </div>

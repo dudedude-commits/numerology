@@ -32,7 +32,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
       <div>
         <h4>{o.input.fullName}<small>{ST[o.status]}</small></h4>
         <p className="num" style={{ margin: 0 }}>
-          {o.amountKzt.toLocaleString('ru-RU')} ₸ · заявлено {fmt(o.payment?.claimedAt)}{o.payment?.payerName ? ` · в Kaspi: ${o.payment.payerName}` : ''} · заказ {fmt(o.createdAt)}
+          {o.amountKzt.toLocaleString('ru-RU')} ₸ · заявлено {fmt(o.payment?.claimedAt)}{o.payment?.payerName ? ` · в Kaspi: ${o.payment.payerName}` : ''} · заказ {fmt(o.createdAt)}{o.status === 'paid' ? (o.payment?.openedAt ? ` · разбор открыт ${fmt(o.payment.openedAt)}` : ' · разбор ещё не открыт (возврат возможен 24 ч)') : ''}
         </p>
       </div>
       {o.status !== 'paid' && (

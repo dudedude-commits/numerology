@@ -24,7 +24,7 @@ export interface Order {
   amountKzt: number
   /** Язык, на котором оформлен заказ (страница разбора показывается на языке адреса) */
   lang?: import('@/i18n').Lang
-  payment?: { provider: string; externalId?: string; payUrl?: string; createdAt: string; paidAt?: string; claimedAt?: string; payerName?: string }
+  payment?: { provider: string; externalId?: string; payUrl?: string; createdAt: string; paidAt?: string; claimedAt?: string; payerName?: string; openedAt?: string }
 }
 
 const DIR = path.join(process.cwd(), '.data', 'orders')

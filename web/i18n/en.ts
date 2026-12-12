@@ -24,7 +24,7 @@ export const en: Dict = {
     contentsH: 'What the full reading reveals',
     methodH: 'The Speculum Caeli method: a mirror of the sky and numbers',
     methodText: 'In the Middle Ages, encyclopedias were called “mirrors”. The 13th-century treatise Speculum astronomiae, attributed to Albertus Magnus, weighed up what in the science of the stars could be trusted. Our method continues that line: a precise astronomical calculation of the chart, the classical rules of interpretation and the numerology of your name and date, brought together into one answer to your question. The same details always give the same reading.',
-    contentsNote: 'You will see your chart and the first lines of the answer for free, with no sign-up. The full reading opens after payment by Kaspi QR. The calculation is deterministic: the same details always give the same reading.',
+    contentsNote: 'You will see your chart and the first lines of the answer for free, with no sign-up. The full reading opens after payment by Kaspi QR. The calculation is deterministic: the same details always give the same reading. Money-back guarantee: a full refund on request within 24 hours if you have not opened the reading.',
     primerBtn: 'See a sample reading',
     contents: [
       ['An answer to what is on your mind', 'Built from your answers and your chart: the ruler of the relevant house, the planets in it, their strength and connections.'],
@@ -126,6 +126,7 @@ export const en: Dict = {
     recipient: (name: string) => `Recipient in Kaspi: ${name}`,
     saveLink: 'Save the link to this page: after payment, your reading remains available at this link for a year.',
     copyLink: 'Copy link', copied: 'Link copied',
+    guarantee: 'Money-back guarantee: if you have not opened the full reading within 24 hours of payment, we will refund you in full on request: just message us on WhatsApp.',
     help: 'A question about payment?', whatsapp: 'Message us on WhatsApp',
     night: 'If you paid late in the evening, the reading will open in the morning at this same link.',
     testPay: 'Make a test payment',
