@@ -32,6 +32,8 @@ export async function renderSlides(slides, outDir, { format = 'png' } = {}) {
   for (const [i, s] of slides.entries()) {
     await page.goto(TEMPLATE)
     const webgl = await page.evaluate((d) => window.render(d), s)
+    const over = await page.evaluate(() => { const m = document.querySelector('.s'); return m.scrollHeight - m.clientHeight })
+    if (over > 2) console.warn(`  ! слайд ${i + 1}: текст не помещается на ${over}px`)
     if (!webgl && i === 0) console.warn('WebGL недоступен — фон без дыма')
     const f = join(outDir, String(i + 1).padStart(2, '0') + (format === 'jpeg' ? '.jpg' : '.png'))
     await page.screenshot({ path: f, type: format, ...(format === 'jpeg' ? { quality: 92 } : {}) })
