@@ -22,7 +22,7 @@ export interface Order {
   answers: import('./quiz').QuizAnswers
   status: OrderStatus
   amountKzt: number
-  payment?: { provider: string; externalId?: string; payUrl?: string; createdAt: string; paidAt?: string }
+  payment?: { provider: string; externalId?: string; payUrl?: string; createdAt: string; paidAt?: string; claimedAt?: string; payerName?: string }
 }
 
 const DIR = path.join(process.cwd(), '.data', 'orders')
@@ -42,4 +42,12 @@ export async function updateOrder(id: string, patch: (o: Order) => Order) {
   const o = await getOrder(id)
   if (!o) return null
   return saveOrder(patch(o))
+}
+
+export async function listOrders(limit = 100): Promise<Order[]> {
+  try {
+    const files = (await fs.readdir(DIR)).filter((f) => f.endsWith('.json'))
+    const all = await Promise.all(files.map(async (f) => { try { return JSON.parse(await fs.readFile(path.join(DIR, f), 'utf8')) as Order } catch { return null } }))
+    return (all.filter(Boolean) as Order[]).sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, limit)
+  } catch { return [] }
 }

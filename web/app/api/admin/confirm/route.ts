@@ -1,14 +1,17 @@
 import { NextResponse } from 'next/server'
-import crypto from 'node:crypto'
 import { updateOrder } from '@/lib/orders'
+import { isAdmin } from '@/lib/admin'
 
-/** Ручное подтверждение оплаты владельцем (режим manual): /api/admin/confirm?id=...&token=ADMIN_TOKEN */
-export async function GET(req: Request) {
-  const u = new URL(req.url)
-  const token = process.env.ADMIN_TOKEN ?? ''
-  const given = u.searchParams.get('token') ?? ''
-  if (!token || given.length !== token.length || !crypto.timingSafeEqual(Buffer.from(given), Buffer.from(token))) return NextResponse.json({ error: 'Нет доступа' }, { status: 403 })
-  const o = await updateOrder(u.searchParams.get('id') ?? '', (x) => ({ ...x, status: 'paid', payment: { ...(x.payment ?? { provider: 'manual', createdAt: new Date().toISOString() }), paidAt: new Date().toISOString() } }))
+/** Владелец подтверждает (или отклоняет) оплату заказа. Форма со страницы /admin. */
+export async function POST(req: Request) {
+  const f = await req.formData()
+  const token = String(f.get('token') ?? '')
+  if (!isAdmin(token)) return NextResponse.json({ error: 'Нет доступа' }, { status: 403 })
+  const id = String(f.get('id') ?? ''), action = String(f.get('action') ?? 'confirm')
+  const now = new Date().toISOString()
+  const o = await updateOrder(id, (x) => action === 'reject'
+    ? { ...x, status: 'pending', payment: x.payment && { ...x.payment, claimedAt: undefined } }
+    : { ...x, status: 'paid', payment: { ...(x.payment ?? { provider: 'manual', createdAt: now }), paidAt: now } })
   if (!o) return NextResponse.json({ error: 'Заказ не найден' }, { status: 404 })
-  return NextResponse.json({ ok: true, id: o.id, status: o.status })
+  return NextResponse.redirect(new URL(`/admin?token=${encodeURIComponent(token)}`, req.url), 303)
 }

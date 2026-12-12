@@ -285,6 +285,8 @@ section { position: relative; }
 .pay-status.ok .dot { background: #9fc276; animation: none; }
 @keyframes pulse { 50% { opacity: 0.25; transform: scale(0.7); } }
 .pay-actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s4); }
+.payer { flex: 1 1 14rem; min-width: 0; padding: 0.7rem 1rem; border-radius: 999px; border: 1px solid var(--smoke); background: rgba(18, 13, 10, 0.5); color: var(--wax); }
+.payer:focus { outline: none; border-color: var(--flame); }
 .test-flag { display: inline-block; font-size: 0.78rem; color: var(--flame); border: 1px dashed rgba(243, 166, 80, 0.5); border-radius: 6px; padding: 0.1rem 0.45rem; margin-left: var(--s2); vertical-align: middle; }
 
 /* ——— Адаптив ——— */

@@ -8,6 +8,7 @@ export default function Pay({ id, initialStatus }: { id: string; initialStatus: 
   const [inv, setInv] = useState<Inv | null>(null)
   const [status, setStatus] = useState(initialStatus)
   const [err, setErr] = useState<string | null>(null)
+  const [payer, setPayer] = useState('')
 
   useEffect(() => {
     fetch(`/api/pay/${id}`, { method: 'POST' }).then(async (r) => {
@@ -28,7 +29,7 @@ export default function Pay({ id, initialStatus }: { id: string; initialStatus: 
   }, [id, status])
 
   const confirm = async () => {
-    const r = await fetch(`/api/pay/${id}/confirm`, { method: 'POST' }); const j = await r.json()
+    const r = await fetch(`/api/pay/${id}/confirm`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ payerName: payer }) }); const j = await r.json()
     if (!r.ok) return setErr(j.error); setStatus(j.status)
   }
 
@@ -43,7 +44,7 @@ export default function Pay({ id, initialStatus }: { id: string; initialStatus: 
         <ol>
           <li>Откройте приложение Kaspi.kz и нажмите «Kaspi QR».</li>
           <li>Наведите камеру на код слева.</li>
-          <li>Подтвердите оплату — ответ откроется здесь сам.</li>
+          <li>{inv?.mode === 'manual' ? `Введите ${(inv.amount).toLocaleString('ru-RU')} ₸, оплатите и вернитесь сюда.` : 'Подтвердите оплату — ответ откроется здесь сам.'}</li>
         </ol>
         {inv?.note && <p className="form-note" style={{ margin: '0 0 var(--s3)' }}>{inv.note}</p>}
         <div className={`pay-status ${status === 'paid' ? 'ok' : ''}`} role="status">
@@ -53,7 +54,13 @@ export default function Pay({ id, initialStatus }: { id: string; initialStatus: 
         <div className="pay-actions">
           {inv?.payUrl && <a className="ghost-btn" href={inv.payUrl} target="_blank" rel="noopener">Оплатить с этого телефона</a>}
           {inv?.mode === 'test' && <button className="ghost-btn" type="button" onClick={confirm}>Провести тестовую оплату</button>}
-          {inv?.mode === 'manual' && status !== 'awaiting_confirmation' && <button className="ghost-btn" type="button" onClick={confirm}>Я оплатил(а)</button>}
+          {inv?.mode === 'manual' && status !== 'awaiting_confirmation' && (
+            <>
+              <label className="vh" htmlFor="payer">Имя, как оно видно в Kaspi</label>
+              <input id="payer" className="payer" placeholder="Имя в Kaspi, например Анна К." value={payer} onChange={(e) => setPayer(e.target.value)} maxLength={60} />
+              <button className="thread-btn" type="button" onClick={confirm}>Я оплатил(а)</button>
+            </>
+          )}
         </div>
         {err && <p className="form-err" role="alert">{err}</p>}
       </div>
