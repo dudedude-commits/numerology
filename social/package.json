@@ -1,0 +1,15 @@
+{
+  "name": "@numerology/social",
+  "private": true,
+  "type": "module",
+  "description": "Instagram «Зеркало неба»: генерация слайдов (число и карта дня, статьи-карусели) и постановка в Postiz",
+  "scripts": {
+    "day": "node day.mjs",
+    "article": "node article.mjs",
+    "publish": "node publish.mjs"
+  },
+  "dependencies": {
+    "@fontsource/golos-text": "^5.1.0",
+    "@fontsource/unbounded": "^5.1.0"
+  }
+}
