@@ -9,7 +9,8 @@ import type { Lang } from '@/i18n'
 
 type El = 'fire' | 'earth' | 'air' | 'water'
 export interface AnswerText {
-  topics: Record<Topic, { title: string; about: string }>
+  topics: Record<Topic, { title: string; acc: string; about: string }>
+  noteLine(note: string, title: string): string
   houseTheme: Record<number, string>
   planetGift: Record<string, string>
   pyText: Record<number, string>
@@ -64,13 +65,13 @@ const dmy = (iso: string) => { const [, m, d] = iso.split('-').map(Number); retu
 const RU_MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']
 const ru: AnswerText = {
   topics: {
-    love: { title: 'любовь и отношения', about: 'о любви и отношениях' },
-    work: { title: 'работа и призвание', about: 'о работе и деле' },
-    money: { title: 'деньги и достаток', about: 'о деньгах' },
-    home: { title: 'дом и семья', about: 'о доме и семье' },
-    health: { title: 'силы и здоровье', about: 'о силах и самочувствии' },
-    travel: { title: 'дороги и перемены места', about: 'о дорогах и переменах' },
-    purpose: { title: 'путь и предназначение', about: 'о вашем пути' },
+    love: { title: 'любовь и отношения', acc: 'любовь и отношения', about: 'о любви и отношениях' },
+    work: { title: 'работа и призвание', acc: 'работу и призвание', about: 'о работе и деле' },
+    money: { title: 'деньги и достаток', acc: 'деньги и достаток', about: 'о деньгах' },
+    home: { title: 'дом и семья', acc: 'дом и семью', about: 'о доме и семье' },
+    health: { title: 'силы и здоровье', acc: 'силы и здоровье', about: 'о силах и самочувствии' },
+    travel: { title: 'дороги и перемены места', acc: 'дороги и перемены места', about: 'о дорогах и переменах' },
+    purpose: { title: 'путь и предназначение', acc: 'путь и предназначение', about: 'о вашем пути' },
   },
   houseTheme: {
     1: 'вами самими — характером, внешностью, первым впечатлением',
@@ -166,7 +167,8 @@ const ru: AnswerText = {
   goodWindows: (it) => ` Благоприятные окна: ${it.join(', ')}.`,
   hardWindows: (it) => ` Время проверок: ${it.join(', ')}; в эти недели лучше не рубить с плеча.`,
   quietYear: ' Медленные планеты в этом году эту тему почти не задевают: перемены зависят от ваших собственных шагов.',
-  window: (date, tr, natal, id) => `около ${date} (${tr} и ваш${id === 'moon' || id === 'venus' ? 'а' : id === 'sun' ? 'е' : ''} ${natal})`,
+  window: (date, tr, natal, id) => `около ${date} (${tr} и ваш${id === 'moon' || id === 'venus' || id === 'mc' ? 'а' : id === 'sun' ? 'е' : ''} ${natal})`,
+  noteLine: (note, title) => `Вы спросили своими словами: «${note}». Карта не отвечает «да» или «нет», зато показывает, на что в этом вопросе опереться и когда действовать. Мы читаем ваш вопрос через тему «${title}», которую вы выбрали первой, и всё ниже сказано именно про неё.`,
   basisYear: (y, py) => `Личный год ${y}: ${py}`,
   basisTransit: (date, tr, asp, natal) => `${date}: ${tr} ${asp} ${natal}`,
   closingStrong: (t) => `${t} — ваша сильная сторона, и судьба здесь скорее помогает, чем мешает.`,
@@ -182,13 +184,13 @@ const KK_MONTHS = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', '
 const kkList = (a: string[]) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} және ${a[a.length - 1]}`)
 const kk: AnswerText = {
   topics: {
-    love: { title: 'махаббат пен қарым-қатынас', about: 'махаббат пен қарым-қатынас' },
-    work: { title: 'жұмыс пен кәсіп', about: 'жұмыс пен іс' },
-    money: { title: 'ақша мен береке', about: 'ақша' },
-    home: { title: 'үй мен отбасы', about: 'үй мен отбасы' },
-    health: { title: 'күш-қуат пен денсаулық', about: 'күш-қуат пен көңіл-күй' },
-    travel: { title: 'жол мен қоныс өзгерту', about: 'жол мен өзгерістер' },
-    purpose: { title: 'өмір жолы мен мақсат', about: 'өз жолыңыз' },
+    love: { title: 'махаббат пен қарым-қатынас', acc: 'махаббат пен қарым-қатынас', about: 'махаббат пен қарым-қатынас' },
+    work: { title: 'жұмыс пен кәсіп', acc: 'жұмыс пен кәсіп', about: 'жұмыс пен іс' },
+    money: { title: 'ақша мен береке', acc: 'ақша мен береке', about: 'ақша' },
+    home: { title: 'үй мен отбасы', acc: 'үй мен отбасы', about: 'үй мен отбасы' },
+    health: { title: 'күш-қуат пен денсаулық', acc: 'күш-қуат пен денсаулық', about: 'күш-қуат пен көңіл-күй' },
+    travel: { title: 'жол мен қоныс өзгерту', acc: 'жол мен қоныс өзгерту', about: 'жол мен өзгерістер' },
+    purpose: { title: 'өмір жолы мен мақсат', acc: 'өмір жолы мен мақсат', about: 'өз жолыңыз' },
   },
   houseTheme: {
     1: 'өзіңізбен — мінезіңізбен, келбетіңізбен, алғашқы әсеріңізбен',
@@ -285,6 +287,7 @@ const kk: AnswerText = {
   hardWindows: (it) => ` Сынақ кезеңдері: ${it.join(', ')}; бұл апталарда асығыс шешім қабылдамаған жөн.`,
   quietYear: ' Баяу планеталар биыл бұл тақырыпқа дерлік әсер етпейді: өзгеріс өз қадамдарыңызға байланысты.',
   window: (date, tr, natal) => `${date} шамасында (${tr} және туған картаңыздағы ${natal})`,
+  noteLine: (note, title) => `Сіз өз сөзіңізбен сұрадыңыз: «${note}». Карта «иә» немесе «жоқ» деп жауап бермейді, бірақ бұл сұрақта неге сүйенуге және қашан әрекет етуге болатынын көрсетеді. Сұрағыңызды алдымен таңдаған «${title}» тақырыбы арқылы оқимыз, төмендегінің бәрі соған қатысты.`,
   basisYear: (y, py) => `${y} жылғы жеке жыл: ${py}`,
   basisTransit: (date, tr, asp, natal) => `${date}: ${tr} — ${natal}, ${asp}`,
   closingStrong: (t) => `${t} — сіздің мықты тұсыңыз, мұнда тағдыр кедергі жасаудан гөрі көмектеседі.`,
@@ -301,13 +304,13 @@ const enList = (a: string[]) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).j
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 const en: AnswerText = {
   topics: {
-    love: { title: 'love and relationships', about: 'love and relationships' },
-    work: { title: 'work and vocation', about: 'work and career' },
-    money: { title: 'money and prosperity', about: 'money' },
-    home: { title: 'home and family', about: 'home and family' },
-    health: { title: 'energy and health', about: 'your energy and wellbeing' },
-    travel: { title: 'journeys and changes of place', about: 'journeys and change' },
-    purpose: { title: 'path and purpose', about: 'your path in life' },
+    love: { title: 'love and relationships', acc: 'love and relationships', about: 'love and relationships' },
+    work: { title: 'work and vocation', acc: 'work and vocation', about: 'work and career' },
+    money: { title: 'money and prosperity', acc: 'money and prosperity', about: 'money' },
+    home: { title: 'home and family', acc: 'home and family', about: 'home and family' },
+    health: { title: 'energy and health', acc: 'energy and health', about: 'your energy and wellbeing' },
+    travel: { title: 'journeys and changes of place', acc: 'journeys and changes of place', about: 'journeys and change' },
+    purpose: { title: 'path and purpose', acc: 'path and purpose', about: 'your path in life' },
   },
   houseTheme: {
     1: 'you yourself: your character, looks and the first impression you make',
@@ -404,6 +407,7 @@ const en: AnswerText = {
   hardWindows: (it) => ` Times of testing: ${it.join(', ')}; in those weeks it is better not to act rashly.`,
   quietYear: ' The slow planets barely touch this theme this year: change depends on your own steps.',
   window: (date, tr, natal) => `around ${date} (${tr} and your natal ${natal})`,
+  noteLine: (note, title) => `You asked in your own words: “${note}”. A chart does not answer yes or no, but it shows what to lean on in this question and when to act. We read your question through the theme you chose first, ${title}, and everything below is about it.`,
   basisYear: (y, py) => `Personal year ${y}: ${py}`,
   basisTransit: (date, tr, asp, natal) => `${date}: ${tr} ${asp} ${natal}`,
   closingStrong: (t) => `${cap(t)} are your strong side, and fate here helps more than it hinders.`,

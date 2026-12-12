@@ -17,6 +17,12 @@ export default function Ritual({ focus, lang = 'ru' }: { focus?: Topic; lang?: L
   const [sky, setSky] = useState<Sky | null>(null)
   const [busy, setBusy] = useState(false)
   const quizRef = useRef<HTMLDivElement>(null)
+  // «Изменить данные» со страницы разбора: поля приходят в адресе (город выбирается заново).
+  useEffect(() => {
+    const u = new URLSearchParams(location.search)
+    if (!u.get('n')) return
+    setB((x) => ({ ...x, fullName: u.get('n') ?? '', sex: u.get('s') === 'male' ? 'male' : 'female', date: u.get('d') ?? '', time: u.get('t') ?? '', timeUnknown: u.get('u') === '1' }))
+  }, [])
 
   const birthPayload = () => {
     const [y, m, d] = b.date.split('-').map(Number)
@@ -55,7 +61,7 @@ export default function Ritual({ focus, lang = 'ru' }: { focus?: Topic; lang?: L
               value={b.fullName} onChange={(e) => setB({ ...b, fullName: e.target.value })} /></span>{t.p2}{' '}
             <span className="field"><select aria-label={t.sexAria} value={b.sex} onChange={(e) => setB({ ...b, sex: e.target.value as Birth['sex'] })}>
               <option value="female">{t.sexFemale}</option><option value="male">{t.sexMale}</option>
-            </select></span>{t.p3}{' '}
+            </select><span className="chev" aria-hidden>▾</span></span>{t.p3}{' '}
             <span className="field"><input className="w-date num" type="date" aria-label={t.dateAria} min="1900-01-01" max={new Date().toISOString().slice(0, 10)}
               value={b.date} onChange={(e) => setB({ ...b, date: e.target.value })} /></span>{' '}
             {t.p4}{' '}
@@ -86,7 +92,7 @@ function Oracle({ sky, birth, focus, lang }: { sky: Sky | null; birth: () => Rec
   const [note, setNote] = useState('')
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
-  const total = QUIZ.length + 1 - first
+  const total = QUIZ.length - first
   const q = QUIZ[i]
 
   const pick = (v: string) => {
@@ -119,7 +125,7 @@ function Oracle({ sky, birth, focus, lang }: { sky: Sky | null; birth: () => Rec
           </div>
         ) : (
           <div key="note" className="q-enter oracle-note">
-            <p className="oracle-step num">{t.step(total, total)}</p>
+            <p className="oracle-step num">{t.noteStep}</p>
             <h3 className="oracle-ask display">{t.noteAsk}</h3>
             <label className="vh" htmlFor="note">{t.noteLabel}</label>
             <textarea id="note" maxLength={600} placeholder={t.notePlaceholder} value={note} onChange={(e) => setNote(e.target.value)} />
