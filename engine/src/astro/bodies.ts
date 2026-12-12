@@ -4,14 +4,16 @@
  * программах (Astro.com и др.).
  */
 import { vsop87d, type VsopBody } from './vsop87.js'
-import { moonOfDate } from './moon.js'
+import { moonOfDate, moonFixedFrame } from './moon.js'
 import { plutoHelioOfDate, PLUTO_VALID } from './pluto.js'
+import { chironHelioOfDate, CHIRON_VALID } from './chiron.js'
 import { nutation } from './nutation.js'
 import { ARCSEC, C_AU_PER_DAY, AU_KM, DEG, RAD, horner, norm360, sphToRect, rectToSph, sub, add, scale, dot, len, cross, type Vec3 } from './math.js'
 
-export type BodyId = 'sun' | 'moon' | 'mercury' | 'venus' | 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune' | 'pluto'
+export type BodyId = 'sun' | 'moon' | 'mercury' | 'venus' | 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune' | 'pluto' | 'chiron'
   | 'meanNode' | 'trueNode' | 'meanLilith' | 'trueLilith'
 export const PLANETS: BodyId[] = ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto']
+export const MINOR: BodyId[] = ['chiron']
 export const POINTS: BodyId[] = ['meanNode', 'trueNode', 'meanLilith', 'trueLilith']
 
 export interface BodyPosition {
@@ -36,12 +38,15 @@ function fk5(L: number, B: number, jde: number): [number, number] {
   const dB = 0.03916 * (Math.cos(lp) - Math.sin(lp)) * ARCSEC
   return [L + dL, B + dB]
 }
-function helio(body: VsopBody | 'pluto', jde: number): Vec3 {
+function helio(body: VsopBody | 'pluto' | 'chiron', jde: number): Vec3 {
   if (body === 'pluto') { const [l, b, r] = plutoHelioOfDate(jde); return sphToRect(l, b, r) }
+  if (body === 'chiron') { const [l, b, r] = chironHelioOfDate(jde); return sphToRect(l, b, r) }
   const [L, B, R] = vsop87d(body, jde)
   const [l, b] = fk5(L, B, jde)
   return sphToRect(l, b, R)
 }
+const PREC_RATE = 5028.796195 / 36525 * ARCSEC // общая прецессия по долготе, рад/сут
+const rotZ = (v: Vec3, a: number): Vec3 => [v[0] * Math.cos(a) - v[1] * Math.sin(a), v[0] * Math.sin(a) + v[1] * Math.cos(a), v[2]]
 function earthVel(jde: number): Vec3 {
   const h = 0.005
   return scale(sub(helio('earth', jde + h), helio('earth', jde - h)), 1 / (2 * h))
@@ -59,10 +64,12 @@ function apparentVector(body: BodyId, jde: number): Vec3 {
   let g: Vec3
   if (body === 'sun') g = scale(E, -1)
   else {
-    const b = body as VsopBody | 'pluto'
+    const b = body as VsopBody | 'pluto' | 'chiron'
     let tau = 0
     g = sub(helio(b, jde), E)
-    for (let i = 0; i < 3; i++) { tau = len(g) / C_AU_PER_DAY; g = sub(helio(b, jde - tau), E) }
+    // положение планеты в момент излучения дано в эклиптике даты jde − τ: доворачиваем на прецессию за τ
+    // (вокруг полюса эклиптики, 50.29″/год; для Плутона это до 0.04″), чтобы вычитать векторы в одной системе
+    for (let i = 0; i < 3; i++) { tau = len(g) / C_AU_PER_DAY; g = sub(rotZ(helio(b, jde - tau), PREC_RATE * tau), E) }
   }
   // годичная аберрация (релятивистски первого порядка): u' = u + v/c − (u·v/c) u
   const v = scale(earthVel(jde), 1 / C_AU_PER_DAY)
@@ -80,18 +87,24 @@ export function meanNodeLon(jde: number): number {
 export function meanLilithLon(jde: number): number {
   const T = T_(jde); return norm360(horner(T, [83.3532465, 4069.0137287, -0.01032, -1 / 80053, 1 / 18999000]) + 180)
 }
-/** Оскулирующие элементы орбиты Луны: истинный узел и истинный (оскулирующий) апогей. */
+/**
+ * Оскулирующие элементы орбиты Луны: истинный узел и истинный (оскулирующий) апогей.
+ * Положение и скорость берутся в одной почти инерциальной системе (ELP без общей прецессии, от γ'2000),
+ * скорость — пятиточечной разностью 4-го порядка; к итоговым долготам прибавляется прецессия pA.
+ * (Раньше скорость дифференцировалась в прецессирующей системе с разностью 2-го порядка — ошибка апогея до ~25″.)
+ */
 function osculating(jde: number): { node: number; apogee: number; apoLat: number } {
   const h = 0.01
-  const r0 = (t: number) => { const [l, b, r] = moonOfDate(t); return sphToRect(l, b, r) }
+  const r0 = (t: number) => { const m = moonFixedFrame(t); return sphToRect(m.lon, m.lat, m.r) }
   const r = r0(jde)
-  const v = scale(sub(r0(jde + h), r0(jde - h)), 1 / (2 * h)) // км/сут
+  const v = scale(add(sub(r0(jde - 2 * h), r0(jde + 2 * h)), scale(sub(r0(jde + h), r0(jde - h)), 8)), 1 / (12 * h)) // км/сут
+  const pA = moonFixedFrame(jde).pA * RAD
   const hv = cross(r, v)
-  const node = norm360(Math.atan2(hv[0], -hv[1]) * RAD)
+  const node = norm360(Math.atan2(hv[0], -hv[1]) * RAD + pA)
   const mu = (398600.4418 + 4902.800066) * 86400 * 86400 // км³/сут²
   const evec = sub(scale(cross(v, hv), 1 / mu), scale(r, 1 / len(r)))
   const [el, eb] = rectToSph(evec) // направление перигея
-  return { node, apogee: norm360(el * RAD + 180), apoLat: -eb * RAD }
+  return { node, apogee: norm360(el * RAD + 180 + pA), apoLat: -eb * RAD }
 }
 
 function rawLon(body: BodyId, jde: number): { lon: number; lat: number; dist: number } {
@@ -123,8 +136,10 @@ export function bodyPosition(body: BodyId, jde: number): BodyPosition {
   if (d > 180) d -= 360; if (d < -180) d += 360
   const speed = d / (2 * h)
   const res: BodyPosition = { id: body, lon: p.lon, lat: p.lat, dist: p.dist, speed, retrograde: speed < 0 }
-  if (body === 'pluto' && (jde < PLUTO_VALID.from || jde > PLUTO_VALID.to))
+  if (body === 'pluto' && (jde < PLUTO_VALID.from || jde >= PLUTO_VALID.to))
     res.warnings = ['Плутон: дата вне интервала 1885–2099, точность снижена']
+  if (body === 'chiron' && (jde < CHIRON_VALID.from || jde > CHIRON_VALID.to))
+    res.warnings = ['Хирон: дата вне интервала 1800–2200, положение не определено точно']
   return res
 }
 /** Быстрая видимая долгота без скорости (для поиска моментов). */

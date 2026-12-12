@@ -31,4 +31,14 @@ export function moonOfDate(jde: number): [number, number, number] {
   const pA = horner(T, [0, 5029.0966 - 0.29965, 1.112, 0.000077, -0.00002353]) * ARCSEC
   return [normRad(V + pA), U, r]
 }
+/**
+ * То же без общей прецессии: долгота от неподвижной точки γ'2000 на средней эклиптике даты. Эта система почти
+ * инерциальна (вращение эклиптики ~0.5″/год против 50″/год у равноденствия), поэтому скорость Луны для
+ * оскулирующих элементов дифференцируется в ней. Возвращает и pA для перехода к равноденствию даты.
+ */
+export function moonFixedFrame(jde: number): { lon: number; lat: number; r: number; pA: number } {
+  const T = (jde - 2451545) / 36525
+  const V = horner(T, E.W1) + sum(E.L, T) * ARCSEC
+  return { lon: normRad(V), lat: sum(E.B, T) * ARCSEC, r: sum(E.R, T), pA: horner(T, [0, 5029.0966 - 0.29965, 1.112, 0.000077, -0.00002353]) * ARCSEC }
+}
 export function moonRectOfDate(jde: number): Vec3 { const [l, b, r] = moonOfDate(jde); return sphToRect(l, b, r) }
