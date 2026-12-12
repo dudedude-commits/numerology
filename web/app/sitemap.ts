@@ -19,6 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ref({ path: '/chislo-sudby', priority: 0.9, freq: 'monthly' }),
     { path: '/tarot', priority: 0.9, freq: 'daily' },
     { path: '/primer', priority: 0.6, freq: 'monthly' },
+    { path: '/oferta', priority: 0.2, freq: 'yearly' },
+    { path: '/privacy', priority: 0.2, freq: 'yearly' },
     ...TOPICS.map((t) => ({ path: `/tema/${t.slug}`, priority: 0.7, freq: 'monthly' as const })),
     ref({ path: ROOT, priority: 0.8, freq: 'weekly' }),
     ...CATEGORIES.map((c) => ref({ path: `${ROOT}/${c.slug}`, priority: 0.7, freq: 'weekly' })),
