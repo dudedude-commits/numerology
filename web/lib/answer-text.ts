@@ -48,6 +48,8 @@ export interface AnswerText {
   quietYear: string
   window(date: string, transiting: string, natalName: string, natalId: string): string
   basisYear(year: number, py: number): string
+  lensIntro(topicTitle: string): string
+  basisLens(lp: number, ex: number, su: number): string
   basisTransit(date: string, transiting: string, aspect: string, natal: string): string
   closingStrong(t: string): string
   closingTense(t: string): string
@@ -170,6 +172,8 @@ const ru: AnswerText = {
   window: (date, tr, natal, id) => `около ${date} (${tr} и ваш${id === 'moon' || id === 'venus' || id === 'mc' ? 'а' : id === 'sun' ? 'е' : ''} ${natal})`,
   noteLine: (note, title) => `Вы спросили своими словами: «${note}». Карта не отвечает «да» или «нет», зато показывает, на что в этом вопросе опереться и когда действовать. Мы читаем ваш вопрос через тему «${title}», которую вы выбрали первой, и всё ниже сказано именно про неё.`,
   basisYear: (y, py) => `Личный год ${y}: ${py}`,
+  lensIntro: (t) => `Числа о теме «${t}».`,
+  basisLens: (lp, ex, su) => `Числа: путь ${lp}, выражение ${ex}, душа ${su}`,
   basisTransit: (date, tr, asp, natal) => `${date}: ${tr} ${asp} ${natal}`,
   closingStrong: (t) => `${t} — ваша сильная сторона, и судьба здесь скорее помогает, чем мешает.`,
   closingTense: (t) => `${t} даются вам через преодоление; зато то, что вы здесь построите, будет по-настоящему вашим.`,
@@ -289,6 +293,8 @@ const kk: AnswerText = {
   window: (date, tr, natal) => `${date} шамасында (${tr} және туған картаңыздағы ${natal})`,
   noteLine: (note, title) => `Сіз өз сөзіңізбен сұрадыңыз: «${note}». Карта «иә» немесе «жоқ» деп жауап бермейді, бірақ бұл сұрақта неге сүйенуге және қашан әрекет етуге болатынын көрсетеді. Сұрағыңызды ең алдымен таңдаған «${title}» тақырыбы арқылы оқимыз, төменде айтылғанның бәрі соған қатысты.`,
   basisYear: (y, py) => `${y} жылғы жеке жыл: ${py}`,
+  lensIntro: (t) => `«${t}» тақырыбы туралы сандар.`,
+  basisLens: (lp, ex, su) => `Сандар: жол ${lp}, өрнек ${ex}, жан ${su}`,
   basisTransit: (date, tr, asp, natal) => `${date}: ${tr} — ${natal}, ${asp}`,
   closingStrong: (t) => `${t} — сіздің мықты тұсыңыз, мұнда тағдыр кедергі жасаудан гөрі көмектеседі.`,
   closingTense: (t) => `${t} сізге еңбекпен келеді; есесіне мұнда қалағаныңыз шынымен өзіңіздікі болады.`,
@@ -409,6 +415,8 @@ const en: AnswerText = {
   window: (date, tr, natal) => `around ${date} (${tr} and your natal ${natal})`,
   noteLine: (note, title) => `You asked in your own words: “${note}”. A chart does not answer yes or no, but it shows what to lean on in this question and when to act. We read your question through the theme you chose first, ${title}, and everything below relates to it.`,
   basisYear: (y, py) => `Personal year ${y}: ${py}`,
+  lensIntro: (t) => `The numbers on ${t.toLowerCase()}.`,
+  basisLens: (lp, ex, su) => `Numbers: life path ${lp}, expression ${ex}, soul urge ${su}`,
   basisTransit: (date, tr, asp, natal) => `${date}: ${tr} ${asp} ${natal}`,
   closingStrong: (t) => `${cap(t)} are your strong side, and fate here helps more than it hinders.`,
   closingTense: (t) => `${cap(t)} come to you through effort; but what you build here will be truly your own.`,
