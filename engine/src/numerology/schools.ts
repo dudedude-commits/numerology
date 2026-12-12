@@ -127,9 +127,13 @@ export interface DestinyMatrixFull {
   /** Точки на лучах от углов к центру: edge = угол + mid, mid = угол + центр, inner = mid + центр */
   rays: Record<'A' | 'B' | 'C' | 'D' | 'F' | 'G' | 'H' | 'I', { edge: number; mid: number; inner: number }>
   purposes: { sky: number; earth: number; personal: number; male: number; female: number; social: number; spiritual: number; planetary: number }
-  /** Вариант pawetta.com: любовь = D + E, деньги = C + E, баланс = их сумма */
-  channels: { love: number; money: number; balance: number }
-  /** Кармический хвост: D и две точки луча D к центру (край, середина) */
+  /**
+   * Канал отношений и денег. love и money — ВХОДЫ в каналы (середины лучей D и C: D + E, C + E, вариант pawetta.com),
+   * balance — точка равновесия между ними (love + money), heart — центр линии отношений («сердце», balance + love),
+   * dollar — центр денежной линии («$», balance + money).
+   */
+  channels: { love: number; money: number; balance: number; heart: number; dollar: number }
+  /** Кармический хвост в принятой записи «середина-край-угол»: [луч D к центру (D + E), край луча, D]. Пример: 21-4-10, 18-9-9 */
   karmicTail: [number, number, number]
   /** Карта здоровья (чакры): физика — левая точка, энергия — правая, эмоции — их сумма */
   chakras: { name: string; physics: number; energy: number; emotions: number }[]
@@ -165,7 +169,7 @@ export function destinyMatrixFull(d: DateParts, method: 'digits' | 'minus22' = '
     const base = k * 10
     ageScale.push(...[[0, p0], [1.25, m125], [2.5, m25], [3.75, m375], [5, m5], [6.25, m625], [7.5, m75], [8.75, m875]].map(([a, v]) => ({ age: base + a, arcanum: v })))
   }
-  return { A, B, C, D, E, F, G, H, I, ancestralCenter: r(F + G + H + I), rays, purposes: { sky, earth, personal, male, female, social, spiritual, planetary }, channels: { love, money, balance: r(love + money) }, karmicTail: [D, rays.D.edge, rays.D.mid], chakras, chakraTotal, ageScale }
+  return { A, B, C, D, E, F, G, H, I, ancestralCenter: r(F + G + H + I), rays, purposes: { sky, earth, personal, male, female, social, spiritual, planetary }, channels: { love, money, balance: r(love + money), heart: r(r(love + money) + love), dollar: r(r(love + money) + money) }, karmicTail: [rays.D.mid, rays.D.edge, D], chakras, chakraTotal, ageScale }
 }
 
 /** Матрица пары: каждая точка — сумма соответствующих точек двух матриц, сведённая к аркану (по разбору 22energy.ru). */

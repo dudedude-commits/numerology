@@ -1,5 +1,5 @@
 import 'server-only'
-import { essentialDignity, DIGNITY_RU, SIGNS, type Sign, type BodyId } from '@numerology/engine'
+import { essentialDignity, DIGNITY_RU, SIGNS, destinyMatrixFull, type Sign, type BodyId } from '@numerology/engine'
 // Тексты толкований движка (русский оригинал). Берём исходные JSON напрямую: в exports движка их нет. После слияния перевода — textsFor(locale).
 import C from '../../engine/src/texts/astro-classical.json'
 import M from '../../engine/src/texts/astro-modern.json'
@@ -296,6 +296,33 @@ function taroEntry(slug: string, x: TaroCard): Entry {
   })
 }
 
+type MatrixPos = 'center' | 'talent' | 'money' | 'love' | 'tail' | 'purpose'
+/**
+ * В каких точках энергия вообще может выпасть при расчёте по дате рождения (1920–2025, метод автора).
+ * Например, вход в линию отношений (D + E) всегда кратен 3, а 1 и 2 не выпадают нигде, кроме личности и талантов.
+ * Текст для невозможной точки не показываем — вместо него честная пометка.
+ */
+const matrixOccurs = (() => {
+  let cache: Record<MatrixPos, Set<number>> | null = null
+  return () => {
+    if (cache) return cache
+    const S: Record<MatrixPos, Set<number>> = { center: new Set(), talent: new Set(), money: new Set(), love: new Set(), tail: new Set(), purpose: new Set() }
+    for (let y = 1920; y <= 2025; y++) for (let mo = 1; mo <= 12; mo++) for (let d = 1; d <= 31; d++) {
+      const dt = new Date(Date.UTC(y, mo - 1, d))
+      if (dt.getUTCMonth() !== mo - 1) continue
+      const x = destinyMatrixFull({ year: y, month: mo, day: d })
+      S.center.add(x.E)
+      S.talent.add(x.B); S.talent.add(x.rays.B.edge); S.talent.add(x.rays.B.mid)
+      S.money.add(x.channels.money); S.money.add(x.channels.dollar)
+      S.love.add(x.channels.love); S.love.add(x.channels.heart)
+      x.karmicTail.forEach((v) => S.tail.add(v))
+      S.purpose.add(x.purposes.personal); S.purpose.add(x.purposes.social); S.purpose.add(x.purposes.spiritual)
+    }
+    return (cache = S)
+  }
+})()
+const POS_NAME: Record<MatrixPos, string> = { center: 'в центре матрицы', talent: 'в зоне талантов', money: 'в денежном канале', love: 'на линии отношений', tail: 'в кармическом хвосте', purpose: 'в точках предназначения' }
+
 function matrixEntry(k: string, x: MatrixEnergy): Entry {
   const line: string = n.arcana[k] ?? ''
   const meaning = line.split(' — ')[1] ?? ''
@@ -304,6 +331,10 @@ function matrixEntry(k: string, x: MatrixEnergy): Entry {
   const path = matrixPath(k)
   const h1 = `${ord(k)} в матрице судьбы — ${x.name}`
   const badge = `Матрица судьбы: ${ord(k)} · В Таро: ${R === '0' ? '0' : R} ${card.name}`
+  const occ = matrixOccurs()
+  const can = (q: MatrixPos) => occ[q].has(Number(k))
+  const never = (Object.keys(POS_NAME) as MatrixPos[]).filter((q) => !can(q))
+  const pos = (q: MatrixPos, h: string, id: string, text: string): Section[] => (can(q) ? [{ h, id, p: [text] }] : [])
   return finish({
     kind: 'matrix', path, h1, glyph: k, badge,
     title: `${ord(k)} в матрице судьбы (${x.name}): в денежном канале, в любви, в кармическом хвосте — Зеркало`,
@@ -312,12 +343,13 @@ function matrixEntry(k: string, x: MatrixEnergy): Entry {
     sections: [
       { h: 'Суть энергии', p: [x.core] },
       { h: 'В точке личности', id: 'lichnost', p: [x.portrait] },
-      { h: 'В центре матрицы', id: 'centr', p: [x.center] },
-      { h: 'В зоне талантов', id: 'talanty', p: [x.talent] },
-      { h: 'В денежном канале', id: 'dengi', p: [x.money] },
-      { h: 'На линии отношений', id: 'lyubov', p: [x.love] },
-      { h: 'В кармическом хвосте', id: 'hvost', p: [x.tail] },
-      { h: 'В предназначении', id: 'prednaznachenie', p: [x.purpose] },
+      ...pos('center', 'В центре матрицы', 'centr', x.center),
+      ...pos('talent', 'В зоне талантов', 'talanty', x.talent),
+      ...pos('money', 'В денежном канале', 'dengi', x.money),
+      ...pos('love', 'На линии отношений', 'lyubov', x.love),
+      ...pos('tail', 'В кармическом хвосте', 'hvost', x.tail),
+      ...pos('purpose', 'В предназначении', 'prednaznachenie', x.purpose),
+      ...(never.length ? [{ h: 'Где этот аркан не выпадает', p: [`При расчёте по дате рождения ${ord(k)} не встречается ${never.map((q) => POS_NAME[q]).join(', ')}: так устроена арифметика метода, где каждая точка — сумма других. Поэтому толкования для ${never.length > 1 ? "этих точек" : "этой точки"} здесь нет.`] }] : []),
       { h: 'Как найти эту точку у себя', p: ['Матрицу считают по дню, месяцу и году рождения: каждое число сводится к аркану от 1 до 22, а остальные точки получаются сложением. Один и тот же аркан читается по-разному в зависимости от точки. Наш калькулятор показывает все точки на схеме и подписывает, какая из них какая.'] },
     ],
     faq: [],
@@ -328,7 +360,7 @@ function matrixEntry(k: string, x: MatrixEnergy): Entry {
     crumbs: [HOME, HUB, cat('matrica-sudby'), [ord(k), path]],
     source: 'свои тексты «Зеркала» по открытым описаниям метода Н. Ладини (2006); «карма» здесь — термин метода',
     cta: NATAL_CTA,
-    uniqueChars: len(meaning, x.core, x.portrait, x.center, x.talent, x.money, x.love, x.tail, x.purpose),
+    uniqueChars: len(meaning, x.core, x.portrait, ...(['center', 'talent', 'money', 'love', 'tail', 'purpose'] as MatrixPos[]).filter(can).map((q) => x[q === 'tail' ? 'tail' : q])),
   })
 }
 
