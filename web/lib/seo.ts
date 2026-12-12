@@ -60,7 +60,8 @@ export function buildMetadata({ lang = DEFAULT_LANG, path, title, description, o
     metadataBase: new URL(SITE_URL),
     title,
     description,
-    alternates: alternates(path, lang, langs),
+    // hreflang только у индексируемых страниц: пары с noindex-страницами поисковики считают ошибкой
+    alternates: index ? alternates(path, lang, langs) : { canonical: url },
     openGraph: {
       type, url, title, description, siteName: SITE_NAME_BY_LANG[lang], locale: OG_LOCALE[lang],
       alternateLocale: langs.filter((l) => l !== lang).map((l) => OG_LOCALE[l]),

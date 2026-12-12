@@ -4,13 +4,16 @@ import { essentialDignity, DIGNITY_RU, SIGNS, type Sign, type BodyId } from '@nu
 import C from '@numerology/engine/dist/texts/astro-classical.json'
 import M from '@numerology/engine/dist/texts/astro-modern.json'
 import N from '@numerology/engine/dist/texts/numerology.json'
+import NUM_EXT from '@/content/seo/ru/numbers.json'
+import { PUBLISHED } from './seo-batches'
 
 /**
- * Справочник «Значения»: программные страницы из текстов движка.
- * Страница просится в индекс только когда у неё достаточно СВОЕГО текста (MIN_UNIQUE_CHARS):
- * сотня тонких страниц на новом домене — прямой путь под фильтр Яндекса за малополезный контент.
+ * Справочник «Значения»: программные страницы из текстов движка и расширенных текстов (content/seo).
+ * Страница просится в индекс, только если (1) её путь внесён в PUBLISHED после редакторской проверки
+ * и (2) у неё не меньше MIN_UNIQUE_CHARS своего текста. Порог — страховка, а не критерий качества:
+ * сотня тонких страниц на новом домене — прямой путь под фильтр за малополезный контент.
  */
-export const MIN_UNIQUE_CHARS = Number(process.env.SEO_MIN_UNIQUE_CHARS ?? 600)
+export const MIN_UNIQUE_CHARS = Number(process.env.SEO_MIN_UNIQUE_CHARS ?? 1500)
 export const ROOT = '/znachenie'
 
 const c = C as any, m = M as any, n = N as any
@@ -52,7 +55,7 @@ const ASPECTS: { id: string; slug: string; ru: string; angle: number }[] = [
 ]
 export const NUMBERS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '11', '22', '33']
 
-export type Section = { h: string; p: string[] }
+export type Section = { h: string; p: string[]; id?: string }
 export type Link = { href: string; label: string }
 export interface Entry {
   kind: 'planet-sign' | 'planet-house' | 'number' | 'arcana' | 'aspect'
@@ -89,8 +92,11 @@ const HOME: [string, string] = ['Главная', '/']
 const HUB: [string, string] = ['Значения', ROOT]
 const cat = (slug: CategorySlug): [string, string] => [CATEGORIES.find((x) => x.slug === slug)!.title, `${ROOT}/${slug}`]
 const len = (...s: (string | undefined | null)[]) => s.reduce((a, x) => a + (x ? x.length : 0), 0)
-const finish = (e: Omit<Entry, 'index'>): Entry => ({ ...e, index: e.uniqueChars >= MIN_UNIQUE_CHARS })
+const finish = (e: Omit<Entry, 'index'>): Entry => ({ ...e, index: PUBLISHED.has(e.path) && e.uniqueChars >= MIN_UNIQUE_CHARS })
 const houseOrd = (h: number) => `${h}-м доме`
+const isOuter = (id: string) => (OUTER as readonly string[]).includes(id)
+/** Адрес «планета в знаке»: у Урана, Нептуна и Плутона одна обзорная страница на все знаки (знак поколения, отдельно почти не ищут). */
+const signHref = (p: (typeof PLANETS)[number], s: Sign) => isOuter(p.id) ? `${ROOT}/planety-v-znakah/${p.slug}-v-znakah#${SIGN_INFO[s].slug}` : `${ROOT}/planety-v-znakah/${p.slug}-v-${SIGN_INFO[s].slug}`
 const NATAL_CTA: Link = { href: '/#ritual', label: 'Построить свою карту бесплатно' }
 
 function dignityLine(p: (typeof PLANETS)[number], s: Sign): string | null {
@@ -136,7 +142,7 @@ function planetSign(p: (typeof PLANETS)[number], s: Sign): Entry {
     sections, faq,
     related: [
       { h: `${p.ru} в других знаках`, links: SIGNS.filter((x) => x !== s).map((x) => ({ href: `${ROOT}/planety-v-znakah/${p.slug}-v-${SIGN_INFO[x].slug}`, label: `${p.ru} в ${SIGN_INFO[x].prep}` })) },
-      { h: `Другие планеты в ${si.prep}`, links: PLANETS.filter((x) => x.id !== p.id).map((x) => ({ href: `${ROOT}/planety-v-znakah/${x.slug}-v-${si.slug}`, label: `${x.ru} в ${si.prep}` })) },
+      { h: `Другие планеты в ${si.prep}`, links: PLANETS.filter((x) => x.id !== p.id).map((x) => ({ href: signHref(x, s), label: `${x.ru} в ${si.prep}` })) },
       { h: `${p.ru} в домах`, links: Array.from({ length: 12 }, (_, i) => ({ href: `${ROOT}/planety-v-domah/${p.slug}-v-${i + 1}-dome`, label: `в ${i + 1} доме` })) },
     ],
     crumbs: [HOME, HUB, cat('planety-v-znakah'), [h1, path]],
@@ -171,7 +177,7 @@ function planetHouse(p: (typeof PLANETS)[number], h: number): Entry {
     related: [
       { h: `${p.ru} в других домах`, links: Array.from({ length: 12 }, (_, i) => i + 1).filter((x) => x !== h).map((x) => ({ href: `${ROOT}/planety-v-domah/${p.slug}-v-${x}-dome`, label: `${p.ru} в ${x} доме` })) },
       { h: `Другие планеты в ${h} доме`, links: PLANETS.filter((x) => x.id !== p.id).map((x) => ({ href: `${ROOT}/planety-v-domah/${x.slug}-v-${h}-dome`, label: `${x.ru} в ${h} доме` })) },
-      { h: `${p.ru} в знаках`, links: SIGNS.map((x) => ({ href: `${ROOT}/planety-v-znakah/${p.slug}-v-${SIGN_INFO[x].slug}`, label: `в ${SIGN_INFO[x].prep}` })) },
+      { h: `${p.ru} в знаках`, links: isOuter(p.id) ? [{ href: `${ROOT}/planety-v-znakah/${p.slug}-v-znakah`, label: `${p.ru} в знаках` }] : SIGNS.map((x) => ({ href: signHref(p, x), label: `в ${SIGN_INFO[x].prep}` })) },
     ],
     crumbs: [HOME, HUB, cat('planety-v-domah'), [h1, path]],
     source: isClassic ? c.source : m.source,
@@ -187,10 +193,17 @@ function numberEntry(k: string): Entry {
   const path = `${ROOT}/chisla/chislo-${k}`
   const roles = n.roles as Record<string, { title: string; intro: string }>
   const py: string | undefined = n.personalYear?.[k]
-  const sections: Section[] = [
-    { h: 'Ключевые слова', p: [v.keywords.charAt(0).toUpperCase() + v.keywords.slice(1) + '.'] },
-    { h: 'Где встречается это число', p: Object.values(roles).map((r) => `${r.title} — ${r.intro.charAt(0).toLowerCase()}${r.intro.slice(1)}`) },
-  ]
+  const x = (NUM_EXT as unknown as Record<string, Record<string, string> | undefined>)[k]
+  const sections: Section[] = x
+    ? [
+        { h: 'Характер', p: [x.character] },
+        { h: 'В любви и семье', p: [x.love] },
+        { h: 'Работа и призвание', p: [x.work] },
+        { h: 'Отношение к деньгам', p: [x.money] },
+        { h: 'Над чем работать', p: [x.growth] },
+      ]
+    : [{ h: 'Ключевые слова', p: [v.keywords.charAt(0).toUpperCase() + v.keywords.slice(1) + '.'] }]
+  sections.push({ h: 'Где встречается это число', p: Object.values(roles).map((r) => `${r.title} — ${r.intro.charAt(0).toLowerCase()}${r.intro.slice(1)}`) })
   if (py) sections.push({ h: `Личный год ${k}`, p: [py] })
   if (master) sections.push({ h: 'Мастер-число', p: [`${k} — мастер-число: его не сокращают до одной цифры. Считается, что оно усиливает качества числа ${[...k].reduce((a, d) => a + Number(d), 0)} и требует больше ответственности.`] })
   sections.push({ h: 'Оговорка', p: [n.disclaimer] })
@@ -208,7 +221,7 @@ function numberEntry(k: string): Entry {
     crumbs: [HOME, HUB, cat('chisla'), [`Число ${k}`, path]],
     source: n.source,
     cta: { href: '/chislo-sudby', label: 'Рассчитать своё число судьбы' },
-    uniqueChars: len(v.text, py),
+    uniqueChars: len(v.text, py, ...(x ? [x.character, x.love, x.work, x.money, x.growth] : [])),
   })
 }
 
@@ -257,11 +270,33 @@ function aspectEntry(a: (typeof ASPECTS)[number]): Entry {
   })
 }
 
+function outerOverview(p: (typeof PLANETS)[number]): Entry {
+  const h1 = `${p.ru} в знаках зодиака`
+  const path = `${ROOT}/planety-v-znakah/${p.slug}-v-znakah`
+  const items = SIGNS.map((s) => ({ s, t: m.planetInSign[p.id]?.[s] as string })).filter((x) => x.t)
+  return finish({
+    kind: 'planet-sign', path, h1, glyph: p.glyph,
+    title: `${p.ru} в знаках зодиака: значение для поколения — Зеркало`,
+    description: `${p.ru} в каждом из двенадцати знаков: что знак говорит о поколении и почему для вас лично важнее дом и аспекты ${p.ru === 'Плутон' ? 'Плутона' : p.ru === 'Уран' ? 'Урана' : 'Нептуна'}.`.slice(0, 200),
+    answer: `${m.planets[p.id].text} ${m.generationalNote}`,
+    sections: items.map(({ s, t }) => ({ h: `${p.ru} в ${SIGN_INFO[s].prep}`, p: [t], id: SIGN_INFO[s].slug })),
+    faq: [],
+    related: [
+      { h: `${p.ru} в домах`, links: Array.from({ length: 12 }, (_, i) => ({ href: `${ROOT}/planety-v-domah/${p.slug}-v-${i + 1}-dome`, label: `в ${i + 1} доме` })) },
+      { h: 'Другие планеты поколения', links: PLANETS.filter((x) => isOuter(x.id) && x.id !== p.id).map((x) => ({ href: `${ROOT}/planety-v-znakah/${x.slug}-v-znakah`, label: `${x.ru} в знаках` })) },
+    ],
+    crumbs: [HOME, HUB, cat('planety-v-znakah'), [`${p.ru} в знаках`, path]],
+    source: m.source,
+    cta: NATAL_CTA,
+    uniqueChars: len(...items.map((x) => x.t)),
+  })
+}
+
 let cache: Entry[] | null = null
 export function allEntries(): Entry[] {
   if (cache) return cache
   const out: Entry[] = []
-  for (const p of PLANETS) for (const s of SIGNS) out.push(planetSign(p, s))
+  for (const p of PLANETS) { if (isOuter(p.id)) out.push(outerOverview(p)); else for (const s of SIGNS) out.push(planetSign(p, s)) }
   for (const p of PLANETS) for (let h = 1; h <= 12; h++) out.push(planetHouse(p, h))
   for (const k of NUMBERS) out.push(numberEntry(k))
   for (const k of Object.keys(n.arcana)) out.push(arcanaEntry(k))

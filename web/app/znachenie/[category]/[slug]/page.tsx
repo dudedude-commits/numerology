@@ -30,14 +30,14 @@ export default async function EntryPage({ params }: P) {
       <Smoke strength={0.5} />
       <Bar />
       <main className={s.wrap}>
-        <JsonLd data={[ldBreadcrumbs(e.crumbs), ldArticle({ path: e.path, headline: e.h1, description: e.description, image: `${e.path}/opengraph-image` }), ldFaq(e.faq)]} />
+        <JsonLd data={[ldBreadcrumbs(e.crumbs), ldArticle({ path: e.path, headline: e.h1, description: e.description, image: `${e.path}/opengraph-image` }), ...(e.faq.length ? [ldFaq(e.faq)] : [])]} />
         <Crumbs items={e.crumbs} />
         <article>
           <p className={s.glyph} aria-hidden>{e.glyph}</p>
           <h1 className={s.h1}>{e.h1}</h1>
           <p className={s.answer}>{e.answer}</p>
           {e.sections.map((x) => (
-            <section key={x.h} className={s.sect}>
+            <section key={x.h} id={x.id} className={s.sect}>
               <h2>{x.h}</h2>
               {x.p.map((t, i) => <p key={i}>{t}</p>)}
             </section>
@@ -46,10 +46,10 @@ export default async function EntryPage({ params }: P) {
             <p>Это общее толкование. В вашей карте его уточняют дом, знак и связи с другими планетами — их движок считает по вашим данным.</p>
             <Link className="btn" href={e.cta.href}>{e.cta.label}</Link>
           </div>
-          <section className={s.sect}>
+          {e.faq.length > 0 && <section className={s.sect}>
             <h2>Вопросы и ответы</h2>
             <dl className={s.faq}>{e.faq.map((f) => <div key={f.q}><dt>{f.q}</dt><dd>{f.a}</dd></div>)}</dl>
-          </section>
+          </section>}
           {e.related.map((r) => (
             <section key={r.h} className={s.sect}>
               <h2>{r.h}</h2>
