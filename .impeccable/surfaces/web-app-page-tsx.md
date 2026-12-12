@@ -1,11 +1,12 @@
-> **12.12.2026: направление заменено.** Владелец выбрал «C. Дым и созвездие»: живой WebGL-дым (components/Smoke.tsx), карта-созвездие на canvas (components/Constellation.tsx), палитра night #0d0812 / lilac #c8beff / star #ffe4b4 / ember #ff786e, шрифты Unbounded 200 + Golos Text + Noto Sans Symbols, кнопки-пилюли с контуром. Эталон: /mnt/project-files/web-preview/directions/src/c.html. Ниже — прежний бриф «зеркало и свеча», только как история.
-
 ---
 version: 1
 slug: "web-app-page-tsx"
 primary_target: "web/app/page.tsx"
 related_targets: []
 ---
+
+> **12.12.2026: направление заменено.** Владелец выбрал «C. Дым и созвездие»: живой WebGL-дым (components/Smoke.tsx), карта-созвездие на canvas (components/Constellation.tsx), палитра night #0d0812 / lilac #c8beff / star #ffe4b4 / ember #ff786e, шрифты Unbounded 200 + Golos Text + Noto Sans Symbols, кнопки-пилюли с контуром. Эталон: /mnt/project-files/web-preview/directions/src/c.html. Ниже — прежний бриф «зеркало и свеча», только как история.
+
 
 Scope: web/app/page.tsx — single landing + ritual + reading surface. Visitor mode: Persuade.
 Audience: Russian-speaking KZ/RU visitors, phone, evening, one personal worry. Action: enter birth data + own question, see chart free, pay 5000 ₸ Kaspi QR for full answer.
