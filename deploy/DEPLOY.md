@@ -1,8 +1,8 @@
-# Развёртывание сайта на TrueNAS + Cloudflare Tunnel (mailnew.kz)
+# Развёртывание сайта на TrueNAS + Cloudflare Tunnel (zerkaloneba.com)
 
 Схема: пуш в GitHub → GitHub Actions собирает образ → GHCR (`ghcr.io/dudedude-commits/numerology-web`)
 → Watchtower на TrueNAS раз в 5 минут видит новый образ и перезапускает сайт
-→ Cloudflare Tunnel отдаёт сайт на https://mailnew.kz. Порты на роутере открывать не нужно.
+→ Cloudflare Tunnel отдаёт сайт на https://zerkaloneba.com. Порты на роутере открывать не нужно.
 
 Файлы: `Dockerfile`, `.dockerignore` (корень репозитория), `.github/workflows/docker-image.yml`,
 `deploy/docker-compose.yml`, `deploy/.env.example`.
@@ -35,11 +35,9 @@
 1. https://one.dash.cloudflare.com → **Networks → Tunnels → Create a tunnel → Cloudflared**,
    имя `numerology`. Скопируйте токен (длинная строка после `--token`) — он пойдёт в `.env`.
 2. В туннеле **Public Hostname → Add**:
-   - Subdomain: пусто (или `www`/другое), Domain: `mailnew.kz`
+   - Subdomain: пусто (или `www`/другое), Domain: `zerkaloneba.com`
    - Service: `HTTP` → `web:3000`
-3. Внимание: если у `mailnew.kz` уже есть A/CNAME-запись (старый сайт), Cloudflare попросит её
-   заменить. Записи **MX** (почта) не трогаются. Если домен нужен под почту/другой сайт —
-   используйте поддомен, например `zerkalo.mailnew.kz`, и поменяйте `PUBLIC_URL`.
+3. Домен `zerkaloneba.com` новый (куплен 12.12.2026), других записей у него нет. Если позже понадобится `www`, добавьте второй Public Hostname с тем же сервисом.
 4. HTTPS включается сам (сертификат Cloudflare). Рекомендуется: **SSL/TLS → Edge Certificates →
    Always Use HTTPS = On**.
 
@@ -61,8 +59,8 @@ docker compose logs -f web
 ```
 (в ссылках `main` заменить на ветку, где лежат файлы, если они ещё не в main).
 
-Проверка: из домашней сети `http://IP-TrueNAS:3080`, снаружи `https://mailnew.kz`,
-админка `https://mailnew.kz/admin`.
+Проверка: из домашней сети `http://IP-TrueNAS:3080`, снаружи `https://zerkaloneba.com`,
+админка `https://zerkaloneba.com/admin`.
 
 ## 5. Перед открытием для людей — оплата
 
