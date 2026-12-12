@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>C — Дым и созвездие</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0d0812;color:#ece4f2;font-family:'Golos Text',sans-serif}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+  #stars{z-index:1} #smoke{z-index:2;mix-blend-mode:screen}
+  .copy{position:fixed;left:5vw;right:5vw;bottom:7vh;z-index:3;display:grid;grid-template-columns:1fr auto;align-items:end;gap:3rem}
+  h1{font-family:Unbounded,sans-serif;font-weight:200;font-size:clamp(2.6rem,5.6vw,5.6rem);line-height:1.02;margin:0;letter-spacing:-.03em;max-width:15ch}
+  .side{max-width:22rem}
+  p{color:#b4a8c2;font-size:1.05rem;line-height:1.6;margin:0 0 1.6rem}
+  a{display:inline-flex;padding:1rem 1.6rem;border-radius:999px;border:1px solid rgba(236,228,242,.55);color:#f5eefa;text-decoration:none;font-size:1rem;backdrop-filter:blur(8px);background:rgba(20,10,28,.35)}
+  .top{position:fixed;top:4vh;left:5vw;right:5vw;z-index:3;display:flex;justify-content:space-between;color:#9c90ab;font-size:.92rem}
+  .top b{font-family:Unbounded,sans-serif;font-weight:400;color:#ece4f2;letter-spacing:.02em}
+</style></head><body>
+<canvas id="stars"></canvas><canvas id="smoke"></canvas>
+<div class="top"><b>Зеркало</b><span>Солнце 20°15′ Стрельца · Луна растёт</span></div>
+<div class="copy">
+  <h1>Небо, под которым вы родились, всё ещё помнит вас</h1>
+  <div class="side">
+    <p>Проведите рукой по дыму — проступит ваша карта. Назовите имя, день, час и место рождения, ответьте на пять вопросов, и мы прочтём её вместе.</p>
+    <a href="#">Развеять дым</a>
+  </div>
+</div>
+<script type="module">
+import { SKY, GLYPH, ang } from './chart.js'
+await document.fonts.load('40px "Noto Sans Symbols"')
+const W = innerWidth, H = innerHeight, D = Math.min(devicePixelRatio, 2)
+// созвездие карты: звёзды-планеты, нити, кольцо градусов из пыли
+const sc = document.getElementById('stars'); sc.width = W * D; sc.height = H * D
+const g = sc.getContext('2d'); g.scale(D, D)
+const cx = W * 0.6, cy = H * 0.44, R = Math.min(W, H) * 0.31
+const P = (lon, rr) => { const a = ang(lon); return [cx + rr * Math.cos(a), cy + rr * Math.sin(a)] }
+// фон: случайные звёзды
+for (let i = 0; i < 700; i++) { g.fillStyle = `rgba(230,220,255,${Math.random() * .5})`; g.fillRect(Math.random() * W, Math.random() * H, Math.random() < .1 ? 1.6 : 0.8, Math.random() < .1 ? 1.6 : 0.8) }
+// кольцо градусов из точек
+for (let i = 0; i < 360; i++) { const [x, y] = P(i, R * (1 + (i % 30 === 0 ? .05 : 0))); g.fillStyle = i % 30 === 0 ? 'rgba(255,228,180,.9)' : `rgba(220,205,240,${i % 5 ? .25 : .55})`; g.beginPath(); g.arc(x, y, i % 30 === 0 ? 1.8 : i % 5 ? .6 : 1, 0, 7); g.fill() }
+// знаки — тонко
+const SG = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓']
+g.textAlign = 'center'; g.textBaseline = 'middle'
+for (let i = 0; i < 12; i++) { const [x, y] = P(i * 30 + 15, R * 1.1); g.font = '18px "Noto Sans Symbols"'; g.fillStyle = 'rgba(220,205,240,.55)'; g.fillText(SG[i] + '︎', x, y) }
+// оси
+for (const [l, k] of [[SKY.asc, 'ASC'], [SKY.mc, 'MC']]) { const [x1, y1] = P(l, R * 1.18), [x2, y2] = P(l + 180, R * 1.18); const gr = g.createLinearGradient(x1, y1, x2, y2); gr.addColorStop(0, 'rgba(255,228,180,.5)'); gr.addColorStop(.5, 'rgba(255,228,180,.05)'); gr.addColorStop(1, 'rgba(255,228,180,.3)'); g.strokeStyle = gr; g.lineWidth = .8; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); g.font = '400 11px Unbounded'; g.fillStyle = 'rgba(255,228,180,.75)'; const [tx, ty] = P(l, R * 1.24); g.fillText(k, tx, ty) }
+const by = Object.fromEntries(SKY.pts.map((p) => [p.id, p]))
+for (const a of SKY.asp) {
+  if (a.n === 'neutral') continue
+  const [x1, y1] = P(by[a.a].lon, R * .78), [x2, y2] = P(by[a.b].lon, R * .78)
+  g.strokeStyle = a.n === 'tense' ? 'rgba(255,120,110,.75)' : 'rgba(200,190,255,.45)'; g.lineWidth = a.n === 'tense' ? 1.1 : .8
+  g.beginPath(); g.moveTo(x1, y1); g.quadraticCurveTo((x1 + x2) / 2 * .4 + cx * .6, (y1 + y2) / 2 * .4 + cy * .6, x2, y2); g.stroke()
+}
+for (const p of SKY.pts) {
+  const [x, y] = P(p.lon, R * .78)
+  const big = p.id === 'sun' || p.id === 'moon'
+  const gl = g.createRadialGradient(x, y, 0, x, y, big ? 26 : 16); gl.addColorStop(0, 'rgba(255,240,215,.95)'); gl.addColorStop(.18, 'rgba(255,214,160,.35)'); gl.addColorStop(1, 'rgba(255,214,160,0)')
+  g.fillStyle = gl; g.beginPath(); g.arc(x, y, big ? 26 : 16, 0, 7); g.fill()
+  g.strokeStyle = 'rgba(255,240,215,.35)'; g.lineWidth = .6; g.beginPath(); g.moveTo(x - 14, y); g.lineTo(x + 14, y); g.moveTo(x, y - 14); g.lineTo(x, y + 14); g.stroke()
+  const [tx, ty] = P(p.lon, R * .9); g.font = '17px "Noto Sans Symbols"'; g.fillStyle = 'rgba(255,236,205,.9)'; g.fillText(GLYPH[p.id] ?? '', tx, ty)
+}
+
+// дым: WebGL, завихрения, реагирует на курсор (стирает), тёплый свет снизу
+const cv = document.getElementById('smoke'); cv.width = W * D * .6; cv.height = H * D * .6
+const gl = cv.getContext('webgl', { premultipliedAlpha: false })
+const vs = `attribute vec2 a; void main(){ gl_Position = vec4(a,0.,1.); }`
+const fs = `precision highp float; uniform vec2 r; uniform float t; uniform vec2 m; uniform vec2 c;
+float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
+float fbm(vec2 p){ float v=0., a=.5; mat2 R=mat2(.8,.6,-.6,.8); for(int k=0;k<6;k++){ v+=a*n(p); p=R*p*2.02; a*=.5; } return v; }
+void main(){
+  vec2 uv = gl_FragCoord.xy / r; vec2 p = uv * vec2(r.x/r.y, 1.) * 2.2;
+  vec2 q = vec2(fbm(p + vec2(0., t*.04)), fbm(p + vec2(5.2, 1.3 - t*.035)));
+  vec2 w = vec2(fbm(p + 3.*q + vec2(1.7, 9.2) + t*.02), fbm(p + 3.*q + vec2(8.3, 2.8) - t*.025));
+  float s = fbm(p + 3.5*w);
+  float dens = smoothstep(.25, .95, s);
+  // окно у созвездия — дым реже в центре карты
+  float dc = length((uv - c) * vec2(r.x/r.y, 1.));
+  dens *= mix(.35, 1., smoothstep(.12, .55, dc));
+  float dm = length((uv - m) * vec2(r.x/r.y, 1.));
+  dens *= smoothstep(.04, .22, dm);
+  vec3 cool = vec3(.33,.24,.42), warm = vec3(.95,.62,.38);
+  float light = smoothstep(.9, -.1, uv.y) * .7 + .3;
+  vec3 col = mix(cool, warm, clamp(w.x*w.x*1.4, 0., 1.) * light) * (0.35 + 0.9*s);
+  gl_FragColor = vec4(col * dens, dens * .95);
+}`
+const sh = (tp, src) => { const s = gl.createShader(tp); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); return s }
+const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr)
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+const loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
+const U = (k) => gl.getUniformLocation(pr, k)
+let mx = cx / W + 0.08, my = 1 - (cy / H) - 0.1, tmx = mx, tmy = my
+addEventListener('pointermove', (e) => { tmx = e.clientX / W; tmy = 1 - e.clientY / H })
+function loop(ms) {
+  mx += (tmx - mx) * .06; my += (tmy - my) * .06
+  gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U('r'), cv.width, cv.height); gl.uniform1f(U('t'), ms / 1000); gl.uniform2f(U('m'), mx, my); gl.uniform2f(U('c'), cx / W, 1 - cy / H)
+  gl.drawArrays(gl.TRIANGLES, 0, 3); requestAnimationFrame(loop)
+}
+requestAnimationFrame(loop)
+</script></body></html>

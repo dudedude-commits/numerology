@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>A — Свеча и зеркало</title>
+<link rel="stylesheet" href="fonts.css">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<style>
+  html,body{margin:0;height:100%;background:#0a0706;color:#efe3c8;overflow:hidden;font-family:'Golos Text',sans-serif}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+  .copy{position:fixed;left:5vw;top:50%;transform:translateY(-50%);max-width:26rem;z-index:2}
+  h1{font-family:Oranienbaum,serif;font-weight:400;font-size:clamp(3.4rem,6.6vw,6rem);line-height:.98;margin:0 0 1.4rem;letter-spacing:-.01em}
+  p{color:#cdbb98;font-size:1.15rem;line-height:1.6;margin:0 0 2rem;max-width:26rem}
+  a{display:inline-flex;align-items:center;gap:.8rem;padding:1rem 1.7rem;border-radius:999px;background:#9e1f24;color:#fff2e0;text-decoration:none;font-size:1.05rem;box-shadow:0 14px 30px -12px rgba(0,0,0,.7)}
+  .vign{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(120% 90% at 60% 55%,transparent 45%,rgba(0,0,0,.75) 100%)}
+</style></head><body>
+<div class="vign"></div>
+<div class="copy">
+  <h1>Спросите зеркало о себе</h1>
+  <p>Назовите имя, день, час и место рождения. В стекле проступит небо минуты, когда вы родились, а зеркало задаст пять вопросов и ответит по карте.</p>
+  <a href="#">Подойти к зеркалу</a>
+</div>
+<script type="module">
+import * as THREE from 'three'
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+import { Reflector } from 'three/addons/objects/Reflector.js'
+import { drawChart } from './chart.js'
+await document.fonts.load('40px "Noto Sans Symbols"'); await document.fonts.load('500 17px "Golos Text"')
+
+const W = innerWidth, H = innerHeight
+const r = new THREE.WebGLRenderer({ antialias: true })
+r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(W, H)
+r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap
+document.body.appendChild(r.domElement)
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x070504); scene.fog = new THREE.FogExp2(0x0a0706, 0.09)
+const pm = new THREE.PMREMGenerator(r); const env = pm.fromScene(new RoomEnvironment(), 0.04).texture
+scene.environment = env; scene.environmentIntensity = 0.08
+const cam = new THREE.PerspectiveCamera(34, W / H, 0.1, 100); cam.position.set(-1.2, 1.35, 7.4); cam.lookAt(1.05, 1.55, 0)
+
+// стол
+const table = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ color: 0x2a1c14, roughness: 0.7, metalness: 0 }))
+table.rotation.x = -Math.PI / 2; table.receiveShadow = true; scene.add(table)
+// стена
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(30, 14), new THREE.MeshStandardMaterial({ color: 0x1f1813, roughness: 0.95 }))
+wall.position.set(0, 7, -1.2); wall.receiveShadow = true; scene.add(wall)
+
+// зеркало: рама из потемневшего серебра (экструзия эллипса с фаской) + настоящее отражение + гравировка карты
+const MX = 2.25, MY = 2.05, RX = 1.38, RY = 1.72
+const outer = new THREE.Shape(); outer.absellipse(0, 0, RX + 0.24, RY + 0.24, 0, Math.PI * 2)
+const hole = new THREE.Path(); hole.absellipse(0, 0, RX, RY, 0, Math.PI * 2, true); outer.holes.push(hole)
+const frameGeo = new THREE.ExtrudeGeometry(outer, { depth: 0.12, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.07, bevelSegments: 8, curveSegments: 120 })
+const silver = new THREE.MeshStandardMaterial({ color: 0x9a9b8c, metalness: 1, roughness: 0.38 })
+// патина: шум в шероховатости
+const pat = document.createElement('canvas'); pat.width = pat.height = 512; const pg = pat.getContext('2d')
+for (let i = 0; i < 9000; i++) { const v = 90 + Math.random() * 130; pg.fillStyle = `rgb(${v},${v},${v})`; pg.fillRect(Math.random() * 512, Math.random() * 512, 2 + Math.random() * 6, 2 + Math.random() * 6) }
+const patT = new THREE.CanvasTexture(pat); patT.wrapS = patT.wrapT = THREE.RepeatWrapping; patT.repeat.set(3, 3)
+silver.roughnessMap = patT; silver.bumpMap = patT; silver.bumpScale = 0.6
+const frame = new THREE.Mesh(frameGeo, silver); frame.position.set(MX, MY, -0.9); frame.castShadow = true; scene.add(frame)
+// бусины по раме
+const bead = new THREE.SphereGeometry(0.028, 16, 12)
+for (let i = 0; i < 90; i++) { const a = (i / 90) * Math.PI * 2; const m = new THREE.Mesh(bead, silver); m.position.set(MX + (RX + 0.12) * Math.cos(a), MY + (RY + 0.12) * Math.sin(a), -0.9 + 0.21); scene.add(m) }
+const glassShape = new THREE.Shape(); glassShape.absellipse(0, 0, RX + 0.01, RY + 0.01, 0, Math.PI * 2)
+const mirror = new Reflector(new THREE.ShapeGeometry(glassShape, 120), { color: 0x6a645a, textureWidth: W * 1.5, textureHeight: H * 1.5 })
+mirror.position.set(MX, MY, -0.86); scene.add(mirror)
+// гравировка + запотевание поверх стекла
+const chartC = drawChart(2048, { ink: 'rgba(225,218,196,.9)', ink2: 'rgba(225,218,196,.55)', ink3: 'rgba(225,218,196,.28)', red: '#d0473e', soft: 'rgba(225,218,196,.55)' })
+const chartT = new THREE.CanvasTexture(chartC); chartT.colorSpace = THREE.SRGBColorSpace; chartT.anisotropy = 8
+const fogMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false,
+  uniforms: { t: { value: 0 }, chart: { value: chartT }, rx: { value: RX }, ry: { value: RY }, light: { value: 1 } },
+  vertexShader: `varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
+  fragmentShader: `
+    uniform float t; uniform sampler2D chart; uniform float rx, ry, light; varying vec2 vP;
+    float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+    float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
+    float fbm(vec2 p){ float v=0., a=.5; for(int k=0;k<5;k++){ v+=a*n(p); p*=2.03; a*=.5; } return v; }
+    void main(){
+      vec2 uv = vP / (rx*2.0*1.06) + 0.5; // круг карты чуть шире стекла по ширине
+      vec4 c = texture2D(chart, vec2(uv.x, (vP.y/(rx*2.0*1.06))+0.5));
+      float e = length(vec2(vP.x/rx, vP.y/ry));
+      float fog = fbm(vP*1.6 + vec2(t*.03, -t*.05)) ;
+      fog = smoothstep(.35, .95, fog) * .55 + smoothstep(.72, 1.0, e) * .5;
+      vec3 fogC = vec3(.62,.58,.52) * (.25 + .5*light);
+      float lines = c.a * (1.0 - fog*0.75);
+      vec3 col = mix(fogC, c.rgb * (0.85 + 0.35*light), lines/(lines + fog*0.45 + 1e-3));
+      float a = clamp(lines + fog*0.42, 0., 1.) * smoothstep(1.0, .97, e);
+      gl_FragColor = vec4(col, a);
+    }`,
+})
+const fogMesh = new THREE.Mesh(new THREE.ShapeGeometry(glassShape, 120), fogMat); fogMesh.position.set(MX, MY, -0.855); scene.add(fogMesh)
+
+// свеча: токарный профиль с оплавленной чашей, восковой материал с подсветкой изнутри у верха
+const prof = []
+const CR = 0.17, CH = 1.05
+prof.push(new THREE.Vector2(0.0, 0)); prof.push(new THREE.Vector2(CR, 0))
+for (let i = 0; i <= 20; i++) { const y = (i / 20) * CH; prof.push(new THREE.Vector2(CR + 0.004 * Math.sin(i * 1.7), y)) }
+prof.push(new THREE.Vector2(CR + 0.006, CH + 0.03)); prof.push(new THREE.Vector2(CR - 0.025, CH + 0.04)); prof.push(new THREE.Vector2(CR - 0.07, CH - 0.02)); prof.push(new THREE.Vector2(0.0, CH - 0.045))
+const candleGeo = new THREE.LatheGeometry(prof, 96)
+// неровный край чаши
+const pos = candleGeo.attributes.position
+for (let i = 0; i < pos.count; i++) { const y = pos.getY(i); if (y > CH - 0.03) { const a = Math.atan2(pos.getZ(i), pos.getX(i)); pos.setY(i, y + 0.035 * Math.sin(a * 3 + 1) + 0.02 * Math.sin(a * 7)) } }
+candleGeo.computeVertexNormals()
+const wax = new THREE.MeshPhysicalMaterial({ color: 0xdcb878, roughness: 0.48, metalness: 0, sheen: 0.4, sheenColor: new THREE.Color(0xffd9a0), clearcoat: 0.25, clearcoatRoughness: 0.5 })
+wax.onBeforeCompile = (s) => {
+  s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying float vY;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvY = position.y;')
+  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vY;')
+    .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vec3(1.0,0.55,0.18) * pow(smoothstep(' + (CH - 0.55).toFixed(2) + ', ' + (CH + 0.04).toFixed(2) + ', vY), 2.2) * 0.85;')
+}
+const CX = 0.95, CZ = 0.8
+const candle = new THREE.Mesh(candleGeo, wax); candle.position.set(CX, 0, CZ); candle.castShadow = true; scene.add(candle)
+// потёки
+for (const [a, len] of [[0.5, 0.42], [2.1, 0.26], [3.9, 0.55], [5.1, 0.18]]) {
+  const pts = []; for (let i = 0; i <= 10; i++) { const k = i / 10; pts.push(new THREE.Vector3((CR + 0.008) * Math.cos(a + 0.03 * Math.sin(k * 6)), CH + 0.02 - k * len, (CR + 0.008) * Math.sin(a + 0.03 * Math.sin(k * 6)))) }
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.022, 10), wax)
+  const drop = new THREE.Mesh(new THREE.SphereGeometry(0.03, 16, 12), wax); drop.position.copy(pts[10])
+  tube.position.set(CX, 0, CZ); drop.position.add(new THREE.Vector3(CX, 0, CZ)); scene.add(tube, drop)
+}
+// фитиль
+const wick = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.01, 0.12, 8), new THREE.MeshStandardMaterial({ color: 0x120a06, roughness: 1 }))
+wick.position.set(CX, CH + 0.02, CZ); wick.rotation.z = 0.12; scene.add(wick)
+// подсвечник-блюдце
+const dish = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.36, 0.05, 64), silver); dish.position.set(CX, 0.025, CZ); dish.castShadow = dish.receiveShadow = true; scene.add(dish)
+
+// пламя: шейдерный билборд (голубое основание, белое ядро, янтарный край)
+const flameMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { t: { value: 0 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(0.,0.,0.,1.); mv.xy += position.xy; gl_Position = projectionMatrix * mv; }`,
+  fragmentShader: `
+    uniform float t; varying vec2 vUv;
+    float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+    float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
+    void main(){
+      vec2 p = vUv - vec2(.5, .18);
+      float sway = (n(vec2(t*1.3, 1.)) - .5) * .08 * (p.y + .1) * 3.;
+      p.x -= sway;
+      p.x += (n(vec2(p.y*6. - t*4., t)) - .5) * .03 * p.y * 3.;
+      // капля: широкая внизу, острая вверху
+      float w = .13 * pow(clamp(1. - p.y/0.72, 0., 1.), .65) * smoothstep(-.12, .04, p.y);
+      float d = abs(p.x) / max(w, 1e-3);
+      float body = smoothstep(1., .55, d) * smoothstep(.72, .1, p.y) * smoothstep(-.11, -.02, p.y);
+      float core = smoothstep(.75, .1, d) * smoothstep(.42, .05, p.y) * smoothstep(-.08, .02, p.y);
+      float blue = smoothstep(.9, .2, d) * smoothstep(.06, -.07, p.y) * smoothstep(-.12, -.05, p.y);
+      vec3 col = vec3(1., .55, .16) * body * 1.6 + vec3(1., .93, .78) * core * 1.8 + vec3(.25,.4,1.) * blue * .8;
+      float glow = exp(-length((vUv - vec2(.5,.3)) * vec2(2.2, 1.4)) * 4.) * .35;
+      col += vec3(1., .6, .25) * glow;
+      gl_FragColor = vec4(col, 1.);
+    }`,
+})
+const flame = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.95), flameMat)
+flame.position.set(CX, CH + 0.12, CZ); scene.add(flame)
+const light = new THREE.PointLight(0xff9a40, 9, 10, 1.5); light.position.set(CX, CH + 0.22, CZ); light.castShadow = true; light.shadow.mapSize.set(1024, 1024); light.shadow.bias = -0.002; scene.add(light)
+scene.add(new THREE.AmbientLight(0x3a2a20, 0.25))
+
+// дым: несколько полупрозрачных шейдерных лент над пламенем
+const smokeMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, uniforms: { t: { value: 0 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
+  fragmentShader: `
+    uniform float t; varying vec2 vUv;
+    float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+    float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
+    float fbm(vec2 p){ float v=0., a=.5; for(int k=0;k<5;k++){ v+=a*n(p); p*=2.02; a*=.5; } return v; }
+    void main(){
+      float y = vUv.y;
+      vec2 q = vec2(fbm(vUv*3. + vec2(0., -t*.25)), fbm(vUv*3. + vec2(4.2, -t*.2)));
+      float x = vUv.x - .5 - (q.x - .5) * .5 * y - sin(y*6. - t*.7) * .06 * y;
+      float w = .015 + y * .22;
+      float col = exp(-x*x/(w*w));
+      float wisp = fbm(vec2(x*8., y*4. - t*.5) + q*2.);
+      float a = col * smoothstep(.25, .8, wisp) * smoothstep(0., .08, y) * smoothstep(1., .45, y) * .85;
+      gl_FragColor = vec4(vec3(.55,.48,.42), a);
+    }`,
+})
+const smoke = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 3.6), smokeMat); smoke.position.set(CX + 0.05, CH + 0.1 + 1.8, CZ - 0.05); scene.add(smoke)
+
+// пылинки в луче
+const N = 400, g = new THREE.BufferGeometry(), arr = new Float32Array(N * 3)
+for (let i = 0; i < N; i++) { arr[i * 3] = (Math.random() - .3) * 6; arr[i * 3 + 1] = Math.random() * 4; arr[i * 3 + 2] = (Math.random() - .5) * 3 }
+g.setAttribute('position', new THREE.BufferAttribute(arr, 3))
+const dust = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffc888, size: 0.012, transparent: true, opacity: .5, depthWrite: false, blending: THREE.AdditiveBlending })); scene.add(dust)
+
+let fl = 1, tg = 1, last = 0
+function frame_(ms) {
+  const t = ms / 1000
+  if (ms - last > 80) { last = ms; tg = 0.85 + Math.random() * 0.25 }
+  fl += (tg - fl) * 0.2
+  light.intensity = 9 * fl; light.position.x = CX + Math.sin(t * 7) * 0.01
+  flameMat.uniforms.t.value = t; smokeMat.uniforms.t.value = t; fogMat.uniforms.t.value = t; fogMat.uniforms.light.value = fl
+  flame.scale.set(1 + (fl - 1) * 0.3, 1 + (fl - 1) * 0.6, 1)
+  dust.rotation.y = t * 0.01
+  r.render(scene, cam); requestAnimationFrame(frame_)
+}
+requestAnimationFrame(frame_)
+</script></body></html>
