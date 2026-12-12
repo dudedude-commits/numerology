@@ -59,6 +59,7 @@ export default function Pay({ id, initialStatus, lang = 'ru' }: { id: string; in
       <div className="pay-body">
         <span className="kaspi">Kaspi</span>{inv?.mode === 'test' && <span className="test-flag">{t.testFlag}</span>}
         <h3 className="num">{t.openFull(amount)}</h3>
+        <p className="pay-who" style={{ marginBottom: 'var(--s2)' }}>{t.method}</p>
         {inv?.merchant && inv.mode !== 'test' && <p className="pay-who">{t.recipient(inv.merchant)}</p>}
 
         {inv?.payUrl && <a className="btn solid pay-main" href={inv.payUrl} target="_blank" rel="noopener">{t.payKaspi(amount)}</a>}

@@ -22,6 +22,8 @@ export const en: Dict = {
     side: 'A birth chart and numerology from your name and the date, hour and place of your birth. You answer five questions about your life, and we read your chart for your situation. The chart and the start of the answer are free; the full reading costs 5,000 ₸.',
     cta: 'Start for free',
     contentsH: 'What the full reading reveals',
+    methodH: 'The Speculum Caeli method: a mirror of the sky and numbers',
+    methodText: 'In the Middle Ages, encyclopedias were called “mirrors”. The 13th-century treatise Speculum astronomiae, attributed to Albertus Magnus, weighed what in the science of the stars deserved trust. Our method continues that line: a precise astronomical calculation of the chart, the classical rules of interpretation and the numerology of your name and date, brought together into one answer to your question. The same details always give the same reading.',
     contentsNote: 'You will see your chart and the first lines of the answer for free, with no sign-up. The full reading opens after payment by Kaspi QR. The calculation is deterministic: the same details always give the same reading.',
     primerBtn: 'See a sample reading',
     contents: [
@@ -86,6 +88,7 @@ export const en: Dict = {
     sunSub: 'The core of your character: who you are becoming.', moonSub: 'Your feelings and what you need to feel at peace.', ascSub: 'First impression: how others see you.',
     skyOf: (born: string) => `The sky on ${born}`,
     sampleFlag: 'Sample: the person is fictional, the reading is real',
+    methodLine: 'A reading by the Speculum Caeli method: a mirror of the sky and numbers',
     h1: (name: string) => `${name}, your chart`,
     personalYear: (y: number, n: number) => `Personal year ${y}: ${n}.`,
     readAnswer: 'Read the answer',
@@ -109,6 +112,7 @@ export const en: Dict = {
   pay: {
     qrAria: 'QR code for payment in Kaspi', qrAlt: 'Shop Kaspi QR', testFlag: 'test mode',
     openFull: (amount: string) => `Open the full answer for ${amount} ₸`,
+    method: 'A reading by the Speculum Caeli method: a mirror of the sky and numbers',
     step1: 'Open the Kaspi.kz app and tap "Kaspi QR".',
     step2: 'Point the camera of another phone at this code.',
     step3manual: (amount: string) => `Enter ${amount} ₸, pay and come back here.`,

@@ -35,6 +35,7 @@ export default function ReadingView({ data, paid, pay, paidAt, sample = false, l
         <Constellation sky={sky} lang={lang} label={t.skyOf(born)} />
         <div className="lift">
           {sample && <span className="sample-flag">{t.sampleFlag}</span>}
+          <p className="method-line">{t.methodLine}</p>
           <p className="who"><b>{i.fullName}</b> · {born}</p>
           <h1 className="display reading-h1">{t.h1(firstName)}</h1>
           <div className="big3">
