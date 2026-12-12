@@ -141,6 +141,23 @@ export const en: Dict = {
     testPageOpen: 'Open the answer',
     testPageConfirm: 'Confirm test payment',
   },
+  rhythm: {
+    h: 'Rhythm of the day', sub: 'The shared numbers of the calendar, the same for everyone. Your personal rhythm by date of birth is in the reading.',
+    day: 'Day', month: 'Month', year: 'Year', more: 'Find your personal year',
+    tone: {
+      '1': 'A good day to start what you have been putting off: the first call, the first draft, the first "yes".',
+      '2': 'A day for agreements. Listen more than you talk, and look for the people going your way.',
+      '3': 'A day of words and ease. Write, tell, invite: what you say today is easily picked up.',
+      '4': 'A day for order. Finish, count, put things in place: dull work pays off today.',
+      '5': 'A day of change and unexpected turns. Leave room in the plan for chance.',
+      '6': 'A day for the people close to you. Home, family, and promises that are overdue.',
+      '7': 'A quiet day. Better to think it through than to rush a decision.',
+      '8': 'A day for business and money. Good for negotiations, accounts and firm decisions.',
+      '9': 'A day of endings. Tie up loose ends, settle debts, let go of what has run its course.',
+      '11': 'A day of intuition. Your first impression today is sharper than long reasoning.',
+      '22': 'A day for big plans. Think about the work of years ahead and take the first practical step.',
+    } as Record<string, string>,
+  },
   tarot: {
     title: 'Card of the day', home: 'Home',
     suitSphere: { wands: 'action, energy, initiative', cups: 'feelings, relationships, creativity', swords: 'thoughts, words, decisions', pentacles: 'money, body, daily life' },
