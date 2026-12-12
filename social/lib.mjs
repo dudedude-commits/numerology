@@ -8,6 +8,7 @@ export const HERE = dirname(fileURLToPath(import.meta.url))
 export const ROOT = join(HERE, '..')
 // Playwright берём глобальный (в облачной среде он предустановлен), иначе локальный: npm i -D playwright
 const { chromium } = createRequire(import.meta.url)('playwright')
+const CHROMIUM_ARGS = ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--allow-file-access-from-files', '--no-sandbox']
 const TEMPLATE = pathToFileURL(join(HERE, 'templates/slide.html')).href
 
 const MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']
@@ -23,17 +24,17 @@ export function addDays(iso, n) {
 export const todayKZ = () => new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10)
 
 /** slides: массив объектов для window.render; сохраняет 01.png, 02.png … в outDir */
-export async function renderSlides(slides, outDir) {
+export async function renderSlides(slides, outDir, { format = 'png' } = {}) {
   mkdirSync(outDir, { recursive: true })
-  const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--allow-file-access-from-files'] })
+  const browser = await chromium.launch({ args: CHROMIUM_ARGS })
   const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 })
   const files = []
   for (const [i, s] of slides.entries()) {
     await page.goto(TEMPLATE)
     const webgl = await page.evaluate((d) => window.render(d), s)
     if (!webgl && i === 0) console.warn('WebGL недоступен — фон без дыма')
-    const f = join(outDir, String(i + 1).padStart(2, '0') + '.png')
-    await page.screenshot({ path: f, type: 'png' })
+    const f = join(outDir, String(i + 1).padStart(2, '0') + (format === 'jpeg' ? '.jpg' : '.png'))
+    await page.screenshot({ path: f, type: format, ...(format === 'jpeg' ? { quality: 92 } : {}) })
     files.push(f)
   }
   await browser.close()

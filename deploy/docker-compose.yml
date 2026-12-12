@@ -19,6 +19,23 @@ services:
     labels:
       - com.centurylinklabs.watchtower.enable=true
 
+  # Автопостинг Instagram: готовит слайды и публикует по расписанию (social/scheduler.mjs).
+  # Картинки пишет в ${DATA_DIR}/ig/media, сайт отдаёт их по адресу /ig/... (Meta скачивает оттуда).
+  social:
+    image: ghcr.io/dudedude-commits/numerology-social:latest
+    container_name: numerology-social
+    restart: unless-stopped
+    environment:
+      IG_MODE: ${IG_MODE:-off}             # off — только готовит картинки, on — публикует
+      IG_TOKEN: ${IG_TOKEN:-}              # долгоживущий токен Instagram (продлевается сам)
+      IG_PUBLIC_BASE: ${IG_PUBLIC_BASE:-https://zerkaloneba.com/ig}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${IG_TELEGRAM_CHAT_ID:-}  # куда слать отчёты о публикациях (необязательно)
+    volumes:
+      - ${DATA_DIR:-./data}/ig:/data/ig
+    labels:
+      - com.centurylinklabs.watchtower.enable=true
+
   cloudflared:
     image: cloudflare/cloudflared:latest
     container_name: numerology-tunnel

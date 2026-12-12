@@ -2,11 +2,11 @@
   "name": "@numerology/social",
   "private": true,
   "type": "module",
-  "description": "Instagram «Зеркало неба»: генерация слайдов (число и карта дня, статьи-карусели) и постановка в Postiz",
+  "description": "Instagram «Зеркало неба»: слайды (число и карта дня, статьи-карусели) и автопостинг через Instagram API",
   "scripts": {
     "day": "node day.mjs",
     "article": "node article.mjs",
-    "publish": "node publish.mjs"
+    "scheduler": "node scheduler.mjs"
   },
   "dependencies": {
     "@fontsource/golos-text": "^5.1.0",
