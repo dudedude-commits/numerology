@@ -9,7 +9,8 @@
  *  - у разных людей в один день карты разные.
  * Карты всегда прямые: «карта дня» даёт установку, а не предупреждение.
  */
-import { TAROT_DECK, TAROT_DISCLAIMER, type TarotCard } from './deck.js'
+import { TAROT_DECK, tarotDeck, tarotDisclaimer, type TarotCard } from './deck.js'
+import type { Locale } from '../i18n.js'
 import { personalYear, personalMonth, personalDay } from '../numerology/pythagorean.js'
 
 export interface DailyTarotInput {
@@ -17,6 +18,8 @@ export interface DailyTarotInput {
   birthDate: string
   /** Местная дата человека 'YYYY-MM-DD' (берите из браузера, а не из UTC сервера) */
   date: string
+  /** Язык текстов карты: 'ru' (по умолчанию), 'kk', 'en'. На выбор карты не влияет */
+  locale?: Locale
 }
 
 export interface DailyTarotResult {
@@ -84,7 +87,7 @@ function cycleOrder(birthDate: string, cycle: number): number[] {
   return order
 }
 
-const ARCANUM_FOR_NUMBER = (n: number) => TAROT_DECK[n === 22 ? 0 : n]
+const ARCANUM_FOR_NUMBER = (n: number, deck: readonly TarotCard[] = TAROT_DECK) => deck[n === 22 ? 0 : n]
 
 export function dailyTarot(inp: DailyTarotInput): DailyTarotResult {
   const b = parseDate(inp.birthDate)
@@ -94,7 +97,8 @@ export function dailyTarot(inp: DailyTarotInput): DailyTarotResult {
   // Отсчёт ведём от общей эпохи, а не от дня рождения: так «стык» не совпадает с днём рождения у всех одинаково.
   const n = d.dayNumber + 1_000_000 // сдвиг, чтобы даты до 1970 давали неотрицательный номер
   const cycle = Math.floor(n / N), pos = n % N
-  const card = TAROT_DECK[cycleOrder(birthKey, cycle)[pos]]
+  const deck = tarotDeck(inp.locale)
+  const card = deck[cycleOrder(birthKey, cycle)[pos]]
   const bp = { year: b.year, month: b.month, day: b.day }
   const py = personalYear(bp, d.year).value
   const pd = personalDay(personalMonth(py, d.month), d.day)
@@ -103,8 +107,8 @@ export function dailyTarot(inp: DailyTarotInput): DailyTarotResult {
     birthDate: birthKey,
     card,
     personalDay: pd,
-    dayArcanum: ARCANUM_FOR_NUMBER(pd),
+    dayArcanum: ARCANUM_FOR_NUMBER(pd, deck),
     cycleDay: pos + 1,
-    disclaimer: TAROT_DISCLAIMER,
+    disclaimer: tarotDisclaimer(inp.locale),
   }
 }

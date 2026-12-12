@@ -14,7 +14,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3
  * Языки, которые уже открыты на сайте. hreflang и sitemap ссылаются только на них, чтобы не вести поисковики на 404.
  * Когда появятся /kz и /en: NEXT_PUBLIC_LIVE_LANGS=ru,kk,en (или поменять значение по умолчанию здесь).
  */
-export const LIVE_LANGS: readonly Lang[] = (process.env.NEXT_PUBLIC_LIVE_LANGS || 'ru').split(',').map((s) => s.trim()).filter((s): s is Lang => (LANGS as readonly string[]).includes(s))
+export const LIVE_LANGS: readonly Lang[] = (process.env.NEXT_PUBLIC_LIVE_LANGS || 'ru,kk,en').split(',').map((s) => s.trim()).filter((s): s is Lang => (LANGS as readonly string[]).includes(s))
 
 const PREFIX: Record<Lang, string> = { ru: '', kk: '/kz', en: '/en' }
 const OG_LOCALE: Record<Lang, string> = { ru: 'ru_RU', kk: 'kk_KZ', en: 'en_US' }

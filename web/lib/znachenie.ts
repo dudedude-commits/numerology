@@ -7,6 +7,7 @@ import N from '../../engine/src/texts/numerology.json'
 import NUM_EXT from '@/content/seo/ru/numbers.json'
 import ARC_EXT from '@/content/seo/ru/arcana.json'
 import { PUBLISHED } from './seo-batches'
+import type { Lang } from './seo'
 
 /**
  * Справочник «Значения»: программные страницы из текстов движка и расширенных текстов (content/seo).
@@ -15,6 +16,8 @@ import { PUBLISHED } from './seo-batches'
  * сотня тонких страниц на новом домене — прямой путь под фильтр за малополезный контент.
  */
 export const MIN_UNIQUE_CHARS = Number(process.env.SEO_MIN_UNIQUE_CHARS ?? 1500)
+/** Языки, на которых есть справочник и калькулятор (тексты пока только русские; kk/en — после перевода и вычитки). */
+export const REF_LANGS: readonly Lang[] = ['ru']
 export const ROOT = '/znachenie'
 
 const c = C as any, m = M as any, n = N as any

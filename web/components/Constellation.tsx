@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import type { Sky, SkyPoint } from '@/lib/sky'
+import { getDict, type Lang } from '@/i18n'
 
 /**
  * Натальная карта как созвездие: планеты — звёзды, аспекты — нити (тёплые красные — напряжение,
@@ -13,7 +14,8 @@ const HIDE = new Set(['meanLilith', 'trueLilith', 'meanNode'])
 
 interface Star { p: SkyPoint; x: number; y: number; lx: number; ly: number }
 
-export default function Constellation({ sky, className = '', label }: { sky: Sky; className?: string; label?: string }) {
+export default function Constellation({ sky, className = '', label, lang = 'ru' }: { sky: Sky; className?: string; label?: string; lang?: Lang }) {
+  const t = getDict(lang).sky
   const box = useRef<HTMLDivElement>(null)
   const cvRef = useRef<HTMLCanvasElement>(null)
   const [tip, setTip] = useState<{ x: number; y: number; p: SkyPoint } | null>(null)
@@ -119,14 +121,14 @@ export default function Constellation({ sky, className = '', label }: { sky: Sky
     return () => { cancelAnimationFrame(raf); ro.disconnect(); el.removeEventListener('pointermove', hit); el.removeEventListener('pointerleave', leave) }
   }, [sky])
 
-  const desc = sky.points.filter((p) => !HIDE.has(p.id)).map((p) => `${p.name} ${p.deg}${p.house ? `, ${p.house} дом` : ''}`).join('; ')
+  const desc = sky.points.filter((p) => !HIDE.has(p.id)).map((p) => `${p.name} ${p.deg}${p.house ? `, ${t.house(p.house)}` : ''}`).join('; ')
   return (
-    <div ref={box} className={`constellation ${className}`} data-constellation role="img" aria-label={`${label ?? 'Натальная карта'}: ${desc}`}>
+    <div ref={box} className={`constellation ${className}`} data-constellation role="img" aria-label={`${label ?? t.chart}: ${desc}`}>
       <canvas ref={cvRef} />
       {tip && (
         <div className="tip" style={{ left: tip.x, top: tip.y }}>
           <b>{tip.p.name}</b>
-          {tip.p.deg}{tip.p.house ? `, ${tip.p.house}-й дом` : ''}{tip.p.retro ? ', ретроградно' : ''}
+          {tip.p.deg}{tip.p.house ? `, ${t.house(tip.p.house)}` : ''}{tip.p.retro ? `, ${t.retro}` : ''}
         </div>
       )}
     </div>

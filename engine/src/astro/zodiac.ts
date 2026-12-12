@@ -64,10 +64,10 @@ export function essentialDignity(body: BodyId, lon: number): { kinds: DignityKin
   if (faceRuler(lon) === p) score += 1
   return { kinds, score, term: termRuler(lon), face: faceRuler(lon) }
 }
-export function formatDeg(lon: number): string {
+export function formatDeg(lon: number, signNames: Record<Sign, string> = SIGN_RU): string {
   // как принято в астрологии — минуты отбрасываются, а не округляются (29°59.9′ остаётся в своём знаке);
   // считаем в целых угловых минутах, чтобы не получить «60′»
   const total = Math.floor(((((lon % 360) + 360) % 360) * 60) + 1e-9) % 21600
   const s = SIGNS[Math.floor(total / 1800)], inSign = total % 1800
-  return `${Math.floor(inSign / 60)}°${String(inSign % 60).padStart(2, '0')}′ ${SIGN_RU[s]}`
+  return `${Math.floor(inSign / 60)}°${String(inSign % 60).padStart(2, '0')}′ ${signNames[s]}`
 }

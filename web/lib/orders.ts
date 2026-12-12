@@ -11,7 +11,7 @@ export type OrderStatus = 'new' | 'pending' | 'awaiting_confirmation' | 'paid' |
 export interface OrderInput {
   fullName: string; sex: 'male' | 'female'
   year: number; month: number; day: number; hour?: number; minute?: number; timeUnknown: boolean
-  city: string; lat: number; lon: number; tz: string
+  city: string; placeId?: number; lat: number; lon: number; tz: string
   question: string
 }
 export interface OrderData { input: OrderInput; answers: import('./quiz').QuizAnswers }
@@ -22,6 +22,8 @@ export interface Order {
   answers: import('./quiz').QuizAnswers
   status: OrderStatus
   amountKzt: number
+  /** Язык, на котором оформлен заказ (страница разбора показывается на языке адреса) */
+  lang?: import('@/i18n').Lang
   payment?: { provider: string; externalId?: string; payUrl?: string; createdAt: string; paidAt?: string; claimedAt?: string; payerName?: string }
 }
 
