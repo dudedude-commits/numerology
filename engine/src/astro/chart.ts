@@ -52,7 +52,7 @@ export interface NatalChart {
   sect: 'day' | 'night' | null
   lots: { fortune: number; spirit: number } | null
   chartRuler: BodyId | null
-  moonPhase: { angle: number; name: string; illumination: number }
+  moonPhase: { angle: number; name: string; illumination: number; /** 0 новолуние … 7 убывающий серп; подписи на других языках — MOON_PHASE_NAMES */ phase: number }
   balance: { elements: Record<Element, number>; modalities: Record<Modality, number> }
   warnings: string[]
 }
@@ -124,7 +124,8 @@ export function calculateNatalChart(b: BirthInput, o: ChartOptions = {}): NatalC
     chartRuler = DOMICILE[signOf(houses.asc)]
   }
   const elong = norm360(moon.lon - sun.lon)
-  const moonPhase = { angle: elong, name: MOON_PHASES[Math.floor(((elong + 22.5) % 360) / 45)], illumination: (1 - Math.cos(elong * Math.PI / 180)) / 2 }
+  const phase = Math.floor(((elong + 22.5) % 360) / 45)
+  const moonPhase = { angle: elong, name: MOON_PHASES[phase], phase, illumination: (1 - Math.cos(elong * Math.PI / 180)) / 2 }
   const aspPoints = points.map((p) => ({ id: p.id, lon: p.lon, speed: p.speed }))
   const aspPts: { id: string; lon: number; speed?: number }[] = aspPoints
   if (angles) aspPts.push({ id: 'asc', lon: angles.asc.lon }, { id: 'mc', lon: angles.mc.lon })

@@ -1,19 +1,21 @@
 /** Сборка понятного разбора: числа и положения из движка + тексты из базы (с указанием источника). */
-import classical from './texts/astro-classical.json' with { type: 'json' }
-import modern from './texts/astro-modern.json' with { type: 'json' }
-import num from './texts/numerology.json' with { type: 'json' }
+import { textsFor } from './texts.js'
+import { REPORT_UI, BODY_NAMES, SIGN_NAMES, DIGNITY_NAMES, ASPECT_NAMES, ANGLE_NAMES, type Locale } from './i18n.js'
 import type { NatalChart } from './astro/chart.js'
 import { ASPECTS, type AspectKind } from './astro/aspects.js'
-import { BODY_RU, SIGN_RU, DIGNITY_RU, signOf } from './astro/zodiac.js'
+import { signOf, formatDeg } from './astro/zodiac.js'
 import type { PythagoreanReport } from './numerology/pythagorean.js'
 
 export interface ReportItem { key: string; title: string; value?: string; text: string; source: string }
 export interface ReportSection { id: string; title: string; intro?: string; items: ReportItem[] }
-const C = classical as any, M = modern as any, N = num as any
+export interface InterpretOptions { locale?: Locale }
 const CLASSIC = ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn']
 const OUTER = ['uranus', 'neptune', 'pluto']
 
-export function interpretChart(ch: NatalChart): ReportSection[] {
+export function interpretChart(ch: NatalChart, o: InterpretOptions = {}): ReportSection[] {
+  const loc = o.locale ?? 'ru', U = REPORT_UI[loc], { classical: C, modern: M } = textsFor(loc)
+  const BODY = BODY_NAMES[loc] as Record<string, string>, SIGN = SIGN_NAMES[loc], DIG = DIGNITY_NAMES[loc]
+  const nameOf = (id: string) => (id === 'asc' ? ANGLE_NAMES[loc].asc : id === 'mc' ? ANGLE_NAMES[loc].mcShort : BODY[id] ?? id)
   const out: ReportSection[] = []
   const planets: ReportItem[] = []
   for (const p of ch.points) {
@@ -21,45 +23,47 @@ export function interpretChart(ch: NatalChart): ReportSection[] {
     const parts: string[] = []; let source = ''
     if (CLASSIC.includes(id)) {
       parts.push(C.planets[id].text)
-      const s = C.planetInSign[id]?.[p.sign]; if (s) parts.push(`${BODY_RU[p.id]} в знаке ${SIGN_RU[p.sign]}: ${s.text}`)
-      if (p.house) { const h = C.planetInHouse[id]?.[String(p.house)]; if (h) parts.push(`В ${p.house}-м доме: ${h.text}`) }
-      source = 'Классика: Птолемей, Валент, Фирмик, Лилли (пересказ)'
+      const s = C.planetInSign[id]?.[p.sign]; if (s) parts.push(`${U.inSign(BODY[p.id], SIGN[p.sign])}: ${s.text}`)
+      if (p.house) { const h = C.planetInHouse[id]?.[String(p.house)]; if (h) parts.push(`${U.inHouseCap(p.house)}: ${h.text}`) }
+      source = U.srcClassic
     } else {
       parts.push(M.planets[id].text)
-      if (OUTER.includes(id)) { const s = M.planetInSign[id]?.[p.sign]; if (s) parts.push(`${BODY_RU[p.id]} в знаке ${SIGN_RU[p.sign]}: ${s}`) }
-      if (p.house) { const h = M.planetInHouse[id]?.[String(p.house)]; if (h) parts.push(`В ${p.house}-м доме: ${h}`) }
-      source = 'Астрология XX века (пересказ своими словами)'
+      if (OUTER.includes(id)) { const s = M.planetInSign[id]?.[p.sign]; if (s) parts.push(`${U.inSign(BODY[p.id], SIGN[p.sign])}: ${s}`) }
+      if (p.house) { const h = M.planetInHouse[id]?.[String(p.house)]; if (h) parts.push(`${U.inHouseCap(p.house)}: ${h}`) }
+      source = U.srcModern
     }
-    const dig = p.dignity && p.dignity.kinds[0] !== 'peregrine' ? `, ${p.dignity.kinds.map((k) => DIGNITY_RU[k]).join(', ')}` : ''
-    planets.push({ key: p.id, title: p.name, value: `${p.formatted}${p.house ? `, ${p.house} дом` : ''}${p.retrograde && !p.id.includes('Node') ? ', ретроградно' : ''}${dig}`, text: parts.join(' '), source })
+    const dig = p.dignity && p.dignity.kinds[0] !== 'peregrine' ? `, ${p.dignity.kinds.map((k) => DIG[k]).join(', ')}` : ''
+    planets.push({ key: p.id, title: BODY[p.id] ?? p.name, value: `${formatDeg(p.lon, SIGN)}${p.house ? `, ${U.house(p.house)}` : ''}${p.retrograde && !p.id.includes('Node') ? `, ${U.retro}` : ''}${dig}`, text: parts.join(' '), source })
   }
-  out.push({ id: 'planets', title: 'Планеты и точки', intro: M.generationalNote, items: planets })
+  out.push({ id: 'planets', title: U.planets, intro: M.generationalNote, items: planets })
   if (ch.angles && ch.houses) {
     const s = signOf(ch.houses.asc)
-    out.push({ id: 'angles', title: 'Асцендент и дома', items: [
-      { key: 'asc', title: 'Асцендент', value: ch.angles.asc.formatted, text: `Знак на восходе — ${SIGN_RU[s]}. ${C.signs[s].text} ${C.houses['1'].text}`, source: 'Классика (пересказ)' },
-      { key: 'mc', title: 'Середина неба (MC)', value: ch.angles.mc.formatted, text: C.houses['10'].text, source: 'Классика (пересказ)' },
-      ...Array.from({ length: 12 }, (_, i) => ({ key: `house${i + 1}`, title: `${i + 1}-й дом`, value: `куспид ${SIGN_RU[signOf(ch.houses!.cusps[i + 1])]}`, text: C.houses[String(i + 1)].text, source: `Валент: ${C.houses[String(i + 1)].valens}; Лилли: ${C.houses[String(i + 1)].lilly}` })),
+    out.push({ id: 'angles', title: U.angles, items: [
+      { key: 'asc', title: ANGLE_NAMES[loc].asc, value: formatDeg(ch.houses.asc, SIGN), text: `${U.risingSign(SIGN[s])} ${C.signs[s].text} ${C.houses['1'].text}`, source: U.srcClassicShort },
+      { key: 'mc', title: ANGLE_NAMES[loc].mc, value: formatDeg(ch.houses.mc, SIGN), text: C.houses['10'].text, source: U.srcClassicShort },
+      ...Array.from({ length: 12 }, (_, i) => ({ key: `house${i + 1}`, title: cap(U.house(i + 1)), value: `${U.cusp} ${SIGN[signOf(ch.houses!.cusps[i + 1])]}`, text: C.houses[String(i + 1)].text, source: U.srcHouse(C.houses[String(i + 1)].valens, C.houses[String(i + 1)].lilly) })),
     ] })
   }
   const asp: ReportItem[] = ch.aspects.filter((a) => ASPECTS[a.kind].major).slice(0, 15).map((a) => ({
     key: `${a.a}-${a.b}-${a.kind}`, title: `${nameOf(a.a)} ${ASPECTS[a.kind].glyph} ${nameOf(a.b)}`,
-    value: `${ASPECTS[a.kind].ru}, орбис ${a.orb.toFixed(1)}°${a.applying === null ? '' : a.applying ? ', сходящийся' : ', расходящийся'}`,
-    text: C.aspects[a.kind as AspectKind]?.text ?? M.minorAspects[a.kind], source: 'Птолемей, Тетрабиблос I.13 (пересказ)',
+    value: `${ASPECT_NAMES[loc][a.kind]}, ${U.orb} ${a.orb.toFixed(1)}°${a.applying === null ? '' : a.applying ? `, ${U.applying}` : `, ${U.separating}`}`,
+    text: C.aspects[a.kind as AspectKind]?.text ?? M.minorAspects[a.kind], source: U.srcPtolemy,
   }))
-  out.push({ id: 'aspects', title: 'Главные аспекты', items: asp })
+  out.push({ id: 'aspects', title: U.aspects, items: asp })
   return out
 }
-const nameOf = (id: string) => (id === 'asc' ? 'Асцендент' : id === 'mc' ? 'MC' : (BODY_RU as any)[id] ?? id)
+const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1)
 
-export function interpretNumerology(r: PythagoreanReport): ReportSection {
-  const item = (role: string, v: number, extra = ''): ReportItem => ({ key: role, title: N.roles[role].title, value: String(v), text: `${N.roles[role].intro} ${N.numbers[String(v)]?.text ?? ''}${extra}`, source: 'Западная нумерология: Баллиетт 1908, Кэмпбелл 1931, Джордан 1965 (пересказ)' })
+export function interpretNumerology(r: PythagoreanReport, o: InterpretOptions = {}): ReportSection {
+  const loc = o.locale ?? 'ru', U = REPORT_UI[loc], N = textsFor(loc).numerology
+  const item = (role: string, v: number, extra = ''): ReportItem => ({ key: role, title: N.roles[role].title, value: String(v), text: `${N.roles[role].intro} ${N.numbers[String(v)]?.text ?? ''}${extra}`, source: U.srcWestern })
   const items: ReportItem[] = [
     item('lifePath', r.lifePath.value), item('expression', r.expression.value), item('soulUrge', r.soulUrge.value),
     item('personality', r.personality.value), item('birthday', r.birthday.value), item('maturity', r.maturity.value),
   ]
-  for (const d of r.karmicDebts) items.push({ key: `debt${d}`, title: `Кармический долг ${d}`, value: String(d), text: N.karmicDebt[String(d)], source: 'Западная нумерология (пересказ)' })
-  for (const l of r.karmicLessons) items.push({ key: `lesson${l}`, title: `Кармический урок ${l}`, value: String(l), text: N.karmicLesson[String(l)], source: 'Западная нумерология (пересказ)' })
-  return { id: 'numerology', title: 'Нумерологический портрет', intro: N.disclaimer, items }
+  for (const d of r.karmicDebts) items.push({ key: `debt${d}`, title: U.karmicDebt(d), value: String(d), text: N.karmicDebt[String(d)], source: U.srcWesternShort })
+  for (const l of r.karmicLessons) items.push({ key: `lesson${l}`, title: U.karmicLesson(l), value: String(l), text: N.karmicLesson[String(l)], source: U.srcWesternShort })
+  return { id: 'numerology', title: U.numerology, intro: N.disclaimer, items }
 }
-export const DISCLAIMER = N.disclaimer as string
+export const DISCLAIMER = textsFor('ru').numerology.disclaimer as string
+export const disclaimerFor = (locale: Locale = 'ru') => textsFor(locale).numerology.disclaimer as string

@@ -20,5 +20,11 @@ export const RUSSIAN: Alphabet = {
 export const ICAO: Record<string, string> = {
   А: 'A', Б: 'B', В: 'V', Г: 'G', Д: 'D', Е: 'E', Ё: 'E', Ж: 'ZH', З: 'Z', И: 'I', Й: 'I', К: 'K', Л: 'L', М: 'M', Н: 'N', О: 'O', П: 'P', Р: 'R', С: 'S', Т: 'T', У: 'U', Ф: 'F', Х: 'KH', Ц: 'TS', Ч: 'CH', Ш: 'SH', Щ: 'SHCH', Ъ: 'IE', Ы: 'Y', Ь: '', Э: 'E', Ю: 'IU', Я: 'IA',
 }
-export const isCyrillic = (s: string) => /[А-ЯЁа-яё]/.test(s)
+export const isCyrillic = (s: string) => /[А-ЯЁа-яёӘәҒғҚқҢңӨөҰұҮүҺһІі]/.test(s)
+/**
+ * Казахские буквы кириллицы → ближайшая русская (решение заказчика, 12.12.2026): так казахские имена
+ * традиционно пишутся в русских документах (Нұрлан → Нурлан, Әлия → Алия). Гласные остаются гласными.
+ */
+export const KAZAKH_TO_RUSSIAN: Record<string, string> = { Ә: 'А', Ғ: 'Г', Қ: 'К', Ң: 'Н', Ө: 'О', Ұ: 'У', Ү: 'У', Һ: 'Х', І: 'И' }
+export const KAZAKH_LETTERS = /[ӘҒҚҢӨҰҮҺІ]/g
 export function transliterateICAO(s: string): string { return [...s.toUpperCase().normalize('NFC')].map((c) => ICAO[c] ?? c).join('') }

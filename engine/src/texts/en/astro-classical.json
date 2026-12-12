@@ -1,0 +1,876 @@
+{
+  "source": "\"Classical Astrology\" reference (project, Dec 2026): a retelling of Ptolemy, Valens, Firmicus and Lilly",
+  "planets": {
+    "sun": {
+      "nature": "Warms and moderately dries; diurnal",
+      "themes": "Mind, reputation, authority, father, honours",
+      "text": "The Sun is your core: will, dignity and whatever you want to shine to others. It shows where you seek recognition and how you step forward as a leader."
+    },
+    "moon": {
+      "nature": "Moistens and warms slightly; nocturnal",
+      "themes": "Body, mother, home, household, livelihood, moves",
+      "text": "The Moon is emotion, habit and the feeling of home. It speaks of what brings you calm, how you care for yourself and others, and how you react when there is no time to think."
+    },
+    "mercury": {
+      "nature": "Changeable: now drying, now moistening",
+      "themes": "Education, writing, speech, accounts, trade, siblings and the young",
+      "text": "Mercury is mind and speech: how you learn, think, negotiate and count. It is flexible and adapts to its surroundings, so in a chart it depends especially on its neighbours."
+    },
+    "venus": {
+      "nature": "Moderately warms and moistens; benefic",
+      "themes": "Love, friendship, beauty, music, crafts, good bargains",
+      "text": "Venus is what you love and find beautiful: relationships, art, pleasure, the gift of getting along. It shows your taste and how you attract people."
+    },
+    "mars": {
+      "nature": "Dries and burns; malefic",
+      "themes": "Strength, struggle, quarrels, fire and iron, commanders, the hunt",
+      "text": "Mars is energy, courage and drive. It shows how you act, defend yourself and get what you want; without an outlet its force turns into irritation."
+    },
+    "jupiter": {
+      "nature": "Moderately warms and moistens; benefic",
+      "themes": "Children, friendship with the powerful, prosperity, justice, office, gifts",
+      "text": "Jupiter is generosity, growth and faith in the best. It shows where luck comes more easily, where you are ready to learn and share, and it warns of a taste for excess."
+    },
+    "saturn": {
+      "nature": "Cools and dries; malefic",
+      "themes": "Obstacles, delays, land, managing others' property, high posts",
+      "text": "Saturn is time, discipline and responsibility. Where it stands, nothing comes at once, but what is built with patience lasts a long time."
+    }
+  },
+  "signs": {
+    "aries": {
+      "elementType": "Fire, cardinal (movable)",
+      "ruler": "Mars",
+      "exaltation": "Sun",
+      "detriment": "Venus",
+      "fall": "Saturn",
+      "text": "The initiator: directness, courage, the wish to be first. Catches fire quickly and cools just as fast."
+    },
+    "taurus": {
+      "elementType": "Earth, fixed",
+      "ruler": "Venus",
+      "exaltation": "Moon",
+      "detriment": "Mars",
+      "fall": "—",
+      "text": "Steadiness, sensuality, love of comfort and things that last. Slow to decide, but holds on firmly."
+    },
+    "gemini": {
+      "elementType": "Air, mutable (double)",
+      "ruler": "Mercury",
+      "exaltation": "—",
+      "detriment": "Jupiter",
+      "fall": "—",
+      "text": "Curiosity, sociability, lightness of thought. Interested in many things and switches easily."
+    },
+    "cancer": {
+      "elementType": "Water, cardinal (movable)",
+      "ruler": "Moon",
+      "exaltation": "Jupiter",
+      "detriment": "Saturn",
+      "fall": "Mars",
+      "text": "Care, memory, attachment to home and loved ones. Sensitive and good at protecting its own."
+    },
+    "leo": {
+      "elementType": "Fire, fixed",
+      "ruler": "Sun",
+      "exaltation": "—",
+      "detriment": "Saturn",
+      "fall": "—",
+      "text": "Dignity, generosity, a need for recognition. Wants to create and to be seen."
+    },
+    "virgo": {
+      "elementType": "Earth, mutable (double)",
+      "ruler": "Mercury",
+      "exaltation": "Mercury",
+      "detriment": "Jupiter",
+      "fall": "Venus",
+      "text": "Attention to detail, a practical mind, the wish to be useful. Inclined to analysis and self-criticism."
+    },
+    "libra": {
+      "elementType": "Air, cardinal (movable)",
+      "ruler": "Venus",
+      "exaltation": "Saturn",
+      "detriment": "Mars",
+      "fall": "Sun",
+      "text": "A sense of measure, fairness, a focus on partnership. Seeks balance and beauty."
+    },
+    "scorpio": {
+      "elementType": "Water, fixed",
+      "ruler": "Mars",
+      "exaltation": "—",
+      "detriment": "Venus",
+      "fall": "Moon",
+      "text": "Depth, intensity of feeling, persistence. Not afraid of what is difficult or hidden."
+    },
+    "sagittarius": {
+      "elementType": "Fire, mutable (double)",
+      "ruler": "Jupiter",
+      "exaltation": "—",
+      "detriment": "Mercury",
+      "fall": "—",
+      "text": "Broad views, a pull towards travel and meaning, optimism. Loves freedom and learning."
+    },
+    "capricorn": {
+      "elementType": "Earth, cardinal (movable)",
+      "ruler": "Saturn",
+      "exaltation": "Mars",
+      "detriment": "Moon",
+      "fall": "Jupiter",
+      "text": "Determination, practicality, respect for rules. Builds for the long term."
+    },
+    "aquarius": {
+      "elementType": "Air, fixed",
+      "ruler": "Saturn",
+      "exaltation": "—",
+      "detriment": "Sun",
+      "fall": "—",
+      "text": "Independent thinking, ideas for the good of the community, loyalty to principles."
+    },
+    "pisces": {
+      "elementType": "Water, mutable (double)",
+      "ruler": "Jupiter",
+      "exaltation": "Venus",
+      "detriment": "Mercury",
+      "fall": "Mercury",
+      "text": "Compassion, imagination, receptivity. Senses atmosphere and people finely."
+    }
+  },
+  "houses": {
+    "1": {
+      "valens": "Ascendant, \"the helm\", life, body, breath",
+      "lilly": "Life, appearance, temperament",
+      "joy": "Mercury",
+      "text": "You yourself: temperament, appearance, first impressions and the way you begin anything."
+    },
+    "2": {
+      "valens": "Livelihood, \"the gate of Hades\", giving and receiving",
+      "lilly": "Possessions, money, movable goods",
+      "joy": "—",
+      "text": "Money, belongings and the resources you rely on, along with your attitude to earning and spending."
+    },
+    "3": {
+      "valens": "\"The Goddess\", brothers, kin, friends, journeys",
+      "lilly": "Brothers and sisters, neighbours, short journeys, letters",
+      "joy": "Moon",
+      "text": "Your close circle and everyday communication: siblings, neighbours, study, trips and correspondence."
+    },
+    "4": {
+      "valens": "Home, parents, property, real estate, changes of place",
+      "lilly": "Father, lands and houses, inheritance, \"the end of the matter\"",
+      "joy": "—",
+      "text": "Roots: family, home, parents and what you lean on inside. The classical authors also saw here the outcome of any matter."
+    },
+    "5": {
+      "valens": "\"Good Fortune\", children, friendship, good deeds",
+      "lilly": "Children, pleasures, feasts, gifts",
+      "joy": "Venus",
+      "text": "The joy of life: creativity, love, play, children and everything you do from the heart."
+    },
+    "6": {
+      "valens": "\"Bad Fortune\", servants, enmity, ailments",
+      "lilly": "Servants, small cattle, illnesses",
+      "joy": "Mars",
+      "text": "Daily life and work: handiwork, routine, subordinates, pets and looking after yourself."
+    },
+    "7": {
+      "valens": "Descendant, marriage, union, friendship, journeys",
+      "lilly": "Marriage, partners, open enemies, lawsuits",
+      "joy": "—",
+      "text": "Other people face to face: marriage, business partners, contracts and open rivals."
+    },
+    "8": {
+      "valens": "\"The Idle Place\", inheritance from the dead, law",
+      "lilly": "Inheritances, dowry, other people's money",
+      "joy": "—",
+      "text": "Shared and other people's resources: inheritance, debts, loans, a partner's money and deep change."
+    },
+    "9": {
+      "valens": "\"The God\", travel, foreigners, religion, astrology, oracles",
+      "lilly": "Long journeys, faith, learning, dreams",
+      "joy": "Sun",
+      "text": "The far horizon: travel, higher education, worldview, faith and the search for meaning."
+    },
+    "10": {
+      "valens": "Occupation, rank, success, new ventures",
+      "lilly": "Honours, profession, authority, mother",
+      "joy": "—",
+      "text": "Calling and reputation: career, standing in society and what you are known for."
+    },
+    "11": {
+      "valens": "\"The Good Spirit\", friends, hopes, gifts",
+      "lilly": "Friends, hopes, patrons, \"the king's money\"",
+      "joy": "Jupiter",
+      "text": "Friends, kindred spirits, patrons and your hopes for the future."
+    },
+    "12": {
+      "valens": "\"The Bad Spirit\", foreign lands, enmity, dangers, lawsuits",
+      "lilly": "Secret enemies, sorrows, confinement, large cattle",
+      "joy": "Saturn",
+      "text": "What is hidden and secluded: things that happen behind the scenes, secret opponents, inner work and a need for quiet."
+    }
+  },
+  "planetInSign": {
+    "sun": {
+      "aries": {
+        "text": "Bright will and courage. You take the initiative easily and inspire others by example.",
+        "note": "exaltation"
+      },
+      "taurus": {
+        "text": "Calm persistence. You shine through reliability, taste and the ability to see things through.",
+        "note": null
+      },
+      "gemini": {
+        "text": "A lively mind and sociability. Your strength lies in words, ideas and connecting people.",
+        "note": null
+      },
+      "cancer": {
+        "text": "A warm, caring Sun. You open up among your own and draw strength from family and memory.",
+        "note": null
+      },
+      "leo": {
+        "text": "The Sun at home. Generosity, dignity and a need to create what others see and value.",
+        "note": "domicile"
+      },
+      "virgo": {
+        "text": "Precision and service. You shine through usefulness, skill and attention to detail.",
+        "note": null
+      },
+      "libra": {
+        "text": "Finding yourself through partnership. Harmony matters to you, and the main task is not to dissolve in other people's expectations.",
+        "note": "fall"
+      },
+      "scorpio": {
+        "text": "Concentrated power. You get deeply involved and are not afraid of difficult subjects.",
+        "note": null
+      },
+      "sagittarius": {
+        "text": "Optimism and a search for meaning. You are led by ideas, travel and the wish to grow.",
+        "note": null
+      },
+      "capricorn": {
+        "text": "A long-distance Sun. Recognition comes through work, responsibility and patience.",
+        "note": null
+      },
+      "aquarius": {
+        "text": "Independence and ideas for the many. You shine in a team, though personal recognition may matter less.",
+        "note": "detriment"
+      },
+      "pisces": {
+        "text": "The soft light of compassion. Your strength is imagination, sensitivity and readiness to help.",
+        "note": null
+      }
+    },
+    "moon": {
+      "aries": {
+        "text": "Quick, hot emotions. You flare up easily but calm down just as fast.",
+        "note": null
+      },
+      "taurus": {
+        "text": "Steady feelings. You find peace in comfort, nature, good food and predictability.",
+        "note": "exaltation"
+      },
+      "gemini": {
+        "text": "Feeling through conversation. You need to talk an experience over to understand it.",
+        "note": null
+      },
+      "cancer": {
+        "text": "Deep attachment to home and loved ones. You notice other people's moods keenly.",
+        "note": "domicile"
+      },
+      "leo": {
+        "text": "A warm, generous heart. You need your care to be noticed and appreciated.",
+        "note": null
+      },
+      "virgo": {
+        "text": "Care through deeds. Calm comes when everything is in its place.",
+        "note": null
+      },
+      "libra": {
+        "text": "A need for harmony. Quarrels throw you off balance, while beauty and agreement soothe you.",
+        "note": null
+      },
+      "scorpio": {
+        "text": "Strong, hidden feelings. You are slow to trust, but once attached, you mean it.",
+        "note": "fall"
+      },
+      "sagittarius": {
+        "text": "Emotional freedom. New places, ideas and open space lift your mood.",
+        "note": null
+      },
+      "capricorn": {
+        "text": "Reserved feelings. You show love through reliability and actions rather than words.",
+        "note": "detriment"
+      },
+      "aquarius": {
+        "text": "Friendly, even emotions. You need personal space even with those closest to you.",
+        "note": null
+      },
+      "pisces": {
+        "text": "Fine receptivity. You absorb the moods around you, so it is important to protect your boundaries.",
+        "note": null
+      }
+    },
+    "mercury": {
+      "aries": {
+        "text": "Fast, direct thinking. You decide on the move and speak plainly.",
+        "note": null
+      },
+      "taurus": {
+        "text": "Thorough thinking. You think slowly, but your conclusions hold for a long time.",
+        "note": null
+      },
+      "gemini": {
+        "text": "The mind in its element. Curiosity, easy speech, interest in everything at once.",
+        "note": "domicile"
+      },
+      "cancer": {
+        "text": "Memory and intuition. You think in images and remember what touched your feelings.",
+        "note": null
+      },
+      "leo": {
+        "text": "Confident, vivid speech. You know how to persuade and tell a story people listen to.",
+        "note": null
+      },
+      "virgo": {
+        "text": "An analytical mind. Precision, logic and a love of order in knowledge.",
+        "note": "domicile and exaltation"
+      },
+      "libra": {
+        "text": "A diplomatic mind. You weigh both sides and look for a fair solution.",
+        "note": null
+      },
+      "scorpio": {
+        "text": "Insight. You are drawn to what is hidden and know how to ask precise questions.",
+        "note": null
+      },
+      "sagittarius": {
+        "text": "A broad view. Big ideas come more easily than details, and that is worth keeping in mind.",
+        "note": "detriment"
+      },
+      "capricorn": {
+        "text": "A practical, structured mind. You think in plans and deadlines.",
+        "note": null
+      },
+      "aquarius": {
+        "text": "Original thinking. You love unusual ideas and look at things from the outside.",
+        "note": null
+      },
+      "pisces": {
+        "text": "Imaginative, intuitive thinking. Imagination is stronger than logic, so it helps to write thoughts down and check them.",
+        "note": "detriment and fall"
+      }
+    },
+    "venus": {
+      "aries": {
+        "text": "Passionate, direct love. You fall in love quickly and enjoy the pursuit.",
+        "note": "detriment"
+      },
+      "taurus": {
+        "text": "Sensuality and loyalty. You value comfort, beauty and reliability in relationships.",
+        "note": "domicile"
+      },
+      "gemini": {
+        "text": "Love through conversation. You are attracted by intelligence, wit and lightness.",
+        "note": null
+      },
+      "cancer": {
+        "text": "Tenderness and care. For you, love means home and a sense of safety.",
+        "note": null
+      },
+      "leo": {
+        "text": "Generous, vivid love. You like to court beautifully and to be admired.",
+        "note": null
+      },
+      "virgo": {
+        "text": "Love in the small things. You show feelings through care but can be too demanding.",
+        "note": "fall"
+      },
+      "libra": {
+        "text": "Harmony and grace. A gift for partnership, diplomacy and art.",
+        "note": "domicile"
+      },
+      "scorpio": {
+        "text": "Deep, all-consuming love. Complete trust and sincerity matter to you.",
+        "note": "detriment"
+      },
+      "sagittarius": {
+        "text": "Free love. You are drawn to broad-minded people and to travelling together.",
+        "note": null
+      },
+      "capricorn": {
+        "text": "Serious feelings. You choose for the long term and value a partner's standing and reliability.",
+        "note": null
+      },
+      "aquarius": {
+        "text": "Friendship at the heart of love. Equality and freedom matter to you.",
+        "note": null
+      },
+      "pisces": {
+        "text": "Romance and compassion. Unconditional love and a fine taste in art.",
+        "note": "exaltation"
+      }
+    },
+    "mars": {
+      "aries": {
+        "text": "Pure energy. Decisiveness, courage, a fast start.",
+        "note": "domicile"
+      },
+      "taurus": {
+        "text": "Slow but unstoppable strength. You are hard to move and just as hard to stop.",
+        "note": "detriment"
+      },
+      "gemini": {
+        "text": "Energy in words. You argue with zest and act on several fronts at once.",
+        "note": null
+      },
+      "cancer": {
+        "text": "Strength in defence of your own. Anger often comes out as hurt; it helps to speak about it directly.",
+        "note": "fall"
+      },
+      "leo": {
+        "text": "Proud courage. You act openly and like to lead.",
+        "note": null
+      },
+      "virgo": {
+        "text": "Energy at work. You are methodical, hard-working and love to bring things to perfection.",
+        "note": null
+      },
+      "libra": {
+        "text": "Fighting for fairness. It is easier for you to act together with someone than alone.",
+        "note": "detriment"
+      },
+      "scorpio": {
+        "text": "Concentrated will. Endurance, strategy and the ability to go all the way.",
+        "note": "domicile"
+      },
+      "sagittarius": {
+        "text": "Energy for the sake of an idea. Goals, travel and sport set you alight.",
+        "note": null
+      },
+      "capricorn": {
+        "text": "Disciplined strength. You know how to direct your efforts towards a distant goal.",
+        "note": "exaltation"
+      },
+      "aquarius": {
+        "text": "Action for a common cause. You defend principles and freedom.",
+        "note": null
+      },
+      "pisces": {
+        "text": "Soft, indirect strength. You act on inspiration and for the sake of others.",
+        "note": null
+      }
+    },
+    "jupiter": {
+      "aries": {
+        "text": "Generosity through courage. Luck comes when you dare to go first.",
+        "note": null
+      },
+      "taurus": {
+        "text": "Growth through patience. Material well-being builds up gradually.",
+        "note": null
+      },
+      "gemini": {
+        "text": "Wide interests. Growth through study and communication; the key is not to scatter yourself.",
+        "note": "detriment"
+      },
+      "cancer": {
+        "text": "Generous care. Well-being is tied to family, home and kindness to people.",
+        "note": "exaltation"
+      },
+      "leo": {
+        "text": "Magnanimity and scope. You share generously and inspire others.",
+        "note": null
+      },
+      "virgo": {
+        "text": "Growth through small things and usefulness. Luck lies in careful work, not grand gestures.",
+        "note": "detriment"
+      },
+      "libra": {
+        "text": "Fairness and partnership. Luck comes through alliances and agreements.",
+        "note": null
+      },
+      "scorpio": {
+        "text": "Depth and resources. Growth through hard tasks and shared finances.",
+        "note": null
+      },
+      "sagittarius": {
+        "text": "Jupiter at home. Optimism, wisdom, a love of knowledge and travel.",
+        "note": "domicile"
+      },
+      "capricorn": {
+        "text": "Cautious growth. Luck comes slowly, through responsibility and real results.",
+        "note": "fall"
+      },
+      "aquarius": {
+        "text": "Generosity towards society. You grow through friends, teams and new ideas.",
+        "note": null
+      },
+      "pisces": {
+        "text": "Kindness and compassion. Growth through helping others, faith and creativity.",
+        "note": "domicile"
+      }
+    },
+    "saturn": {
+      "aries": {
+        "text": "A lesson in patience. You have to learn to channel your impulses and see them through.",
+        "note": "fall"
+      },
+      "taurus": {
+        "text": "Thrift and endurance. You build a material base slowly but solidly.",
+        "note": null
+      },
+      "gemini": {
+        "text": "A serious mind. You study thoroughly and value precise words.",
+        "note": null
+      },
+      "cancer": {
+        "text": "Responsibility for the family. The lesson is to allow yourself warmth and trust.",
+        "note": "detriment"
+      },
+      "leo": {
+        "text": "Recognition through work. The lesson is to show yourself without waiting for permission.",
+        "note": "detriment"
+      },
+      "virgo": {
+        "text": "Method and reliability. You are a master of organisation and difficult tasks.",
+        "note": null
+      },
+      "libra": {
+        "text": "Fairness and loyalty. You take commitments and agreements seriously.",
+        "note": "exaltation"
+      },
+      "scorpio": {
+        "text": "Resilience. You withstand long pressure and know how to keep secrets.",
+        "note": null
+      },
+      "sagittarius": {
+        "text": "Serious convictions. Your views take a long time to form but stay with you for good.",
+        "note": null
+      },
+      "capricorn": {
+        "text": "Saturn at home. Discipline, ambition and the ability to build for the long term.",
+        "note": "domicile"
+      },
+      "aquarius": {
+        "text": "Principle. You build systems and communities on clear rules.",
+        "note": "domicile"
+      },
+      "pisces": {
+        "text": "Patience and compassion. The lesson is to set boundaries without losing kindness.",
+        "note": null
+      }
+    }
+  },
+  "planetInHouse": {
+    "sun": {
+      "1": {
+        "text": "A strong personality. You are noticeable, confident and set the tone yourself."
+      },
+      "2": {
+        "text": "Self-respect is tied to your ability to earn and manage resources."
+      },
+      "3": {
+        "text": "You shine in conversation, study and among family; words are your tool."
+      },
+      "4": {
+        "text": "Home and family are the centre of life; over time you become the pillar of your clan."
+      },
+      "5": {
+        "text": "Creativity, love and children bring you joy and a sense of meaning."
+      },
+      "6": {
+        "text": "You open up through work and craft when you see the use of your labour."
+      },
+      "7": {
+        "text": "Partners play the leading role in your life; you grow through alliances."
+      },
+      "8": {
+        "text": "You are drawn to deep subjects, shared resources and transformation."
+      },
+      "9": {
+        "text": "The Sun in its \"joy\". Travel, knowledge and your worldview carry you forward."
+      },
+      "10": {
+        "text": "Career and reputation are on display; you strive for recognition and responsibility."
+      },
+      "11": {
+        "text": "Friends, communities and patrons help you make your dreams real."
+      },
+      "12": {
+        "text": "Your strength shows behind the scenes: in quiet, in helping others, in inner work."
+      }
+    },
+    "moon": {
+      "1": {
+        "text": "Emotions on your face. You respond keenly to your surroundings and easily win people over."
+      },
+      "2": {
+        "text": "Finances depend on mood; a money reserve gives you confidence."
+      },
+      "3": {
+        "text": "The Moon in its \"joy\". You love trips, correspondence and talking with family."
+      },
+      "4": {
+        "text": "Deep attachment to home, family and the past."
+      },
+      "5": {
+        "text": "Warmth towards children, creativity and small joys."
+      },
+      "6": {
+        "text": "You care through deeds; the key is not to dissolve in other people's needs."
+      },
+      "7": {
+        "text": "You look for emotional closeness and support in a partner."
+      },
+      "8": {
+        "text": "Strong, hidden feelings; an interest in mysteries and psychology."
+      },
+      "9": {
+        "text": "A pull towards faraway places, new cultures and faith."
+      },
+      "10": {
+        "text": "Public life, working with people; fame may come and go in waves."
+      },
+      "11": {
+        "text": "Friends become family; the support of your circle matters to you."
+      },
+      "12": {
+        "text": "A rich inner world; you need time alone with yourself."
+      }
+    },
+    "mercury": {
+      "1": {
+        "text": "Mercury in its \"joy\". A lively mind, talkativeness, a youthful air."
+      },
+      "2": {
+        "text": "You earn with your mind: trade, writing, calculation, brokering."
+      },
+      "3": {
+        "text": "You love to study, write and talk; good relations with siblings."
+      },
+      "4": {
+        "text": "The mind turns to home and roots; an interest in family history."
+      },
+      "5": {
+        "text": "Playful intellect, wit, creativity with words."
+      },
+      "6": {
+        "text": "A neat, businesslike mind; good at work that demands precision."
+      },
+      "7": {
+        "text": "You value partners who are interesting to talk to; you negotiate well."
+      },
+      "8": {
+        "text": "A deep, investigative mind with an interest in the hidden."
+      },
+      "9": {
+        "text": "A pull towards philosophy, languages, travel and study."
+      },
+      "10": {
+        "text": "Your profession is tied to words, knowledge or trade."
+      },
+      "11": {
+        "text": "Many acquaintances and ideas; friends are your source of information."
+      },
+      "12": {
+        "text": "Thoughts run deep; you work well alone, in research or archives."
+      }
+    },
+    "venus": {
+      "1": {
+        "text": "Charm and a sense of style; people enjoy being around you."
+      },
+      "2": {
+        "text": "Money comes through beauty, art or pleasant things."
+      },
+      "3": {
+        "text": "Warm relations with family, graceful speech."
+      },
+      "4": {
+        "text": "A cosy home and peace in the family."
+      },
+      "5": {
+        "text": "Venus in its \"joy\". Love, creativity, pleasures and children."
+      },
+      "6": {
+        "text": "You love beauty at work; good relations with colleagues."
+      },
+      "7": {
+        "text": "Partnership and marriage are an important part of life; Firmicus sees here a late but lasting union."
+      },
+      "8": {
+        "text": "Gain through partners, gifts or inheritance."
+      },
+      "9": {
+        "text": "A love of travel, the art of other cultures, the romance of distant lands."
+      },
+      "10": {
+        "text": "A career in art, beauty or working with people; a pleasant reputation."
+      },
+      "11": {
+        "text": "Many friends and the support of influential people."
+      },
+      "12": {
+        "text": "A secret attachment, or a quiet, private love of art."
+      }
+    },
+    "mars": {
+      "1": {
+        "text": "Energy and courage; you act at once."
+      },
+      "2": {
+        "text": "You earn actively and quickly, but spend easily too."
+      },
+      "3": {
+        "text": "Plain speaking; arguments with relatives are possible, so watch your tone."
+      },
+      "4": {
+        "text": "Energy at home: renovations, changes; family conflicts are best resolved openly."
+      },
+      "5": {
+        "text": "Excitement, sport, passionate love."
+      },
+      "6": {
+        "text": "Mars in its \"joy\". Hard work and strength on the job."
+      },
+      "7": {
+        "text": "Active, passionate partners; relationships call for the art of negotiation."
+      },
+      "8": {
+        "text": "Courage in crises and in handling other people's resources."
+      },
+      "9": {
+        "text": "Fighting for your beliefs, a love of adventure."
+      },
+      "10": {
+        "text": "Ambition and leadership; Firmicus sees here commanders and leaders."
+      },
+      "11": {
+        "text": "Active friends, team spirit."
+      },
+      "12": {
+        "text": "Hidden energy; it helps to channel it into sport or inner work."
+      }
+    },
+    "jupiter": {
+      "1": {
+        "text": "Firmicus: \"noble, respected, beloved\". Optimism and people's trust."
+      },
+      "2": {
+        "text": "Favourable for finances; you know how to make money grow."
+      },
+      "3": {
+        "text": "Good relations with relatives, success in study."
+      },
+      "4": {
+        "text": "A prosperous home and solid support in the family."
+      },
+      "5": {
+        "text": "Joy from children and creativity."
+      },
+      "6": {
+        "text": "Luck at work and the support of colleagues."
+      },
+      "7": {
+        "text": "Generous, reliable partners."
+      },
+      "8": {
+        "text": "Gain through partners or inheritance."
+      },
+      "9": {
+        "text": "Wisdom, faith, fortunate travel and education."
+      },
+      "10": {
+        "text": "Recognition, high positions, a good reputation."
+      },
+      "11": {
+        "text": "Jupiter in its \"joy\". Influential friends and hopes fulfilled."
+      },
+      "12": {
+        "text": "Quiet help in hard moments; generosity without fanfare."
+      }
+    },
+    "saturn": {
+      "1": {
+        "text": "Seriousness from childhood; you grow up early and learn to rely on yourself."
+      },
+      "2": {
+        "text": "Money comes through work; over time you build a solid reserve."
+      },
+      "3": {
+        "text": "Caution with words; study takes effort but gives depth."
+      },
+      "4": {
+        "text": "Responsibility for family and home; traditions and roots carry weight."
+      },
+      "5": {
+        "text": "A serious attitude to love and children; joy comes with time."
+      },
+      "6": {
+        "text": "Patience at work; reliability and consistency are valued."
+      },
+      "7": {
+        "text": "Late or serious relationships; loyalty and commitment are valued."
+      },
+      "8": {
+        "text": "Restraint in dealing with other people's money; a deep rethinking of life."
+      },
+      "9": {
+        "text": "Serious convictions, an interest in philosophy and tradition."
+      },
+      "10": {
+        "text": "A career built slowly but surely; the summit comes with time."
+      },
+      "11": {
+        "text": "Few friends, but loyal ones; caution in plans."
+      },
+      "12": {
+        "text": "Saturn in its \"joy\". Inner discipline, a love of solitude and focused work."
+      }
+    }
+  },
+  "aspects": {
+    "conjunction": {
+      "ptolemy": "Not an aspect in the strict sense but a \"being together\": it strengthens both planets, for good or ill depending on their nature",
+      "text": "Two planets act as one. Their qualities merge, and this area of life carries a particularly strong emphasis for you."
+    },
+    "sextile": {
+      "ptolemy": "Harmonious, gentle; signs of the same \"gender\"",
+      "text": "An easy link and an opportunity. The planets help each other if you take the first step."
+    },
+    "square": {
+      "ptolemy": "Inharmonious; signs of different \"gender\" and quarrelling elements",
+      "text": "Inner tension that pushes you to act. The conflict between two principles becomes a source of growth once you find a compromise between them."
+    },
+    "trine": {
+      "ptolemy": "The most harmonious; signs of the same element",
+      "text": "A natural talent. Two sides of your nature support each other effortlessly."
+    },
+    "opposition": {
+      "ptolemy": "Inharmonious; a standing against",
+      "text": "Two forces pull in different directions. The task is balance: you often see one of the sides in other people."
+    }
+  },
+  "strongWeak": {
+    "saturn": {
+      "strong": "Depth of thought, rigour, diligence, thrift",
+      "growth": "Suspiciousness, gloom, stinginess"
+    },
+    "jupiter": {
+      "strong": "Magnanimity, generosity, kindness, fairness",
+      "growth": "Extravagance, overconfidence"
+    },
+    "mars": {
+      "strong": "Nobility, courage, the ability to lead",
+      "growth": "Rudeness, a quick temper, recklessness"
+    },
+    "venus": {
+      "strong": "Friendliness, cheerfulness, a love of art",
+      "growth": "Carelessness, dependence on pleasures"
+    },
+    "mercury": {
+      "strong": "Wisdom, quick wit, learning, precise calculation",
+      "growth": "Absent-mindedness, inconstancy, a tendency to be cunning"
+    }
+  }
+}
