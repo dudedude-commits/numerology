@@ -4,8 +4,8 @@ export const SIGNS = ['aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo', 'li
 export type Sign = typeof SIGNS[number]
 export const SIGN_RU: Record<Sign, string> = { aries: 'Овен', taurus: 'Телец', gemini: 'Близнецы', cancer: 'Рак', leo: 'Лев', virgo: 'Дева', libra: 'Весы', scorpio: 'Скорпион', sagittarius: 'Стрелец', capricorn: 'Козерог', aquarius: 'Водолей', pisces: 'Рыбы' }
 export const SIGN_GLYPH: Record<Sign, string> = { aries: '♈', taurus: '♉', gemini: '♊', cancer: '♋', leo: '♌', virgo: '♍', libra: '♎', scorpio: '♏', sagittarius: '♐', capricorn: '♑', aquarius: '♒', pisces: '♓' }
-export const BODY_RU: Record<BodyId, string> = { sun: 'Солнце', moon: 'Луна', mercury: 'Меркурий', venus: 'Венера', mars: 'Марс', jupiter: 'Юпитер', saturn: 'Сатурн', uranus: 'Уран', neptune: 'Нептун', pluto: 'Плутон', meanNode: 'Северный узел (средний)', trueNode: 'Северный узел (истинный)', meanLilith: 'Лилит (средняя)', trueLilith: 'Лилит (истинная)' }
-export const BODY_GLYPH: Record<BodyId, string> = { sun: '☉', moon: '☽', mercury: '☿', venus: '♀', mars: '♂', jupiter: '♃', saturn: '♄', uranus: '♅', neptune: '♆', pluto: '♇', meanNode: '☊', trueNode: '☊', meanLilith: '⚸', trueLilith: '⚸' }
+export const BODY_RU: Record<BodyId, string> = { sun: 'Солнце', moon: 'Луна', mercury: 'Меркурий', venus: 'Венера', mars: 'Марс', jupiter: 'Юпитер', saturn: 'Сатурн', uranus: 'Уран', neptune: 'Нептун', pluto: 'Плутон', chiron: 'Хирон', meanNode: 'Северный узел (средний)', trueNode: 'Северный узел (истинный)', meanLilith: 'Лилит (средняя)', trueLilith: 'Лилит (истинная)' }
+export const BODY_GLYPH: Record<BodyId, string> = { sun: '☉', moon: '☽', mercury: '☿', venus: '♀', mars: '♂', jupiter: '♃', saturn: '♄', uranus: '♅', neptune: '♆', pluto: '♇', chiron: '⚷', meanNode: '☊', trueNode: '☊', meanLilith: '⚸', trueLilith: '⚸' }
 export type Element = 'fire' | 'earth' | 'air' | 'water'
 export type Modality = 'cardinal' | 'fixed' | 'mutable'
 export const ELEMENT_RU: Record<Element, string> = { fire: 'Огонь', earth: 'Земля', air: 'Воздух', water: 'Вода' }
@@ -65,8 +65,9 @@ export function essentialDignity(body: BodyId, lon: number): { kinds: DignityKin
   return { kinds, score, term: termRuler(lon), face: faceRuler(lon) }
 }
 export function formatDeg(lon: number): string {
-  const l = ((lon % 360) + 360) % 360; const s = signOf(l); const d = l % 30
-  // как принято в астрологии — минуты отбрасываются, а не округляются (29°59.9′ остаётся в своём знаке)
-  const deg = Math.floor(d); const min = Math.floor((d - deg) * 60 + 1e-9)
-  return `${deg}°${String(min).padStart(2, '0')}′ ${SIGN_RU[s]}`
+  // как принято в астрологии — минуты отбрасываются, а не округляются (29°59.9′ остаётся в своём знаке);
+  // считаем в целых угловых минутах, чтобы не получить «60′»
+  const total = Math.floor(((((lon % 360) + 360) % 360) * 60) + 1e-9) % 21600
+  const s = SIGNS[Math.floor(total / 1800)], inSign = total % 1800
+  return `${Math.floor(inSign / 60)}°${String(inSign % 60).padStart(2, '0')}′ ${SIGN_RU[s]}`
 }

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { pythagoreanReport, lifePath, personalYear, universalYear, pinnaclesAndChallenges } from '../src/numerology/pythagorean.js'
+import { pythagoreanReport, lifePath, personalYear, personalMonth, universalYear, pinnaclesAndChallenges } from '../src/numerology/pythagorean.js'
 import { chaldeanName, vedic, kuaNumber, psychomatrix, destinyMatrix, loShu } from '../src/numerology/schools.js'
 import { reduce, reduceArcana } from '../src/numerology/core.js'
 import { transliterateICAO } from '../src/numerology/alphabets.js'
@@ -10,7 +10,7 @@ describe('Эталон из базы знаний: IVAN PETROV, 15.07.1985', () 
   it('жизненный путь 9', () => expect(r.lifePath.value).toBe(9))
   it('выражение 7 (IVAN 19→1, PETROV 33)', () => { expect(r.expression.value).toBe(7); expect(r.expression.words.map((w) => w.reduced)).toEqual([1, 33]) })
   it('душа 3, личность 4, зрелость 7', () => { expect(r.soulUrge.value).toBe(3); expect(r.personality.value).toBe(4); expect(r.maturity.value).toBe(7) })
-  it('кармические уроки 3 и 8, долги 16 и 19', () => { expect(r.karmicLessons).toEqual([3, 8]); expect(r.karmicDebts).toEqual([16, 19]) })
+  it('кармические уроки 3 и 8; кармических долгов у пяти основных чисел нет (ревью: IVAN = 19 и зрелость 16 — не долги)', () => { expect(r.karmicLessons).toEqual([3, 8]); expect(r.karmicDebts).toEqual([]); expect(r.expression.words.find((w) => w.text === 'IVAN')!.karmicDebt).toEqual([19]) })
   it('скрытая страсть — ничья 4, 5, 9', () => expect(r.hiddenPassion).toEqual([4, 5, 9]))
   it('пиннаклы 4, 11, 6, 3; вызовы 1, 1, 0, 2; периоды до 27, 28–36, 37–45, 46+', () => {
     const p = r.pinnacles
@@ -18,7 +18,9 @@ describe('Эталон из базы знаний: IVAN PETROV, 15.07.1985', () 
     expect(p.map((x) => x.toAge)).toEqual([27, 36, 45, null])
   })
   it('целостность душа + личность = выражение', () => expect(r.integrityOk).toBe(true))
-  it('личный год 2027 = 6, универсальный 11', () => { expect(personalYear(D, 2027).value).toBe(6); expect(universalYear(2027)).toBe(11) })
+  it('личный год 2027 = 6, универсальный 2027 → 11 → 2 (циклы однозначные, как у Декоза)', () => { expect(personalYear(D, 2027).value).toBe(6); expect(universalYear(2027)).toBe(2) })
+  it('личный год 02.01 в 2024 = 2, с опцией cycleMasters = 11', () => { expect(personalYear({ year: 1990, month: 1, day: 2 }, 2024).value).toBe(2); expect(personalYear({ year: 1990, month: 1, day: 2 }, 2024, { cycleMasters: [11, 22] }).value).toBe(11) })
+  it('личный месяц сводит номер месяца: год 9 + ноябрь (11 → 2) = 11 → 2', () => { expect(personalMonth(9, 11)).toBe(2) })
 })
 describe('Русская таблица: ИВАН ПЕТРОВ', () => {
   it('ИВАН 11, ПЕТРОВ 35→8, выражение 1', () => {
@@ -40,7 +42,7 @@ describe('Расхождения школ', () => {
   it('мастер-числа сохраняются', () => { expect(reduce(29).value).toBe(11); expect(reduce(1984).chain).toEqual([1984, 22]) })
 })
 describe('Халдейская, ведическая, Куа, Ло Шу', () => {
-  it('IVAN 13 + PETROV 32 = 45/9', () => { const c = chaldeanName('IVAN PETROV'); expect([c.compound, c.single]).toEqual([45, 9]) })
+  it('Чейро: IVAN 13 → 4 + PETROV 32 → 5 = 9 (слова сводятся по отдельности; сырой итог 45 — в rawTotal)', () => { const c = chaldeanName('IVAN PETROV'); expect([c.compound, c.single, c.rawTotal]).toEqual([9, 9, 45]) })
   it('муланк 6, бхагьянк 9', () => { const v = vedic(D); expect([v.mulank, v.bhagyank]).toEqual([6, 9]) })
   it('Куа 1985: мужчина 6, женщина 9', () => { expect(kuaNumber(1985, 'male').kua).toBe(6); expect(kuaNumber(1985, 'female').kua).toBe(9) })
   it('Куа 2001 (формула 2000-х): мужчина 8, женщина 7', () => { expect(kuaNumber(2001, 'male').kua).toBe(8); expect(kuaNumber(2001, 'female').kua).toBe(7) })

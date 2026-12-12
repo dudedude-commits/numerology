@@ -34,9 +34,11 @@ export function findAspects(points: AspectPoint[], opts: AspectOptions = {}): As
       if (orb <= maxOrb) {
         let applying: boolean | null = null
         if (p.speed !== undefined && q.speed !== undefined) {
-          const dt = 0.01
-          const sep2 = Math.abs(norm180((q.lon + q.speed * dt) - (p.lon + p.speed * dt)))
-          applying = Math.abs(sep2 - ASPECTS[k].angle) < orb
+          // знак производной орбиса: d|sep − угол|/dt = sign(sep − угол) · sign(d) · (vq − vp)
+          const dd = norm180(q.lon - p.lon)
+          const dSep = Math.sign(dd || 1) * (q.speed - p.speed)
+          const dOrb = Math.sign(sep - ASPECTS[k].angle) * dSep
+          applying = orb === 0 ? false : dOrb < 0
         }
         out.push({ a: p.id, b: q.id, kind: k, angle: ASPECTS[k].angle, orb, exactness: 1 - orb / maxOrb, applying })
       }

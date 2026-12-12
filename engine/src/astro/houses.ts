@@ -18,7 +18,10 @@ export function gmst(jdUT: number): number {
   const T = (jdUT - 2451545) / 36525
   return norm360(280.46061837 + 360.98564736629 * (jdUT - 2451545) + 0.000387933 * T * T - T * T * T / 38710000)
 }
-/** Истинное звёздное время Гринвича (с уравнением равноденствий). */
+/**
+ * Истинное звёздное время Гринвича: GMST + Δψ·cos ε — приближение Меёса к уравнению равноденствий (без малых
+ * членов ERFA eqeq94: 0.00264″ sin Ω + 0.000063″ sin 2Ω; расхождение с ERFA ≤ 0.004″).
+ */
 export function gast(jdUT: number): number {
   const jde = jdTT(jdUT)
   const [dpsi, deps] = nutation(jde)
@@ -51,28 +54,38 @@ export function computeHouses(jdUT: number, lat: number, lon: number, system: Ho
   const jde = jdTT(jdUT)
   const [, deps] = nutation(jde)
   const eps = meanObliquity(jde) + deps
-  const armc = norm360(gast(jdUT) + lon)
+  return housesFromARMC(norm360(gast(jdUT) + lon), lat, eps, system)
+}
+/** Дома по звёздному времени места (ARMC), широте и истинному наклону эклиптики. */
+export function housesFromARMC(armc: number, lat: number, eps: number, system: HouseSystem = 'placidus'): HousesResult {
+  if (!(Math.abs(lat) < 89.99)) throw new Error('На географическом полюсе горизонт совпадает с экватором: Асцендент и дома не определены')
   const warnings: string[] = []
   const mc = eclFromRA(armc, eps)
   let asc = eclFromOA(armc + 90, lat, eps)
-  // Асцендент всегда в восточной половине относительно MC (для высоких широт формула может дать противоположную точку)
-  if (Math.abs(lat) > 90 - eps && norm360(asc - mc) > 180) asc = norm360(asc + 180)
+  // Полярная зона (с допуском на округление): часть эклиптики не восходит. Как в Swiss Ephemeris, Асцендент берётся
+  // в восточной половине относительно MC, а промежуточные куспиды систем, строящихся по косым восхождениям
+  // (Региомонтан, Кампанус), разворачиваются вместе с ним — иначе куспиды идут в обратном порядке.
+  const polar = Math.abs(lat) >= 90 - eps - 1e-9
+  let flipped = false
+  if (polar && norm360(asc - mc) > 180) { asc = norm360(asc + 180); flipped = true }
   // Вертекс: западная точка пересечения эклиптики с первым вертикалом (Асцендент для кошироты)
   let vtx = eclFromOA(armc - 90, lat >= 0 ? 90 - lat : -90 - lat, eps)
   if (Math.abs(((vtx - (asc + 180)) % 360 + 540) % 360 - 180) > 90) vtx = norm360(vtx + 180) // вертекс всегда на западной стороне
   const eastPoint = eclFromOA(armc + 90, 0, eps)
   let sys = system
-  const polar = Math.abs(lat) > 90 - eps
-  if (polar && (system === 'placidus' || system === 'koch' || system === 'alcabitius')) {
-    warnings.push(`На широте ${lat.toFixed(2)}° система «${HOUSE_SYSTEM_NAMES[system]}» не строится (часть градусов эклиптики не восходит и не заходит). Использована система Порфирия.`)
+  const fallback = (why: string) => {
+    warnings.push(`На широте ${lat.toFixed(2)}° система «${HOUSE_SYSTEM_NAMES[system]}» не строится (${why}). Использована система Порфирия.`)
     sys = 'porphyry'
   }
+  if (polar && (system === 'placidus' || system === 'koch')) fallback('часть градусов эклиптики не восходит и не заходит')
+  // Алькабиций опирается только на полудугу Асцендента — за полярным кругом он вычислим, пока она определена
+  if (polar && system === 'alcabitius' && Math.abs(tand(lat) * tand(decl(asc, eps))) > 1) fallback('у градуса Асцендента нет полудуги')
   const c: number[] = new Array(13).fill(0)
   c[1] = asc; c[10] = mc; c[7] = norm360(asc + 180); c[4] = norm360(mc + 180)
   const tanPhi = tand(lat)
   switch (sys) {
     case 'equal': for (let i = 1; i <= 12; i++) c[i] = norm360(asc + 30 * (i - 1)); break
-    case 'wholeSign': for (let i = 1; i <= 12; i++) c[i] = norm360(Math.floor(asc / 30) * 30 + 30 * (i - 1)); break
+    case 'wholeSign': { const s0 = Math.floor((asc + 1e-9) / 30) % 12; for (let i = 1; i <= 12; i++) c[i] = norm360(s0 * 30 + 30 * (i - 1)); break }
     case 'porphyry': {
       const q1 = norm360(asc - mc) / 3, q2 = norm360(mc + 180 - asc) / 3
       c[11] = norm360(mc + q1); c[12] = norm360(mc + 2 * q1)
@@ -115,17 +128,17 @@ export function computeHouses(jdUT: number, lat: number, lon: number, system: Ho
     }
     case 'placidus': {
       // итерация по полудугам: куспид делит дневную/ночную полудугу своего градуса на трети
+      let failed = false
       const solve = (fn: (dsa: number) => number, guess: number) => {
-        let l = guess
-        for (let k = 0; k < 60; k++) {
-          const d = decl(l, eps)
-          const x = -tanPhi * tand(d)
-          const dsa = acosd(x) // дневная полудуга
-          const ra = fn(dsa)
-          const nl = eclFromRA(ra, eps)
-          if (Math.abs(((nl - l + 540) % 360) - 180) < 1e-9) { l = nl; break }
+        let l = guess, ok = false
+        for (let k = 0; k < 300; k++) {
+          const x = -tanPhi * tand(decl(l, eps))
+          if (Math.abs(x) > 1) break // градус не восходит — полудуги нет
+          const nl = eclFromRA(fn(acosd(x)), eps)
+          if (Math.abs(((nl - l + 540) % 360) - 180) < 1e-9) { l = nl; ok = true; break }
           l = nl
         }
+        if (!ok) failed = true
         return l
       }
       const q1 = norm360(asc - mc) / 3, q2 = norm360(mc + 180 - asc) / 3
@@ -133,8 +146,19 @@ export function computeHouses(jdUT: number, lat: number, lon: number, system: Ho
       c[12] = solve((dsa) => armc + 2 * dsa / 3, norm360(mc + 2 * q1))
       c[2] = solve((dsa) => armc + 180 - 2 * (180 - dsa) / 3, norm360(asc + q2))
       c[3] = solve((dsa) => armc + 180 - (180 - dsa) / 3, norm360(asc + 2 * q2))
+      if (failed) { // у самой границы полярного круга итерация может не сойтись
+        fallback('итерация по полудугам не сходится у границы полярного круга')
+        const q1p = norm360(asc - mc) / 3, q2p = norm360(mc + 180 - asc) / 3
+        c[11] = norm360(mc + q1p); c[12] = norm360(mc + 2 * q1p); c[2] = norm360(asc + q2p); c[3] = norm360(asc + 2 * q2p)
+      }
       break
     }
+  }
+  if (flipped && (sys === 'regiomontanus' || sys === 'campanus')) {
+    // полярная конвенция Swiss Ephemeris: MC под горизонтом — куспид X берётся в IC, и дома идут по зодиаку в обратную сторону
+    for (const i of [2, 3, 11, 12]) c[i] = norm360(c[i] + 180)
+    c[10] = norm360(mc + 180); c[4] = mc
+    warnings.push('За полярным кругом при MC под горизонтом дома этой системы идут по зодиаку в обратном порядке (конвенция Swiss Ephemeris).')
   }
   if (sys !== 'equal' && sys !== 'wholeSign') {
     c[5] = norm360(c[11] + 180); c[6] = norm360(c[12] + 180); c[8] = norm360(c[2] + 180); c[9] = norm360(c[3] + 180)
@@ -142,12 +166,15 @@ export function computeHouses(jdUT: number, lat: number, lon: number, system: Ho
   return { system: sys, requested: sys !== system ? system : undefined, cusps: c, asc, mc, dsc: norm360(asc + 180), ic: norm360(mc + 180), armc, vertex: vtx, eastPoint, obliquity: eps, warnings }
 }
 
-/** Номер дома (1..12) для долготы lon по куспидам. */
+/** Номер дома (1..12) для долготы lon по куспидам; понимает и обратный порядок куспидов (полярные Региомонтан/Кампанус). */
 export function houseOf(lon: number, cusps: number[]): number {
+  let dir = 0
+  for (let i = 1; i <= 12; i++) dir += Math.sign(((cusps[i === 12 ? 1 : i + 1] - cusps[i] + 540) % 360) - 180)
+  const rev = dir < 0
   for (let i = 1; i <= 12; i++) {
     const a = cusps[i], b = cusps[i === 12 ? 1 : i + 1]
-    const span = norm360(b - a), off = norm360(lon - a)
-    if (off < span) return i
+    const span = rev ? norm360(a - b) : norm360(b - a), off = rev ? norm360(a - lon) : norm360(lon - a)
+    if (off < span || (span === 0 && off === 0)) return i
   }
   return 1
 }

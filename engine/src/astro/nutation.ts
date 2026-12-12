@@ -1,4 +1,7 @@
-/** Нутация IAU 1980 (63 члена) и наклон эклиптики (Laskar 1986). Meeus, гл. 22. */
+/**
+ * Нутация: сокращённый ряд IAU 1980 в версии Меёса (63 члена из 106 полного ряда ERFA nut80; разница < 0.01″),
+ * наклон эклиптики — полином Ласкара (1986). Meeus, гл. 22.
+ */
 import tab from './data/nutation-iau1980.json' with { type: 'json' }
 import { DEG, ARCSEC, horner } from './math.js'
 const rows = tab as number[][]
