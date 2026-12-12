@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
-import { getDict, fmtNumber, type Lang } from '@/i18n'
+import { getDict, fmtNumber, href, type Lang } from '@/i18n'
 
 interface Inv { mode: 'test' | 'manual' | 'gateway'; amount: number; payUrl: string; qrSvg: string | null; qrImageUrl: string | null; note: string; merchant: string; support: string; status: string }
 
@@ -87,6 +87,7 @@ export default function Pay({ id, initialStatus, lang = 'ru' }: { id: string; in
 
         <div className="pay-keep">
           <p className="pay-guarantee">{t.guarantee}</p>
+          <p className="pay-legal">{getDict(lang).footer.payPre} <a href={href(lang, '/oferta')} target="_blank" rel="noopener">{getDict(lang).footer.payLink}</a>.</p>
           <p>{t.saveLink} <button type="button" className="linkish" onClick={copy}>{copied ? t.copied : t.copyLink}</button></p>
           {inv?.support && <p>{t.help} <a href={`https://wa.me/${inv.support}`} target="_blank" rel="noopener">{t.whatsapp}</a></p>}
         </div>
