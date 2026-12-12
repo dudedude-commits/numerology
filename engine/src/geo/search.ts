@@ -48,6 +48,7 @@ const toPlace = (r: Row): Place => ({ id: r[0], name: r[2] || r[1], nameEn: r[1]
 const ALIASES: Record<string, string> = { 'питер': 'санкт петербург', 'спб': 'санкт петербург', 'мск': 'москва', 'екб': 'екатеринбург', 'нск': 'новосибирск', 'ленинград': 'санкт петербург', 'свердловск': 'екатеринбург', 'горький': 'нижний новгород', 'куйбышев': 'самара', 'сталинград': 'волгоград', 'алма ата': 'алматы', 'фрунзе': 'бишкек',
   // казахские названия, которые не сводятся к русским заменой букв
   'караганды': 'караганда', 'оскемен': 'усть каменогорск', 'орал': 'уральск', 'туркистан': 'туркестан', 'петропавл': 'петропавловск', 'нур султан': 'астана', 'акмола': 'астана', 'целиноград': 'астана',
+  'конаев': 'капшагай', 'балкаш': 'балхаш', 'житикара': 'джетыгара', 'шардара': 'чардара', 'шу': 'чу', 'емби': 'эмба', 'уржар': 'урджар', 'ерейментау': 'ерментау', 'степногор': 'степногорск', 'айтеке би': 'новоказалинск', 'тулкибас': 'тюлькубас', 'шолаккорган': 'чулаккурган', 'арыс': 'арись', 'ленгир': 'ленгер', 'саркант': 'сарканд',
   // привычные латинские написания
   'karaganda': 'karagandy', 'oskemen': 'ust kamenogorsk', 'semipalatinsk': 'semey', 'aktyubinsk': 'aktobe', 'alma ata': 'almaty', 'nur sultan': 'astana', 'akmola': 'astana', 'uralsk': 'oral', 'chimkent': 'shymkent' }
 export function searchPlaces(query: string, limit = 10, opts: { country?: string } = {}): Place[] {
@@ -58,7 +59,7 @@ export function searchPlaces(query: string, limit = 10, opts: { country?: string
   let q = norm((query.split(/[,;]/)[0] ?? '').replace(/\([^)]*\)/g, ' ')); if (q.length < 2) return []
   const q2 = paren ? norm(paren[1]) : null
   const quals = parts.slice(1)
-  q = ALIASES[q] ?? q
+  q = ALIASES[q] ? norm(ALIASES[q]) : q
   if (!index) build()
   const hits: { row: Row; score: number; qm: number }[] = []
   for (const { keys, row } of index!) {
