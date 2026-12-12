@@ -1,5 +1,7 @@
 import Constellation from './Constellation'
 import Pay from './Pay'
+import Forecast from './Forecast'
+import { forecasts } from '@/lib/forecast'
 import { report, toSky, deg } from '@/lib/engine'
 import { answerQuiz } from '@/lib/answer'
 import { toEngineInput } from '@/lib/validate'
@@ -27,7 +29,7 @@ export default function ReadingView({ data, paid, pay, paidAt, sample = false, p
   const pyText = ans.pyText.charAt(0).toUpperCase() + ans.pyText.slice(1)
   const pad = (n?: number) => String(n ?? 0).padStart(2, '0')
   const edit = `${href(lang, '/')}?${new URLSearchParams({ n: i.fullName, s: i.sex, d: `${i.year}-${pad(i.month)}-${pad(i.day)}`, ...(i.timeUnknown ? { u: '1' } : { t: `${pad(i.hour)}:${pad(i.minute)}` }) })}#ritual`
-  const locked = [t.lockedMore(ans.paragraphs.length - ans.free.length, ans.topicAcc), t.lockedYear(r.annual.year), ...r.text.map((x) => `${x.title} (${x.items.length})`)]
+  const locked = [t.lockedMore(ans.paragraphs.length - ans.free.length, ans.topicAcc), t.lockedYear(r.annual.year), t.fc.locked, ...r.text.map((x) => `${x.title} (${x.items.length})`)]
 
   return (
     <>
@@ -88,6 +90,8 @@ export default function ReadingView({ data, paid, pay, paidAt, sample = false, p
               <p>{t.yearByMonthsNote(r.annual.personalYear)}</p>
               <div className="months num">{r.annual.personalMonths.map((m) => <div key={m.month}><small>{t.monthsShort[m.month - 1]}</small><b>{m.value}</b></div>)}</div>
             </div>
+
+            <Forecast data={forecasts(r.chart, r.numerology.date, lang, ans.topic)} lang={lang} />
 
             {r.text.map((s) => (
               <div className="sect" key={s.id}>
