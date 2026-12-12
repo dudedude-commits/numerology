@@ -1,9 +1,9 @@
 import 'server-only'
 import { essentialDignity, DIGNITY_RU, SIGNS, type Sign, type BodyId } from '@numerology/engine'
-// Тексты толкований движка (свои пересказы классики и XX века). Языковые версии появятся в engine/src/texts/{kk,en}/.
-import C from '@numerology/engine/dist/texts/astro-classical.json'
-import M from '@numerology/engine/dist/texts/astro-modern.json'
-import N from '@numerology/engine/dist/texts/numerology.json'
+// Тексты толкований движка (русский оригинал). Берём исходные JSON напрямую: в exports движка их нет. После слияния перевода — textsFor(locale).
+import C from '../../engine/src/texts/astro-classical.json'
+import M from '../../engine/src/texts/astro-modern.json'
+import N from '../../engine/src/texts/numerology.json'
 import NUM_EXT from '@/content/seo/ru/numbers.json'
 import ARC_EXT from '@/content/seo/ru/arcana.json'
 import { PUBLISHED } from './seo-batches'
