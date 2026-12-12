@@ -14,6 +14,7 @@
   "dependencies": {
     "@numerology/engine": "file:../engine",
     "next": "16.5.1",
+    "pdfkit": "^0.21.0",
     "qrcode": "1.5.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -21,6 +22,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
+    "@types/pdfkit": "^0.17.7",
     "@types/qrcode": "^1.5.5",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",

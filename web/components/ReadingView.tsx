@@ -10,7 +10,7 @@ import { getDict, href, INTL, type Lang } from '@/i18n'
 export function forecastYear() { const d = new Date(); return d.getMonth() >= 9 ? d.getFullYear() + 1 : d.getFullYear() }
 
 /** Страница ответа: карта-созвездие, главное, ответ на вопрос; без оплаты — только первый абзац и Kaspi QR. */
-export default function ReadingView({ data, paid, pay, paidAt, sample = false, lang = 'ru' }: { data: OrderData; paid: boolean; pay?: { id: string; status: string }; paidAt?: string; sample?: boolean; lang?: Lang }) {
+export default function ReadingView({ data, paid, pay, paidAt, sample = false, pdfId, lang = 'ru' }: { data: OrderData; paid: boolean; pay?: { id: string; status: string }; paidAt?: string; sample?: boolean; pdfId?: string; lang?: Lang }) {
   const T = getDict(lang), t = T.reading
   const r = report({ ...toEngineInput(data.input), forecastYear: forecastYear() }, lang)
   const sky = toSky(r.chart, lang)
@@ -51,6 +51,7 @@ export default function ReadingView({ data, paid, pay, paidAt, sample = false, l
             </div>
           </div>
           <a className="btn" href="#answer">{t.readAnswer}</a>
+          {paid && pdfId && <a className="btn quiet" style={{ marginLeft: 'var(--s3)' }} href={`/api/reading/${encodeURIComponent(pdfId)}/pdf?lang=${lang}`} download>{T.pdf.download}</a>}
           {!paid && !sample && <p className="hint">{i.timeUnknown ? t.timeUnknownHint : t.checkTime} <a href={edit}>{t.editData}</a></p>}
         </div>
       </section>
@@ -74,6 +75,12 @@ export default function ReadingView({ data, paid, pay, paidAt, sample = false, l
         {paid && (
           <>
             {!sample && paidAt && <p className="hint">{t.accessUntil(new Date(new Date(paidAt).getTime() + 365 * 864e5).toLocaleDateString(INTL[lang], { day: 'numeric', month: 'long', year: 'numeric' }))}</p>}
+            {pdfId && (
+              <p className="pdf-dl">
+                <a className="btn quiet" href={`/api/reading/${encodeURIComponent(pdfId)}/pdf?lang=${lang}`} download>{T.pdf.download}</a>
+                <span className="form-note">{T.pdf.downloadNote}</span>
+              </p>
+            )}
             <div className="basis">{t.basis}<ul>{ans.basis.map((b) => <li key={b}>{b}</li>)}</ul></div>
 
             <div className="sect">
