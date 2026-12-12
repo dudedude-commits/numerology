@@ -5,6 +5,7 @@ import C from '@numerology/engine/dist/texts/astro-classical.json'
 import M from '@numerology/engine/dist/texts/astro-modern.json'
 import N from '@numerology/engine/dist/texts/numerology.json'
 import NUM_EXT from '@/content/seo/ru/numbers.json'
+import ARC_EXT from '@/content/seo/ru/arcana.json'
 import { PUBLISHED } from './seo-batches'
 
 /**
@@ -230,21 +231,31 @@ function arcanaEntry(k: string): Entry {
   const [name, meaning = ''] = line.split(' — ')
   const h1 = `${k} аркан — ${name}`
   const path = `${ROOT}/arkany/arkan-${k}`
+  const x = (ARC_EXT as unknown as Record<string, Record<string, string> | undefined>)[k]
   return finish({
     kind: 'arcana', path, h1, glyph: k,
     title: `${k} аркан ${name}: значение в матрице судьбы — Зеркало`,
     description: `${k} аркан «${name}»: ${meaning.replace(/\.$/, '')}. Значение в матрице судьбы и в Таро.`.slice(0, 200),
     answer: `${k} аркан — ${name}: ${meaning}`,
     sections: [
-      { h: 'Смысл аркана', p: [meaning.charAt(0).toUpperCase() + meaning.slice(1)] },
-      { h: 'Аркан в матрице судьбы', p: ['В матрице судьбы арканы стоят в точках, рассчитанных по дню, месяцу и году рождения. Один и тот же аркан читается по-разному в зависимости от точки: личные качества, задача рода, предназначение.'] },
+      ...(x
+        ? [
+            { h: 'Образ карты', p: [x.essence] },
+            { h: 'Когда аркан в ресурсе', p: [x.plus] },
+            { h: 'Теневая сторона', p: [x.minus] },
+            { h: 'В отношениях', p: [x.love] },
+            { h: 'Дело и деньги', p: [x.work] },
+            { h: 'Совет аркана', p: [x.advice] },
+          ]
+        : [{ h: 'Смысл аркана', p: [meaning.charAt(0).toUpperCase() + meaning.slice(1)] }]),
+      { h: 'Аркан в матрице судьбы', p: [`В матрице судьбы арканы стоят в точках, рассчитанных по дню, месяцу и году рождения. Один и тот же аркан читается по-разному в зависимости от точки: личные качества, задача рода, предназначение. Например, у человека, родившегося ${k}-го числа, ${k} аркан стоит в точке личных качеств.`] },
     ],
     faq: [{ q: `Что значит ${k} аркан в матрице судьбы?`, a: `${name}: ${meaning}` }],
     related: [{ h: 'Другие арканы', links: Object.keys(n.arcana).filter((x) => x !== k).map((x) => ({ href: `${ROOT}/arkany/arkan-${x}`, label: `${x} — ${String(n.arcana[x]).split(' — ')[0]}` })) }],
     crumbs: [HOME, HUB, cat('arkany'), [`${k} аркан`, path]],
     source: n.source,
     cta: NATAL_CTA,
-    uniqueChars: len(meaning),
+    uniqueChars: len(meaning, ...(x ? [x.essence, x.plus, x.minus, x.love, x.work, x.advice] : [])),
   })
 }
 
