@@ -9,11 +9,11 @@
         "lightness",
         "trust"
       ],
-      "essence": "The card of the blank page. Today is good for trying something for the first time without demanding a perfect result of yourself. Curiosity serves you better than experience today.",
+      "essence": "The card of the blank page. A good day to try something for the first time without expecting perfection from yourself. Curiosity serves you better than experience today.",
       "advice": "Take one small step towards something new: an unfamiliar route, a new recipe, a first message to someone you have long wanted to talk to.",
       "question": "What would I do today if I were not afraid of looking awkward?",
       "affirmation": "I let myself begin without knowing everything in advance.",
-      "shadow": "Lightness is not carelessness: check the small things, such as keys, deadlines and money, before you leap."
+      "shadow": "Light-heartedness is not carelessness: check the small things, such as keys, deadlines and money, before you leap."
     },
     "major-01": {
       "name": "The Magician",
@@ -35,8 +35,8 @@
         "silence",
         "inner knowing"
       ],
-      "essence": "A day of quiet observation. Answers come not from rushing but from pausing. Listen to your first impression and to what is left unsaid.",
-      "advice": "Set aside ten minutes without your phone and write down what you really feel about the main question on your mind.",
+      "essence": "A day of quiet observation. Answers come not from rushing but from pausing. Trust your first impression and listen for what is left unsaid.",
+      "advice": "Put your phone aside for ten minutes and write down how you really feel about the question that is on your mind.",
       "question": "What do I already know but am not yet ready to admit to myself?",
       "affirmation": "I trust my inner voice.",
       "shadow": "Do not confuse intuition with anxiety: if a thought frightens you, check it against the facts."
@@ -126,11 +126,11 @@
         "search for meaning",
         "wisdom"
       ],
-      "essence": "A day to turn down the noise. Answers will be found in silence, on a walk alone, in an honest conversation with yourself.",
-      "advice": "Keep a little time for yourself, away from people and the news. Reflect on one important question without hurrying the answer.",
+      "essence": "A day to turn down the noise. You may find your answers in stillness, on a solitary walk or in an honest conversation with yourself.",
+      "advice": "Set aside a little time for yourself, away from people and the news. Reflect on one important question without forcing an answer.",
       "question": "What really matters to me now, once other people's expectations are set aside?",
       "affirmation": "In silence I can hear my path.",
-      "shadow": "Solitude heals, isolation does not. Do not shut yourself off from those who want to help."
+      "shadow": "Solitude heals; isolation does not. Do not shut yourself off from those who want to help."
     },
     "major-10": {
       "name": "Wheel of Fortune",
@@ -152,7 +152,7 @@
         "balance",
         "consequences"
       ],
-      "essence": "The card of clarity and an honest view. Today is good for weighing things up, negotiating, signing, putting everything in its place.",
+      "essence": "The card of clarity and an honest view. A good day for weighing things up, negotiating, signing, putting everything in its place.",
       "advice": "Look at the situation through the other side's eyes. Make your decision on the facts and be ready to explain it.",
       "question": "Where am I being unfair to myself or to others?",
       "affirmation": "My decisions are clear and honest.",
@@ -178,11 +178,11 @@
         "renewal",
         "transformation"
       ],
-      "essence": "This card speaks not of misfortune but of the natural end of one stage. Something outworn is leaving, making room for the new.",
-      "advice": "Let go of one old thing, habit or grudge. Clear out a wardrobe, delete what you do not need, close a question that has dragged on.",
+      "essence": "This card speaks not of misfortune but of the natural end of one stage. Something that has run its course is falling away, making room for something new.",
+      "advice": "Let go of one old thing, habit or grudge. Clear out a wardrobe, delete what you no longer need and put a lingering matter to rest.",
       "question": "What is it time for me to say goodbye to so that I can move on?",
       "affirmation": "I let go of the old with gratitude and open up to the new.",
-      "shadow": "Do not cling to the past for fear of emptiness: emptiness soon fills up."
+      "shadow": "Do not cling to the past for fear of a void: give the empty space time, and see what grows there."
     },
     "major-14": {
       "name": "Temperance",
@@ -204,11 +204,11 @@
         "temptation",
         "awareness"
       ],
-      "essence": "This card shows what keeps us on a familiar hook: dependencies, fears, toxic patterns. Its value lies in helping us notice them.",
-      "advice": "Spot one habit that drains your energy and give yourself a small day off from it. Honestly, and without beating yourself up.",
+      "essence": "This card shows what keeps us hooked: unhealthy attachments, fears and harmful patterns. Its value lies in helping us notice them.",
+      "advice": "Spot one habit that drains your energy and take a break from it for a day. Be honest with yourself, and kind too.",
       "question": "What do I do on autopilot even though I have long wanted to stop?",
       "affirmation": "I am free to choose differently.",
-      "shadow": "Do not give in to impulse spending or to promises made under pressure."
+      "shadow": "Avoid impulse spending, and do not make promises under pressure."
     },
     "major-16": {
       "name": "The Tower",
@@ -217,11 +217,11 @@
         "breakthrough",
         "release"
       ],
-      "essence": "The card of sudden insights and shake-ups. What was built on shaky ground may wobble, and that is a chance to build more soundly.",
-      "advice": "If plans fall apart, do not cling to them: ask yourself what this frees up. Today is good for telling the truth and admitting the obvious.",
+      "essence": "The card of sudden insights and shake-ups. What was built on shaky foundations may give way, offering a chance to rebuild on firmer ground.",
+      "advice": "If plans fall apart, do not cling to them: ask yourself what this makes room for. It is a good day to speak the truth and acknowledge what is already clear.",
       "question": "Which illusion is it time for me to let go of?",
       "affirmation": "Change clears the ground for what is real.",
-      "shadow": "Do not make abrupt decisions in the heat of emotion. Breathe out first, then act."
+      "shadow": "Do not make hasty decisions in the heat of emotion. Take a breath first, then act."
     },
     "major-17": {
       "name": "The Star",
@@ -230,7 +230,7 @@
         "inspiration",
         "renewal"
       ],
-      "essence": "A bright card of hope and gentle healing. Today is good for dreaming, recovering your strength and believing that the best is still ahead.",
+      "essence": "A bright card of hope and gentle healing. A good day for dreaming, recovering your strength and believing that the best is still ahead.",
       "advice": "Write down one dream and one step towards it. Do something that fills you up: music, water, a starry sky, creative work.",
       "question": "What inspires me when nobody is watching?",
       "affirmation": "I believe in my light and my path.",
@@ -269,8 +269,8 @@
         "calling",
         "taking stock"
       ],
-      "essence": "The card of an inner calling and of taking stock. Today is good for understanding what you are ready to move on to, and for forgiving the past.",
-      "advice": "Look back over the past year: what you are proud of, what you have understood. Answer the call you have been hearing for a long time: a course, a project, a phone call.",
+      "essence": "The card of an inner calling and of taking stock. A good day to see what you are ready to move on to, and to make peace with the past.",
+      "advice": "Look back over the past year: what are you proud of, and what have you learnt? Take one step towards something that has long been calling you: sign up for a course, start a project or make that phone call.",
       "question": "Which decision have I known about for a long time but keep putting off?",
       "affirmation": "I hear my calling and I answer it.",
       "shadow": "Taking stock is not putting yourself on trial. Be fair and kind to yourself."
@@ -321,7 +321,7 @@
         "awaiting results",
         "prospects"
       ],
-      "essence": "The first efforts are made and the ships have sailed. Today is good for looking further ahead, building connections and preparing to grow.",
+      "essence": "The first efforts are made and the ships have sailed. A good day for looking further ahead, building connections and preparing to grow.",
       "advice": "Write to partners, remind people of yourself, propose working together. Think about how to scale up what already works.",
       "question": "What have I already sown, and how can I help it grow?",
       "affirmation": "My efforts come back to me as opportunities.",
@@ -425,11 +425,11 @@
         "enthusiasm",
         "a message"
       ],
-      "essence": "The card of youthful enthusiasm and good news. You feel like exploring, experimenting and being inspired.",
-      "advice": "Do something for the sheer interest of it: watch a lecture, go somewhere new, start a hobby.",
+      "essence": "The card of youthful enthusiasm and good news. You feel like exploring, experimenting and finding inspiration.",
+      "advice": "Follow your curiosity for its own sake: watch a lecture, go somewhere new, take up a hobby.",
       "question": "What would I like to explore just for the sake of it?",
       "affirmation": "I explore the world with joy.",
-      "shadow": "Enthusiasm needs to be backed by action, or it stays as words."
+      "shadow": "Enthusiasm needs to be backed by action, or it remains just talk."
     },
     "wands-12": {
       "name": "Knight of Wands",
@@ -529,11 +529,11 @@
         "sadness",
         "acceptance"
       ],
-      "essence": "The card of grief for what has been lost. It reminds you that not everything is gone: two full cups still stand behind you.",
-      "advice": "Let yourself be sad for a while, then find what remains and what you can lean on.",
+      "essence": "The card of sorrow for what has been lost. It reminds you that not everything is gone: two cups still stand behind you.",
+      "advice": "Give yourself time to feel sad, then look at what you still have to lean on.",
       "question": "What do I still have, despite my losses?",
       "affirmation": "I accept my feelings and move on.",
-      "shadow": "Do not get stuck in \"if only\". The past cannot be changed, but the future can."
+      "shadow": "Try not to get caught up in \"if only\". The past cannot be changed, but you still have a say in what happens next."
     },
     "cups-06": {
       "name": "Six of Cups",
@@ -620,7 +620,7 @@
         "a proposal",
         "dreaminess"
       ],
-      "essence": "The card of romantic impulse and beautiful gestures. Today is good for making proposals, inviting and giving.",
+      "essence": "The card of romantic impulse and beautiful gestures. A good day for making proposals, inviting and giving.",
       "advice": "Make a romantic or beautiful gesture: a letter, flowers, a compliment. Follow your dream, but keep hold of the reins.",
       "question": "Where is my heart calling me?",
       "affirmation": "I act as my heart tells me.",
@@ -763,11 +763,11 @@
         "sleeplessness",
         "support"
       ],
-      "essence": "The card of night-time worries. Many fears seem more frightening than they are. Today it matters to look after your peace of mind.",
-      "advice": "Write all your worries on paper and next to each one note what you can actually do. Share them with someone you trust.",
+      "essence": "The card of night-time worries. In the dark, many fears seem far worse than they really are. Today, look after your peace of mind.",
+      "advice": "Write your worries down and, next to each one, note what you can actually do about it. Talk them through with someone you trust.",
       "question": "Which of my worries are actually happening, and which are only in my head?",
       "affirmation": "I am safe here and now.",
-      "shadow": "If anxiety will not let go for a long time, talking to a professional is a way of looking after yourself."
+      "shadow": "If anxiety lingers, talking to a professional is a way of looking after yourself."
     },
     "swords-10": {
       "name": "Ten of Swords",
@@ -880,11 +880,11 @@
         "control",
         "security"
       ],
-      "essence": "The card of thrift and the wish to hold on to everything. It is important to see where sensible saving ends and fear begins.",
+      "essence": "The card of thrift and the urge to hold on to everything. Notice where sensible saving ends and fear begins.",
       "advice": "Put your finances in order and set a little aside. At the same time, let go of one small thing you are clinging to out of fear.",
       "question": "What am I holding on to too tightly?",
       "affirmation": "I feel secure and I can share.",
-      "shadow": "Being tight-fisted with yourself and others closes the road to the new."
+      "shadow": "Being tight-fisted with yourself and others can close the door to new possibilities."
     },
     "pentacles-05": {
       "name": "Five of Pentacles",
@@ -906,7 +906,7 @@
         "exchange",
         "gratitude"
       ],
-      "essence": "The card of generosity and fair exchange. Today is good for giving and receiving without keeping score.",
+      "essence": "The card of generosity and fair exchange. A good day for giving and receiving without keeping score.",
       "advice": "Help someone in practical ways or with money, within reason. Accept help gratefully if it is offered.",
       "question": "Where does the balance between giving and taking lie in my life?",
       "affirmation": "Generosity comes back to me.",
@@ -932,7 +932,7 @@
         "skill",
         "practice"
       ],
-      "essence": "The card of focused work and self-improvement. Today is good for honing a skill and doing the job thoroughly.",
+      "essence": "The card of focused work and self-improvement. A good day for honing a skill and doing the job thoroughly.",
       "advice": "Give an hour to one task without distractions. Brush up a skill that will be useful a year from now.",
       "question": "Which skill do I want to bring to mastery?",
       "affirmation": "Every day of practice brings me closer to mastery.",
@@ -997,7 +997,7 @@
         "care",
         "practical wisdom"
       ],
-      "essence": "The card of a warm home and sensible care. Today is good for creating comfort and support for yourself and your loved ones.",
+      "essence": "The card of a warm home and sensible care. A good day for creating comfort and support for yourself and your loved ones.",
       "advice": "Cook a home meal, tidy up, look after your health through simple habits: sleep, water, movement.",
       "question": "How can I take care of myself in practical ways?",
       "affirmation": "I create warmth and plenty around me.",
