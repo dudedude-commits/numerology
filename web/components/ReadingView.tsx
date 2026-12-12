@@ -1,5 +1,7 @@
 import Constellation from './Constellation'
 import Pay from './Pay'
+import Forecast from './Forecast'
+import { forecasts } from '@/lib/forecast'
 import { report, toSky, deg } from '@/lib/engine'
 import { answerQuiz } from '@/lib/answer'
 import { toEngineInput } from '@/lib/validate'
@@ -10,7 +12,7 @@ import { getDict, href, INTL, type Lang } from '@/i18n'
 export function forecastYear() { const d = new Date(); return d.getMonth() >= 9 ? d.getFullYear() + 1 : d.getFullYear() }
 
 /** Страница ответа: карта-созвездие, главное, ответ на вопрос; без оплаты — только первый абзац и Kaspi QR. */
-export default function ReadingView({ data, paid, pay, paidAt, sample = false, lang = 'ru' }: { data: OrderData; paid: boolean; pay?: { id: string; status: string }; paidAt?: string; sample?: boolean; lang?: Lang }) {
+export default function ReadingView({ data, paid, pay, paidAt, sample = false, pdfId, lang = 'ru' }: { data: OrderData; paid: boolean; pay?: { id: string; status: string }; paidAt?: string; sample?: boolean; pdfId?: string; lang?: Lang }) {
   const T = getDict(lang), t = T.reading
   const r = report({ ...toEngineInput(data.input), forecastYear: forecastYear() }, lang)
   const sky = toSky(r.chart, lang)
@@ -27,7 +29,7 @@ export default function ReadingView({ data, paid, pay, paidAt, sample = false, l
   const pyText = ans.pyText.charAt(0).toUpperCase() + ans.pyText.slice(1)
   const pad = (n?: number) => String(n ?? 0).padStart(2, '0')
   const edit = `${href(lang, '/')}?${new URLSearchParams({ n: i.fullName, s: i.sex, d: `${i.year}-${pad(i.month)}-${pad(i.day)}`, ...(i.timeUnknown ? { u: '1' } : { t: `${pad(i.hour)}:${pad(i.minute)}` }) })}#ritual`
-  const locked = [t.lockedMore(ans.paragraphs.length - ans.free.length, ans.topicAcc), t.lockedYear(r.annual.year), ...r.text.map((x) => `${x.title} (${x.items.length})`)]
+  const locked = [t.lockedMore(ans.paragraphs.length - ans.free.length, ans.topicAcc), t.lockedYear(r.annual.year), t.fc.locked, ...r.text.map((x) => `${x.title} (${x.items.length})`)]
 
   return (
     <>
@@ -51,6 +53,7 @@ export default function ReadingView({ data, paid, pay, paidAt, sample = false, l
             </div>
           </div>
           <a className="btn" href="#answer">{t.readAnswer}</a>
+          {paid && pdfId && <a className="btn quiet" style={{ marginLeft: 'var(--s3)' }} href={`/api/reading/${encodeURIComponent(pdfId)}/pdf?lang=${lang}`} download>{T.pdf.download}</a>}
           {!paid && !sample && <p className="hint">{i.timeUnknown ? t.timeUnknownHint : t.checkTime} <a href={edit}>{t.editData}</a></p>}
         </div>
       </section>
@@ -74,6 +77,12 @@ export default function ReadingView({ data, paid, pay, paidAt, sample = false, l
         {paid && (
           <>
             {!sample && paidAt && <p className="hint">{t.accessUntil(new Date(new Date(paidAt).getTime() + 365 * 864e5).toLocaleDateString(INTL[lang], { day: 'numeric', month: 'long', year: 'numeric' }))}</p>}
+            {pdfId && (
+              <p className="pdf-dl">
+                <a className="btn quiet" href={`/api/reading/${encodeURIComponent(pdfId)}/pdf?lang=${lang}`} download>{T.pdf.download}</a>
+                <span className="form-note">{T.pdf.downloadNote}</span>
+              </p>
+            )}
             <div className="basis">{t.basis}<ul>{ans.basis.map((b) => <li key={b}>{b}</li>)}</ul></div>
 
             <div className="sect">
@@ -81,6 +90,8 @@ export default function ReadingView({ data, paid, pay, paidAt, sample = false, l
               <p>{t.yearByMonthsNote(r.annual.personalYear)}</p>
               <div className="months num">{r.annual.personalMonths.map((m) => <div key={m.month}><small>{t.monthsShort[m.month - 1]}</small><b>{m.value}</b></div>)}</div>
             </div>
+
+            <Forecast data={forecasts(r.chart, r.numerology.date, lang, ans.topic)} lang={lang} />
 
             {r.text.map((s) => (
               <div className="sect" key={s.id}>

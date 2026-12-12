@@ -1,3 +1,4 @@
+import { lensLines } from './lens'
 import 'server-only'
 import { ASPECTS, ASPECT_NAMES, DOMICILE, DIGNITY_NAMES, type NatalChart } from '@numerology/engine'
 import type { FullReport } from './engine'
@@ -84,6 +85,14 @@ export function answerQuiz(q: QuizAnswers, r: FullReport, lang: Lang = 'ru'): An
     if (!soft.length && !hard.length) s += X.alone
     paragraphs.push(s)
     basis.push(X.basisPlanet(X.name(p.id), pos(p.lon), asp.length))
+  }
+
+  // 3½. Числовая линза темы (если тексты для темы уже написаны)
+  const pyth = r.numerology.pythagorean
+  const lens = lensLines(lang, topic, { lifePath: pyth.lifePath.value, expression: pyth.expression.value, soulUrge: pyth.soulUrge.value })
+  if (lens.length) {
+    paragraphs.push(X.lensIntro(TT.title) + ' ' + lens.join(' '))
+    basis.push(X.basisLens(pyth.lifePath.value, pyth.expression.value, pyth.soulUrge.value))
   }
 
   // 4. Время: личный год и транзиты

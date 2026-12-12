@@ -1,0 +1,193 @@
+{
+  "source": "Transits follow the Western tradition (transits to the natal chart, New and Full Moons by house, planetary stations); personal days and months follow the Pythagorean school (Decoz). Written in our own words.",
+  "disclaimer": "The forecast describes the mood of the period and points to convenient days; it does not predict events. Make decisions about health, money and legal matters with qualified professionals.",
+  "personalDay": {
+    "1": "A day for first steps: start what you have been putting off and say plainly what you want.",
+    "2": "A day for agreements: listen, give way on small things, look for an ally rather than a rival.",
+    "3": "A day of ease and conversation: meetings, messages, creative work; a kind word carries further than usual.",
+    "4": "A day for order: finish what you started, sort the paperwork, do the jobs that need patience.",
+    "5": "A day of change: news and trips may come out of nowhere, so leave a free slot in your schedule.",
+    "6": "A day for loved ones: home, family, caring for someone and for yourself; good for making up and saying thanks.",
+    "7": "A quiet day: less rush, more thinking, reading and walks on your own.",
+    "8": "A day for business and money: negotiations, budget decisions and talks with your boss go more confidently.",
+    "9": "A day for endings: let go of what you don't need, settle debts and promises, close old questions.",
+    "11": "A day of intuition: first impressions beat calculation, but nerves are thinner than usual, so save your strength.",
+    "22": "A day for big plans: good for thinking years ahead and laying foundations."
+  },
+  "personalMonth": {
+    "1": "A month of beginnings. A good time to launch something new, change your approach and make yourself heard. Don't wait for perfect conditions: the first step matters more.",
+    "2": "A month of patience and partnership. Things move slower, but negotiations, cooperation and reconciliation go well. Whoever can wait and listen wins.",
+    "3": "A month of joy and conversation. More meetings, ideas and creativity. Good for studying, writing, speaking. Watch that your energy doesn't scatter.",
+    "4": "A month of work and foundations. Time to put order into your affairs, money and home. Results come from a system, not a sprint.",
+    "5": "A month of movement. Trips, new people, a change of scene. Good for trying new things; bad for clinging to what no longer works.",
+    "6": "A month of responsibility for others. Family, home and relationships come first. Good for caring, settling the home and family matters.",
+    "7": "A month of inner work. Fewer outward wins, more understanding. Time to study, analyse, rest and recover.",
+    "8": "A month of power and results. Money, career, influence. Good for negotiating and making management decisions with a sober eye on risk.",
+    "9": "A month of conclusions. Finish, give away, forgive. Something new will soon fill the space, but don't force fresh starts.",
+    "11": "A month of inspiration. Sharper intuition and sensitivity. Good for creative and spiritual work; look after your nerves.",
+    "22": "A master's month. You can lay the groundwork for something big. It takes both a dream and a practical plan."
+  },
+  "bodyGives": {
+    "sun": {
+      "harmonious": "The Sun lights up this area and adds confidence.",
+      "tense": "The Sun sharpens this area: you want to insist on your way and tire easily.",
+      "neutral": "The Sun brings this area to the fore."
+    },
+    "mercury": {
+      "harmonious": "Mercury helps you agree: talks, messages and paperwork go well.",
+      "tense": "Mercury brings arguments and mix-ups: re-read messages and contracts.",
+      "neutral": "Mercury brings talks, news and decisions."
+    },
+    "venus": {
+      "harmonious": "Venus softens and brightens: more warmth, pleasure and enjoyable spending.",
+      "tense": "Venus pulls towards excess and petty hurt: don't treat yourself on credit.",
+      "neutral": "Venus brings affection, beauty and a wish to enjoy life."
+    },
+    "mars": {
+      "harmonious": "Mars gives strength and courage: a good time to act and take the lead.",
+      "tense": "Mars adds impatience and sharpness: quarrels and haste-related accidents are possible.",
+      "neutral": "Mars switches the energy on: lots to do, an urge to act."
+    },
+    "jupiter": {
+      "harmonious": "Jupiter widens your options: chances, help, growth.",
+      "tense": "Jupiter tempts you into too much: overestimating yourself, overpromising, overspending.",
+      "neutral": "Jupiter opens doors: a time of growth and new chances."
+    },
+    "saturn": {
+      "harmonious": "Saturn helps you lock in results: discipline pays off.",
+      "tense": "Saturn tests your strength: delays, responsibility, a sense of weight.",
+      "neutral": "Saturn asks for order, deadlines and grown-up decisions."
+    },
+    "uranus": {
+      "harmonious": "Uranus brings fresh ideas and unexpected luck.",
+      "tense": "Uranus shakes things up: sudden changes, nervousness, broken plans.",
+      "neutral": "Uranus brings change and a need for freedom."
+    },
+    "neptune": {
+      "harmonious": "Neptune inspires: intuition, creativity, compassion.",
+      "tense": "Neptune blurs the edges: easy to be misled or to feel tired for no reason.",
+      "neutral": "Neptune adds dreaminess and subtle feelings."
+    },
+    "pluto": {
+      "harmonious": "Pluto gives you the power to change what has long needed changing.",
+      "tense": "Pluto presses and reshapes: struggles over power and control, deep feelings.",
+      "neutral": "Pluto starts a deep rebuild."
+    }
+  },
+  "pointArea": {
+    "sun": "your will, wellbeing and self-esteem",
+    "moon": "your feelings, home and mood",
+    "mercury": "your thinking, correspondence and agreements",
+    "venus": "your relationships, pleasures and money",
+    "mars": "your drive, courage and ability to stand your ground",
+    "jupiter": "your hopes, growth and luck",
+    "saturn": "your commitments, deadlines and boundaries",
+    "uranus": "your need for freedom and change",
+    "neptune": "your dreams and intuition",
+    "pluto": "your inner strength and what it is time to let go",
+    "trueNode": "your path and direction of growth",
+    "asc": "your appearance, manner and first moves",
+    "mc": "your career, reputation and goals"
+  },
+  "background": "Throughout the period {body} works in the background ({aspect} to your natal {point}). {text}",
+  "houseArea": {
+    "1": "self and appearance",
+    "2": "money and possessions",
+    "3": "communication, study, short trips",
+    "4": "home and family",
+    "5": "love, children, creativity",
+    "6": "work, routine, health",
+    "7": "partnership and marriage",
+    "8": "shared money, loans, deep change",
+    "9": "long journeys, study, worldview",
+    "10": "career and reputation",
+    "11": "friends, communities, plans",
+    "12": "rest, solitude, hidden matters"
+  },
+  "lunation": {
+    "new": "New Moon in your area of {area} ({sign}): a good moment to set an intention and start something new here.",
+    "full": "Full Moon in your area of {area} ({sign}): a time of results and emotions; something in this area will come to light."
+  },
+  "lunationNoHouse": {
+    "new": "New Moon {sign}: a good point for new intentions.",
+    "full": "Full Moon {sign}: a time of results, with emotions running higher than usual."
+  },
+  "station": {
+    "retro": "{body} turns retrograde ({sign}): review, double-check, return to old matters. Better not to sign anything new in this area.",
+    "direct": "{body} turns direct again ({sign}): stuck matters start moving."
+  },
+  "ingress": "{body} enters your area of {area}: for the coming weeks this part of life gets more attention.",
+  "moonHouse": {
+    "1": "Moon in the 1st house: your mood shows, take care of yourself.",
+    "2": "Moon in the 2nd house: a day for money and shopping.",
+    "3": "Moon in the 3rd house: calls, messages, short trips.",
+    "4": "Moon in the 4th house: home and family, a wish for warmth.",
+    "5": "Moon in the 5th house: joy, dates, creativity.",
+    "6": "Moon in the 6th house: routine, health, tidying up.",
+    "7": "Moon in the 7th house: your partner and agreements.",
+    "8": "Moon in the 8th house: deep feelings, shared money.",
+    "9": "Moon in the 9th house: study, travel, big ideas.",
+    "10": "Moon in the 10th house: work in the spotlight, a good day to show results.",
+    "11": "Moon in the 11th house: friends, teams, plans.",
+    "12": "Moon in the 12th house: rest and solitude, less energy."
+  },
+  "tone": {
+    "favorable": "A favourable period",
+    "mixed": "A mixed period",
+    "demanding": "A demanding period",
+    "quiet": "A quiet period"
+  },
+  "topics": {
+    "love": {
+      "title": "Love and relationships",
+      "favorable": "A good time for meeting people, confessions and warm talks. Don't hide your feelings.",
+      "mixed": "There are warm days and reasons for hurt. Speak directly and don't let things go unsaid.",
+      "demanding": "Relationships are being tested. Don't try to settle everything at once; give yourself and your partner time.",
+      "quiet": "No sharp turns in your personal life: a good time simply to be together."
+    },
+    "work": {
+      "title": "Work and career",
+      "favorable": "Your efforts get noticed. Good for pitching ideas, asking for a raise, making deals.",
+      "mixed": "There are good working windows and days with delays. Put important things on the good dates.",
+      "demanding": "Heavier load, tighter deadlines. Focus on what matters and don't overpromise.",
+      "quiet": "Work runs evenly: time to finish things and tidy up."
+    },
+    "money": {
+      "title": "Money",
+      "favorable": "A good time for money talks and sensible purchases.",
+      "mixed": "Income and spending swing. Big purchases only according to plan.",
+      "demanding": "Not the time for risks or loans. Count first, sign later.",
+      "quiet": "Finances without surprises: a convenient time to draw up a budget."
+    },
+    "home": {
+      "title": "Home and family",
+      "favorable": "Home feels warm: good for gathering family, starting repairs or a move.",
+      "mixed": "Home life varies: agree on everyday details in advance.",
+      "demanding": "Family matters need patience. Don't decide for others.",
+      "quiet": "Calm at home: time to rest and make it cosy."
+    },
+    "health": {
+      "title": "Wellbeing",
+      "favorable": "More energy than usual: a good time to start a sport or a new routine.",
+      "mixed": "Energy goes up and down: alternate effort and rest.",
+      "demanding": "Easier to burn out. Sleep enough, don't overload, and see a doctor if you feel unwell.",
+      "quiet": "An even period: keep to your usual routine."
+    },
+    "travel": {
+      "title": "Travel and study",
+      "favorable": "A good time for trips, study and new acquaintances.",
+      "mixed": "Trips are possible, but allow spare time and double-check tickets.",
+      "demanding": "Delays and mix-ups are possible. Double-check documents and routes.",
+      "quiet": "Nothing special: good for reading and planning."
+    },
+    "purpose": {
+      "title": "Path and self-realisation",
+      "favorable": "You are closer to your goals: a good time to make yourself known.",
+      "mixed": "Inspiration and doubt take turns. Hold on to what matters most.",
+      "demanding": "Time to revisit your goals. What leaves makes room.",
+      "quiet": "A calm period: time to think about where to go next."
+    }
+  },
+  "transits": {},
+  "focus": "In focus: {area}."
+}
