@@ -337,8 +337,9 @@ function Frame() {
   )
 }
 
-/** Лицевая сторона карты. */
-export function CardFace({ card, className }: { card: TarotCardData; className?: string }) {
+/** Лицевая сторона карты: гравюра, нарисованная кодом, или рисунок колоды 1909 года (imageSrc) в той же рамке. */
+export function CardFace({ card, className, imageSrc }: { card: TarotCardData; className?: string; imageSrc?: string }) {
+  if (imageSrc) return <PhotoFace card={card} className={className} src={imageSrc} />
   const top = card.arcana === 'major' ? ROMAN[card.number] : card.rank ?? ''
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className={className} role="img" aria-label={card.text.name} xmlns="http://www.w3.org/2000/svg">
@@ -377,6 +378,32 @@ export function CardBack({ className }: { className?: string }) {
           {Array.from({ length: 22 }, (_, i) => <line key={i} x1={30} y1={40 + i * 20} x2={W - 30} y2={40 + i * 20 - 30} />)}
         </g>
       </g>
+    </svg>
+  )
+}
+
+/** Карта с рисунком оригинальной колоды 1909 года: рисунок в серебряной рамке, русское название внизу. */
+function PhotoFace({ card, className, src }: { card: TarotCardData; className?: string; src: string }) {
+  const id = `clip-${card.id}`
+  const x = 24, y = 24, w = W - 48, h = 404
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className={className} role="img" aria-label={card.text.name} xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <clipPath id={id}><rect x={x} y={y} width={w} height={h} rx={4} /></clipPath>
+        <radialGradient id={`${id}-v`} cx="50%" cy="45%" r="70%">
+          <stop offset="65%" stopColor="#120d0a" stopOpacity="0" />
+          <stop offset="100%" stopColor="#120d0a" stopOpacity="0.45" />
+        </radialGradient>
+      </defs>
+      <rect width={W} height={H} rx={16} fill="var(--soot-2,#1b1410)" />
+      <image href={src} x={x} y={y} width={w} height={h} preserveAspectRatio="xMidYMid slice" clipPath={`url(#${id})`} />
+      <rect x={x} y={y} width={w} height={h} rx={4} fill={`url(#${id}-v)`} />
+      <g fill="none" stroke="var(--silver,#aab5a6)" strokeLinecap="round">
+        <rect x={10} y={10} width={W - 20} height={H - 20} rx={14} strokeWidth={0.9} stroke="var(--silver-2,#76816f)" />
+        <rect x={x - 4} y={y - 4} width={w + 8} height={h + 8} rx={6} strokeWidth={1.4} />
+        <path d={`M40 ${H - 58} L110 ${H - 58} M${W - 40} ${H - 58} L${W - 110} ${H - 58}`} strokeWidth={0.8} stroke="var(--silver-2,#76816f)" />
+      </g>
+      <text x={CX} y={H - 30} textAnchor="middle" fill="var(--wax,#eadcc0)" fontFamily="var(--f-display,'Oranienbaum',serif)" fontSize={card.text.name.length > 16 ? 21 : 25}>{card.text.name}</text>
     </svg>
   )
 }

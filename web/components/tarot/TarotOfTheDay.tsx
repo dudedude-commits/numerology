@@ -47,9 +47,13 @@ export interface TarotOfTheDayProps {
   initialBirthDate?: string
   /** Заголовок блока */
   title?: string
+  /** Рисунки: оригинальная колода 1909 года (по умолчанию) или собственные гравюры */
+  deck?: '1909' | 'engraving'
+  /** Папка с рисунками колоды 1909 года в public/ (файлы {id}.webp) */
+  imageBase?: string
 }
 
-export default function TarotOfTheDay({ draw, initialBirthDate, title = 'Карта дня' }: TarotOfTheDayProps) {
+export default function TarotOfTheDay({ draw, initialBirthDate, title = 'Карта дня', deck = '1909', imageBase = '/tarot/1909' }: TarotOfTheDayProps) {
   const [birth, setBirth] = useState(initialBirthDate ?? '')
   const [stage, setStage] = useState<Stage>('input')
   const [data, setData] = useState<TarotDayData | null>(null)
@@ -121,6 +125,9 @@ export default function TarotOfTheDay({ draw, initialBirthDate, title = 'Кар�
 
   const showTable = stage === 'fan' || stage === 'chosen' || stage === 'read'
   const c = data?.card
+  const imageSrc = deck === '1909' && c ? `${imageBase}/${c.id}.webp` : undefined
+  // Загружаем рисунок заранее, пока человек выбирает рубашку, чтобы переворот не открыл пустую карту.
+  useEffect(() => { if (imageSrc) { const img = new Image(); img.src = imageSrc } }, [imageSrc])
 
   return (
     <section className={s.root} aria-labelledby="tarot-title">
@@ -163,7 +170,7 @@ export default function TarotOfTheDay({ draw, initialBirthDate, title = 'Кар�
                   tabIndex={stage === 'fan' ? 0 : -1}>
                   <span className={`${s.flip} ${isPicked && flipped ? s.flipped : ''}`}>
                     <span className={s.side}><CardBack className={s.svg} /></span>
-                    <span className={`${s.side} ${s.face}`}>{isPicked && <CardFace card={c} className={s.svg} />}</span>
+                    <span className={`${s.side} ${s.face}`}>{isPicked && <CardFace card={c} className={s.svg} imageSrc={imageSrc} />}</span>
                   </span>
                 </button>
               )
