@@ -18,15 +18,15 @@
       "since": "the Nodes have been known since antiquity as eclipse points; reading them as a \"path of development\" dates from the 20th century"
     },
     "lilith": {
-      "text": "The Black Moon (Lilith) is a mathematical point, the apogee of the Moon's orbit. Modern tradition links it with what a person tends to hide or deny in themselves, and with the areas where you want to break the rules.",
+      "text": "The Black Moon (Lilith) is a mathematical point, the apogee of the Moon's orbit. Modern tradition links it with what we tend to hide or deny in ourselves, and with the areas where we feel drawn to break the rules.",
       "since": "interpretation from 20th-century European astrology; there is no generally accepted meaning"
     },
     "chiron": {
-      "text": "Chiron is a small body between Saturn and Uranus, discovered in 1977. In modern astrology it shows a sensitive spot where you have been through something yourself, and so understand and support others in a similar situation better than most.",
+      "text": "Chiron is a small celestial body between Saturn and Uranus, discovered in 1977. In modern astrology it marks a tender area shaped by your own experience; what you have been through may help you understand and support someone in a similar situation.",
       "since": "discovered in 1977; interpretation from late 20th-century astrology (Barbara Hand Clow, Melanie Reinhart)"
     }
   },
-  "generationalNote": "Uranus, Neptune and Pluto move slowly and stay in one sign for years. Their sign describes a generation rather than an individual; for you personally, the house they occupy and the aspects to them matter more.",
+  "generationalNote": "Uranus, Neptune and Pluto move slowly and stay in one sign for years. Their sign describes a generation rather than an individual; in your own chart, the house they occupy and the aspects they form matter more.",
   "planetInSign": {
     "uranus": {
       "aries": "A generation of pioneers: the urge to start new things without waiting for permission.",
@@ -76,7 +76,7 @@
       "1": "You stand out and value the freedom to be yourself; people notice that you are different, and your actions can surprise even you.",
       "2": "Income and spending can be unpredictable, with sharp rises and falls. Unconventional ways of earning suit you, especially ones linked to new ideas and technology.",
       "3": "A quick, original mind with an interest in new ideas and ways of communicating. Your circle and your usual routes often change.",
-      "4": "Home and family can change unexpectedly: moves, an unusual way of living. You need a home where you can be free.",
+      "4": "Home and family life can shift unexpectedly: sudden moves or an unconventional way of living. You thrive in a home where you feel free.",
       "5": "Your creative work and hobbies are unusual; in love you value freedom, surprise and relationships without templates.",
       "6": "You need work with flexible hours and new methods; routine wears you out, while a fresh approach inspires you.",
       "7": "In partnership, freedom, equality and friendship matter; relationships and meetings can begin suddenly.",
@@ -88,7 +88,7 @@
     },
     "neptune": {
       "1": "Gentleness, artistry and receptiveness; you adapt easily to others, and people see in you what they want to see.",
-      "2": "Money can come through creativity and inspiration, but it can also slip away unnoticed; clear rules for keeping track help.",
+      "2": "Money can come through creativity and inspiration, yet it can also slip away unnoticed; keeping a simple record of what comes in and goes out helps.",
       "3": "Imaginative thinking, poetic speech and strong intuition; it is worth double-checking agreements.",
       "4": "An idealised picture of home and family; home is your refuge from the world.",
       "5": "A rich imagination in creative work, a love of art and romance in love.",
@@ -107,7 +107,7 @@
       "4": "Deep family themes and the strength of your lineage, which you rework in your own way; home is a place of renewal.",
       "5": "Strong passions in creative work and in love.",
       "6": "A drive to change working methods, habits and way of life at a deep level.",
-      "7": "Relationships change you profoundly; it is important to share influence rather than fight for power.",
+      "7": "Relationships can change you profoundly; it helps to share influence rather than struggle for control.",
       "8": "An interest in psychology, mysteries and shared resources; the ability to come through crises and be reborn.",
       "9": "A search for truth and the ability to change your beliefs deeply.",
       "10": "A drive for influence and large-scale undertakings; your career goes through major changes.",
@@ -136,7 +136,7 @@
       "5": "The theme is passion and daring in creative work and in love.",
       "6": "The theme is your attitude to duty and to other people's demands.",
       "7": "The theme is equality and power in relationships.",
-      "8": "The theme is the forbidden, the deep and shared resources.",
+      "8": "The theme is the forbidden, deep feelings and shared resources.",
       "9": "The theme is disagreeing with accepted views.",
       "10": "The theme is your attitude to authority and public life.",
       "11": "The theme is your place in a group and being unlike the others.",
@@ -161,7 +161,7 @@
     "semisextile": "A slight link: two themes sit side by side and need fine-tuning.",
     "semisquare": "A mild irritation that nudges you into action.",
     "sesquiquadrate": "Hidden tension; it helps to notice where you overdo things.",
-    "quincunx": "Two themes struggle to understand each other; constant adjustment is needed.",
+    "quincunx": "Two areas of life do not easily align; they need fine-tuning from time to time.",
     "quintile": "A creative gift that unfolds through practice.",
     "biquintile": "A special talent that shows in details and in your manner."
   },
