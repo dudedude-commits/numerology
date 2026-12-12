@@ -1,5 +1,6 @@
 /** Колода таро: 22 старших аркана + 56 младших (4 масти × 14). Порядок и названия традиционные (Уэйт, 1910). */
-import texts from '../texts/tarot.json' with { type: 'json' }
+import { textsFor } from '../texts.js'
+import { RANK_NAMES, type Locale } from '../i18n.js'
 
 export type Arcana = 'major' | 'minor'
 export type Suit = 'wands' | 'cups' | 'swords' | 'pentacles'
@@ -35,7 +36,8 @@ export interface TarotCard {
   text: TarotCardText
 }
 
-const T = texts as unknown as { disclaimer: string; source: string; cards: Record<string, TarotCardText> }
+type TarotTexts = { disclaimer: string; source: string; cards: Record<string, TarotCardText> }
+const T = textsFor('ru').tarot as TarotTexts
 
 export const TAROT_DISCLAIMER = T.disclaimer
 export const TAROT_SOURCE = T.source
@@ -59,7 +61,8 @@ const MAJOR_ELEMENT: TarotCard['element'][] = [
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
-function build(): TarotCard[] {
+function build(locale: Locale): TarotCard[] {
+  const T = textsFor(locale).tarot as TarotTexts, RANK = RANK_NAMES[locale]
   const deck: TarotCard[] = []
   for (let n = 0; n <= 21; n++) {
     const id = `major-${pad(n)}`
@@ -68,13 +71,17 @@ function build(): TarotCard[] {
   for (const suit of ['wands', 'cups', 'swords', 'pentacles'] as Suit[]) {
     for (let n = 1; n <= 14; n++) {
       const id = `${suit}-${pad(n)}`
-      deck.push({ id, index: deck.length, arcana: 'minor', number: n, suit, element: SUIT_ELEMENT[suit], rank: RANK_RU[n], text: T.cards[id] })
+      deck.push({ id, index: deck.length, arcana: 'minor', number: n, suit, element: SUIT_ELEMENT[suit], rank: RANK[n], text: T.cards[id] })
     }
   }
   return deck
 }
 
-export const TAROT_DECK: readonly TarotCard[] = build()
+const DECKS: Partial<Record<Locale, readonly TarotCard[]>> = {}
+/** Колода с текстами на нужном языке (порядок и id карт одинаковы во всех языках). */
+export function tarotDeck(locale: Locale = 'ru'): readonly TarotCard[] { return (DECKS[locale] ??= build(locale)) }
+export const tarotDisclaimer = (locale: Locale = 'ru') => (textsFor(locale).tarot as TarotTexts).disclaimer
+export const TAROT_DECK: readonly TarotCard[] = tarotDeck('ru')
 export const tarotCardById = (id: string) => TAROT_DECK.find((c) => c.id === id)
 /** Римская цифра для старших арканов (0 → «0»). */
 export function roman(n: number): string {

@@ -1,5 +1,6 @@
 import 'server-only'
 import type { Order } from '../orders'
+import { getDict, fmtNumber, type Lang } from '@/i18n'
 
 /**
  * Оплата через Kaspi QR. Режим задаётся переменной PAYMENT_MODE:
@@ -20,14 +21,15 @@ export const paymentMode = (): PaymentMode => {
 
 export interface Invoice { provider: PaymentMode; payUrl: string; qrImageUrl?: string; externalId?: string; note: string }
 
-export async function createInvoice(_order: Order, origin: string): Promise<Invoice> {
+export async function createInvoice(_order: Order, origin: string, lang: Lang = 'ru'): Promise<Invoice> {
   const mode = paymentMode()
+  const t = getDict(lang).pay
   if (mode === 'manual') {
     return {
       provider: 'manual',
       payUrl: process.env.KASPI_PAY_LINK || '',
       qrImageUrl: process.env.KASPI_QR_IMAGE_URL || undefined,
-      note: `Введите сумму ${PRICE_KZT.toLocaleString('ru-RU')} ₸ — это QR магазина, сумма в нём не зашита. После оплаты нажмите «Я оплатил(а)»: мы сверим поступление и откроем ответ, обычно в течение нескольких минут.`,
+      note: t.noteManual(fmtNumber(lang, PRICE_KZT)),
     }
   }
   if (mode === 'gateway') {
@@ -37,9 +39,9 @@ export async function createInvoice(_order: Order, origin: string): Promise<Invo
   }
   return {
     provider: 'test',
-    payUrl: `${origin}/pay/${_order.id}`,
+    payUrl: `${origin}${lang === 'ru' ? '' : lang === 'kk' ? '/kz' : '/en'}/pay/${_order.id}`,
     externalId: `test-${_order.id}`,
-    note: 'Тестовый режим: деньги не списываются. Отсканируйте QR телефоном или нажмите «Провести тестовую оплату».',
+    note: t.noteTest,
   }
 }
 

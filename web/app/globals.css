@@ -213,3 +213,8 @@ button { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* переключатель языка */
+.bar .lang { display: inline-flex; gap: .55em; font-size: .78rem; letter-spacing: .08em; }
+.bar .lang span[aria-current] { color: var(--star); }
+.bar .lang a { color: var(--mist-2); }

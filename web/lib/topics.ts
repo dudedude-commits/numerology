@@ -1,10 +1,11 @@
 import type { Topic } from './quiz'
 
-/** Тематические входы: тот же расчёт, первый вопрос анкеты уже выбран. */
-export const TOPICS: { slug: string; focus: Topic; title: string; h1: string; lede: string }[] = [
-  { slug: 'dengi', focus: 'money', title: 'Деньги', h1: 'Что ваша карта говорит о деньгах', lede: 'Второй и восьмой дома, их хозяева, Юпитер и Сатурн, личный год. Когда вкладывать силы, а когда беречь.' },
-  { slug: 'para', focus: 'love', title: 'Любовь и пара', h1: 'Что ваша карта говорит о любви', lede: 'Пятый и седьмой дома, Венера и Луна, их связи. Каких отношений вы ищете и когда они складываются легче.' },
-  { slug: 'rabota', focus: 'work', title: 'Работа и своё дело', h1: 'Что ваша карта говорит о работе', lede: 'Десятый и шестой дома, Середина неба, Сатурн и Марс. Где ваша сила в деле и когда пора менять.' },
-  { slug: 'put', focus: 'purpose', title: 'Своё предназначение', h1: 'Туда ли вы идёте', lede: 'Солнце, лунные узлы, число жизненного пути. О чём ваша карта, если смотреть на неё целиком.' },
+/** Тематические входы: тот же расчёт, первый вопрос анкеты уже выбран. Тексты — в словарях i18n (topics.*). */
+export type TopicSlug = 'dengi' | 'para' | 'rabota' | 'put'
+export const TOPICS: { slug: TopicSlug; focus: Topic }[] = [
+  { slug: 'dengi', focus: 'money' },
+  { slug: 'para', focus: 'love' },
+  { slug: 'rabota', focus: 'work' },
+  { slug: 'put', focus: 'purpose' },
 ]
 export const findTopic = (slug: string) => TOPICS.find((t) => t.slug === slug)

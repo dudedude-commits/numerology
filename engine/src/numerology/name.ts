@@ -1,5 +1,5 @@
 /** Разбор имени: нормализация, буквы → числа, гласные/согласные. */
-import { PYTHAGOREAN, RUSSIAN, CHALDEAN, ICAO, isCyrillic, type Alphabet } from './alphabets.js'
+import { PYTHAGOREAN, RUSSIAN, CHALDEAN, ICAO, KAZAKH_TO_RUSSIAN, KAZAKH_LETTERS, isCyrillic, type Alphabet } from './alphabets.js'
 export interface NameOptions {
   /** Таблица: auto — русская для кириллицы, пифагорейская для латиницы (в смешанном имени — по словам) */
   alphabet?: 'auto' | 'pythagorean' | 'russian' | 'chaldean' | 'icao-pythagorean'
@@ -45,6 +45,11 @@ export function parseName(name: string, o: NameOptions = {}): ParsedName {
   const warnings: string[] = []
   let s = name.toUpperCase().normalize('NFC')
   if (o.yoAsYe) s = s.replace(/Ё/g, 'Е')
+  const kz = [...new Set(s.match(KAZAKH_LETTERS) ?? [])]
+  if (kz.length) {
+    s = s.replace(KAZAKH_LETTERS, (c) => KAZAKH_TO_RUSSIAN[c])
+    warnings.push(`Казахские буквы посчитаны как ближайшие русские: ${kz.map((c) => `${c} = ${KAZAKH_TO_RUSSIAN[c]}`).join(', ')}.`)
+  }
   const mixed = (o.alphabet ?? 'auto') === 'auto' && /[А-ЯЁ]/.test(s) && /[A-Z]/.test(s.normalize('NFD'))
   if (mixed) warnings.push('В имени смешаны кириллица и латиница: кириллические слова посчитаны по русской таблице, латинские — по пифагорейской.')
   const rawWords = s.split(WORD_SEPARATORS).filter(Boolean)

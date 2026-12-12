@@ -17,11 +17,14 @@ export * from './numerology/name.js'
 export * from './numerology/pythagorean.js'
 export * from './numerology/schools.js'
 export * from './interpret.js'
+export * from './i18n.js'
+export { textsFor } from './texts.js'
 import { calculateNatalChart, gregorianDate, type BirthInput, type ChartOptions } from './astro/chart.js'
 import { solarReturn, profection, transits, solarReturnJD } from './astro/annual.js'
 import { pythagoreanReport, personalYear, personalMonth, type PyOptions } from './numerology/pythagorean.js'
 import { chaldeanName, cheiro, vedic, loShu, kuaNumber, psychomatrix, destinyMatrix, destinyMatrixFull } from './numerology/schools.js'
-import { interpretChart, interpretNumerology, DISCLAIMER } from './interpret.js'
+import { interpretChart, interpretNumerology, disclaimerFor } from './interpret.js'
+import type { Locale } from './i18n.js'
 import { julianDay } from './astro/time.js'
 
 export const ENGINE_VERSION = '0.2.0'
@@ -35,6 +38,8 @@ export interface FullReportInput {
   forecastYear?: number
   chart?: ChartOptions
   numerology?: PyOptions
+  /** Язык подписей и текстов трактовок: 'ru' (по умолчанию), 'kk', 'en'. На расчёты не влияет */
+  locale?: Locale
 }
 
 /** Полный разбор: натальная карта, годовая карта, нумерология всех школ, тексты. */
@@ -74,12 +79,13 @@ export function buildFullReport(inp: FullReportInput) {
   }
   return {
     engineVersion: ENGINE_VERSION,
-    disclaimer: DISCLAIMER,
+    locale: inp.locale ?? 'ru',
+    disclaimer: disclaimerFor(inp.locale),
     chart,
     annual,
     numerology: { date: d, pythagorean: py, chaldean: chaldeanName(inp.fullName), cheiro: cheiro(inp.fullName, d), vedic: vedic(d, inp.fullName), loShu: loShu(d), kua, psychomatrix: psy, destinyMatrix: destinyMatrix(d), destinyMatrixFull: destinyMatrixFull(d) },
     warnings: [...chart.warnings, ...warnings],
-    text: [...interpretChart(chart), interpretNumerology(py)],
+    text: [...interpretChart(chart, { locale: inp.locale }), interpretNumerology(py, { locale: inp.locale })],
   }
 }
 export * from './render/wheel.js'

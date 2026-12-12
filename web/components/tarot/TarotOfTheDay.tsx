@@ -12,19 +12,12 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { CardBack, CardFace } from './art'
+import { getDict, INTL, type Lang } from '@/i18n'
 import type { DrawInput, TarotDayData } from './types'
 import s from './tarot.module.css'
 
 const STORE = 'tarot-day:v1'
 const FAN = 7
-const SUIT_SPHERE: Record<string, string> = {
-  wands: 'дела, энергия, инициатива',
-  cups: 'чувства, отношения, творчество',
-  swords: 'мысли, слова, решения',
-  pentacles: 'деньги, тело, быт',
-}
-const ELEMENT_RU = { fire: 'Огонь', water: 'Вода', air: 'Воздух', earth: 'Земля' } as const
-
 type Stage = 'input' | 'loading' | 'fan' | 'chosen' | 'read'
 
 /** Местная дата пользователя в формате YYYY-MM-DD (не UTC). */
@@ -32,9 +25,9 @@ function localToday(): string {
   const d = new Date()
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
-function ruDate(iso: string): string {
+function localDate(iso: string, lang: Lang): string {
   const [y, m, d] = iso.split('-').map(Number)
-  return new Date(y, m - 1, d).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', weekday: 'long' })
+  return new Date(y, m - 1, d).toLocaleDateString(INTL[lang], { day: 'numeric', month: 'long', weekday: 'long' })
 }
 function prefersReducedMotion() {
   return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -51,9 +44,13 @@ export interface TarotOfTheDayProps {
   deck?: '1909' | 'engraving'
   /** Папка с рисунками колоды 1909 года в public/ (файлы {id}.webp) */
   imageBase?: string
+  /** Язык интерфейса и текстов карты */
+  lang?: Lang
 }
 
-export default function TarotOfTheDay({ draw, initialBirthDate, title = 'Карта дня', deck = '1909', imageBase = '/tarot/1909' }: TarotOfTheDayProps) {
+export default function TarotOfTheDay({ draw, initialBirthDate, title, deck = '1909', imageBase = '/tarot/1909', lang = 'ru' }: TarotOfTheDayProps) {
+  const t = getDict(lang).tarot
+  title ??= t.title
   const [birth, setBirth] = useState(initialBirthDate ?? '')
   const [stage, setStage] = useState<Stage>('input')
   const [data, setData] = useState<TarotDayData | null>(null)
@@ -68,9 +65,9 @@ export default function TarotOfTheDay({ draw, initialBirthDate, title = 'Кар�
 
   const fetchCard = useCallback(async (b: string) => {
     const today = localToday()
-    const res = await draw({ birthDate: b, date: today })
+    const res = await draw({ birthDate: b, date: today, lang })
     return res
-  }, [draw])
+  }, [draw, lang])
 
   // Повторный визит в тот же день: сразу показываем открытую карту.
   useEffect(() => {
@@ -87,15 +84,15 @@ export default function TarotOfTheDay({ draw, initialBirthDate, title = 'Кар�
   async function start(e: React.FormEvent) {
     e.preventDefault()
     setError('')
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(birth)) { setError('Укажите дату рождения'); return }
-    if (birth > localToday()) { setError('Дата рождения не может быть в будущем'); return }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(birth)) { setError(t.errBirth); return }
+    if (birth > localToday()) { setError(t.errFuture); return }
     setStage('loading')
     try {
       const r = await fetchCard(birth)
       setData(r); setPicked(null); setFlipped(false); setRevisit(false)
       setStage('fan')
     } catch {
-      setError('Не получилось открыть колоду. Проверьте дату и попробуйте ещё раз.')
+      setError(t.errOpen)
       setStage('input')
     }
   }
@@ -116,9 +113,9 @@ export default function TarotOfTheDay({ draw, initialBirthDate, title = 'Кар�
   async function share() {
     if (!data) return
     const c = data.card.text
-    const text = `Моя карта дня — ${c.name}.\n${c.essence}\n\nУстановка: ${c.advice}\n«${c.affirmation}»`
+    const text = t.shareText(c.name, c.essence, c.advice, c.affirmation)
     try {
-      if (navigator.share) await navigator.share({ title: `Карта дня: ${c.name}`, text })
+      if (navigator.share) await navigator.share({ title: t.shareTitle(c.name), text })
       else { await navigator.clipboard.writeText(text); setCopied(true); later(() => setCopied(false), 2200) }
     } catch { /* пользователь закрыл окно */ }
   }
@@ -134,21 +131,21 @@ export default function TarotOfTheDay({ draw, initialBirthDate, title = 'Кар�
       <header className={s.head}>
         <h2 id="tarot-title" className={s.title}>{title}</h2>
         <p className={s.lead}>
-          {stage === 'fan' ? 'Задержите взгляд на рубашках и выберите ту, что откликается.'
-            : stage === 'chosen' ? 'Карта открывается…'
-            : stage === 'read' && data ? (revisit ? `Карта на сегодня уже открыта. Новая придёт завтра.` : ruDate(data.date))
-            : 'Одна карта на день — по вашей дате рождения. Завтра колода откроет новую.'}
+          {stage === 'fan' ? t.fan
+            : stage === 'chosen' ? t.opening
+            : stage === 'read' && data ? (revisit ? t.revisit : localDate(data.date, lang))
+            : t.intro}
         </p>
       </header>
 
       {(stage === 'input' || stage === 'loading') && (
         <form className={s.form} onSubmit={start} noValidate>
-          <label className={s.label} htmlFor="tarot-birth">Дата рождения</label>
+          <label className={s.label} htmlFor="tarot-birth">{t.birthLabel}</label>
           <div className={s.row}>
             <input id="tarot-birth" className={s.input} type="date" value={birth} max={localToday()} min="1900-01-01"
               onChange={(e) => setBirth(e.target.value)} required aria-invalid={!!error} aria-describedby={error ? 'tarot-err' : undefined} />
             <button className={s.primary} type="submit" disabled={stage === 'loading'}>
-              {stage === 'loading' ? 'Тасую колоду…' : 'Вытянуть карту'}
+              {stage === 'loading' ? t.shuffling : t.draw}
             </button>
           </div>
           {error && <p id="tarot-err" className={s.error} role="alert">{error}</p>}
@@ -166,7 +163,7 @@ export default function TarotOfTheDay({ draw, initialBirthDate, title = 'Кар�
               if (revisit && !isPicked) return null
               return (
                 <button key={i} type="button" className={cls} style={style} onClick={() => pick(i)}
-                  disabled={stage !== 'fan'} aria-label={stage === 'fan' ? `Карта ${i + 1} из ${FAN}` : undefined}
+                  disabled={stage !== 'fan'} aria-label={stage === 'fan' ? t.cardOf(i + 1, FAN) : undefined}
                   tabIndex={stage === 'fan' ? 0 : -1}>
                   <span className={`${s.flip} ${isPicked && flipped ? s.flipped : ''}`}>
                     <span className={s.side}><CardBack className={s.svg} /></span>
@@ -181,25 +178,25 @@ export default function TarotOfTheDay({ draw, initialBirthDate, title = 'Кар�
             <article className={s.reading} aria-live="polite">
               <h3 className={s.name}>{c.text.name}</h3>
               <p className={s.meta}>
-                {c.arcana === 'major' ? 'Старший аркан' : `${SUIT_SPHERE[c.suit!]}`} · стихия {ELEMENT_RU[c.element].toLowerCase()}
+                {c.arcana === 'major' ? t.major : t.suitSphere[c.suit!]} · {t.elementOf(t.element[c.element])}
               </p>
               <ul className={s.keys}>{c.text.keywords.map((k) => <li key={k}>{k}</li>)}</ul>
 
-              <div className={s.block}><h4>Суть дня</h4><p>{c.text.essence}</p></div>
-              <div className={`${s.block} ${s.advice}`}><h4>Установка на день</h4><p>{c.text.advice}</p></div>
-              <div className={s.block}><h4>Вопрос себе</h4><p className={s.question}>{c.text.question}</p></div>
-              <div className={s.block}><h4>Будьте внимательны</h4><p>{c.text.shadow}</p></div>
+              <div className={s.block}><h4>{t.essence}</h4><p>{c.text.essence}</p></div>
+              <div className={`${s.block} ${s.advice}`}><h4>{t.advice}</h4><p>{c.text.advice}</p></div>
+              <div className={s.block}><h4>{t.question}</h4><p className={s.question}>{c.text.question}</p></div>
+              <div className={s.block}><h4>{t.shadow}</h4><p>{c.text.shadow}</p></div>
 
               <blockquote className={s.affirm}>{c.text.affirmation}</blockquote>
 
               <div className={s.numbers}>
-                <div><span className={s.big}>{data.personalDay}</span><span>ваше число дня — его аркан «{data.dayArcanum.text.name}»{data.dayArcanum.id === c.id ? ', и он совпал с картой: знак дня усилен' : ''}</span></div>
-                <div><span className={s.big}>{data.cycleDay}</span><span>из 78: за цикл колода покажет вам каждую карту ровно один раз</span></div>
+                <div><span className={s.big}>{data.personalDay}</span><span>{t.dayNumber(data.dayArcanum.text.name, data.dayArcanum.id === c.id)}</span></div>
+                <div><span className={s.big}>{data.cycleDay}</span><span>{t.cycle}</span></div>
               </div>
 
               <div className={s.actions}>
-                <button type="button" className={s.ghost} onClick={share}>{copied ? 'Скопировано' : 'Поделиться'}</button>
-                <button type="button" className={s.link} onClick={reset}>Другая дата рождения</button>
+                <button type="button" className={s.ghost} onClick={share}>{copied ? t.copied : t.share}</button>
+                <button type="button" className={s.link} onClick={reset}>{t.otherDate}</button>
               </div>
               <p className={s.disclaimer}>{data.disclaimer}</p>
             </article>

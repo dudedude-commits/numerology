@@ -66,10 +66,10 @@ describe('карта дня', () => {
     expect(Math.max(...v)).toBeLessThan(200)
   })
   it('число дня: 15.07.1985 на 12.12.2026', () => {
-    // ЛГ 2026: 1+5+0+7+2+0+2+6=23→5; ЛМ: 5+12=17→8; ЛД: 8+(12→3)=11, мастер-число
+    // ЛГ 2026: 1+5+0+7+2+0+2+6=23→5; ЛМ: 5+12=17→8; ЛД: 8+12=20→2 (движок v0.2: личные циклы однозначные, профиль Декоза)
     const r = dailyTarot({ birthDate: '1985-07-15', date: '2026-12-12' })
-    expect(r.personalDay).toBe(11)
-    expect(r.dayArcanum.text.name).toBe('Справедливость')
+    expect(r.personalDay).toBe(2)
+    expect(r.dayArcanum.id).toBe('major-02')
   })
   it('ошибки ввода', () => {
     expect(() => dailyTarot({ birthDate: '1985-02-30', date: '2026-12-12' })).toThrow()
