@@ -197,16 +197,21 @@ function numberEntry(k: string): Entry {
   const x = (NUM_EXT as unknown as Record<string, Record<string, string> | undefined>)[k]
   const sections: Section[] = x
     ? [
-        { h: 'Характер', p: [x.character] },
-        { h: 'В любви и семье', p: [x.love] },
-        { h: 'Работа и призвание', p: [x.work] },
-        { h: 'Отношение к деньгам', p: [x.money] },
-        { h: 'Над чем работать', p: [x.growth] },
+        { h: 'Символ числа', p: [x.symbol] },
+        { h: 'В равновесии', p: [x.balance] },
+        { h: 'Когда этого числа не хватает', p: [x.lack] },
+        { h: 'Когда его слишком много', p: [x.excess] },
+        ...(x.pair ? [{ h: `Чем ${k} отличается от ${[...k].reduce((a, d) => a + Number(d), 0)}`, p: [x.pair] }] : []),
+        { h: 'В отношениях', p: [x.love] },
+        { h: 'В деле', p: [x.work] },
+        ...(x.kin ? [{ h: 'Если это число у близкого', p: [x.kin] }] : []),
+        { h: 'Вопрос для себя', p: [x.question, ...(x.phrase ? [`Фраза для разговора: ${x.phrase}`] : [])] },
+        ...(x.step ? [{ h: 'Маленький шаг', p: [x.step] }] : []),
       ]
     : [{ h: 'Ключевые слова', p: [v.keywords.charAt(0).toUpperCase() + v.keywords.slice(1) + '.'] }]
   sections.push({ h: 'Где встречается это число', p: Object.values(roles).map((r) => `${r.title} — ${r.intro.charAt(0).toLowerCase()}${r.intro.slice(1)}`) })
   if (py) sections.push({ h: `Личный год ${k}`, p: [py] })
-  if (master) sections.push({ h: 'Мастер-число', p: [`${k} — мастер-число: его не сокращают до одной цифры. Считается, что оно усиливает качества числа ${[...k].reduce((a, d) => a + Number(d), 0)} и требует больше ответственности.`] })
+  if (master && !x?.pair) sections.push({ h: 'Мастер-число', p: [`${k} — мастер-число: его не сокращают до одной цифры. Считается, что оно усиливает качества числа ${[...k].reduce((a, d) => a + Number(d), 0)} и требует больше ответственности.`] })
   sections.push({ h: 'Оговорка', p: [n.disclaimer] })
   return finish({
     kind: 'number', path, h1, glyph: k,
@@ -222,7 +227,7 @@ function numberEntry(k: string): Entry {
     crumbs: [HOME, HUB, cat('chisla'), [`Число ${k}`, path]],
     source: n.source,
     cta: { href: '/chislo-sudby', label: 'Рассчитать своё число судьбы' },
-    uniqueChars: len(v.text, py, ...(x ? [x.character, x.love, x.work, x.money, x.growth] : [])),
+    uniqueChars: len(v.text, py, ...(x ? [x.symbol, x.balance, x.lack, x.excess, x.pair, x.love, x.work, x.kin, x.question, x.phrase, x.step] : [])),
   })
 }
 
