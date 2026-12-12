@@ -6,7 +6,7 @@ import JsonLd from '@/components/JsonLd'
 import Crumbs from '@/components/seo/Crumbs'
 import s from '@/components/seo/ref.module.css'
 import { allEntries, findEntry, REF_LANGS } from '@/lib/znachenie'
-import { buildMetadata, ldArticle, ldBreadcrumbs, ldFaq } from '@/lib/seo'
+import { buildMetadata, ldArticle, ldBreadcrumbs, ldFaq, METHOD_NAME, METHOD_NOTE } from '@/lib/seo'
 
 export const dynamicParams = false
 export function generateStaticParams() {
@@ -30,11 +30,13 @@ export default async function EntryPage({ params }: P) {
       <Smoke strength={0.5} />
       <Bar lang="ru" />
       <main className={s.wrap}>
-        <JsonLd data={[ldBreadcrumbs(e.crumbs), ldArticle({ path: e.path, headline: e.h1, description: e.description, image: `${e.path}/opengraph-image` }), ...(e.faq.length ? [ldFaq(e.faq)] : [])]} />
+        <JsonLd data={[ldBreadcrumbs(e.crumbs), ldArticle({ path: e.path, headline: e.h1, description: e.description, image: e.image?.src ?? `${e.path}/opengraph-image` }), ...(e.faq.length ? [ldFaq(e.faq)] : [])]} />
         <Crumbs items={e.crumbs} />
         <article>
           <p className={s.glyph} aria-hidden>{e.glyph}</p>
           <h1 className={s.h1}>{e.h1}</h1>
+          {e.badge && <p className={s.badge}>{e.badge}</p>}
+          {e.image && <img className={s.card1909} src={e.image.src} alt={e.image.alt} width={300} height={483} loading="eager" />}
           <p className={s.answer}>{e.answer}</p>
           {e.sections.map((x) => (
             <section key={x.h} id={x.id} className={s.sect}>
@@ -56,6 +58,10 @@ export default async function EntryPage({ params }: P) {
               <ul className={s.links}>{r.links.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul>
             </section>
           ))}
+          <section className={s.method}>
+            <h2>Методика</h2>
+            <p><strong>{METHOD_NAME}.</strong> {METHOD_NOTE}</p>
+          </section>
           <p className={s.source}>Источник текста: {e.source}. {disclaimer('ru')}</p>
         </article>
       </main>

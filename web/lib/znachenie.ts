@@ -5,7 +5,9 @@ import C from '../../engine/src/texts/astro-classical.json'
 import M from '../../engine/src/texts/astro-modern.json'
 import N from '../../engine/src/texts/numerology.json'
 import NUM_EXT from '@/content/seo/ru/numbers.json'
-import ARC_EXT from '@/content/seo/ru/arcana.json'
+import TARO from '@/content/seo/ru/taro.json'
+import MATRIX from '@/content/seo/ru/matrix.json'
+import T from '../../engine/src/texts/tarot.json'
 import { PUBLISHED } from './seo-batches'
 import type { Lang } from './seo'
 
@@ -62,7 +64,7 @@ export const NUMBERS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '11', '22',
 export type Section = { h: string; p: string[]; id?: string }
 export type Link = { href: string; label: string }
 export interface Entry {
-  kind: 'planet-sign' | 'planet-house' | 'number' | 'arcana' | 'aspect'
+  kind: 'planet-sign' | 'planet-house' | 'number' | 'taro' | 'matrix' | 'aspect'
   path: string
   /** H1 и основа title */
   h1: string
@@ -81,13 +83,18 @@ export interface Entry {
   uniqueChars: number
   index: boolean
   glyph: string
+  /** Иллюстрация (рисунок колоды 1909, общественное достояние) */
+  image?: { src: string; alt: string }
+  /** Бейдж под заголовком: номер в другой системе */
+  badge?: string
 }
 
 export const CATEGORIES = [
   { slug: 'planety-v-znakah', title: 'Планеты в знаках', lede: 'Что значит каждая планета в каждом из двенадцати знаков: Солнце в Овне, Луна в Раке, Венера в Скорпионе.' },
   { slug: 'planety-v-domah', title: 'Планеты в домах', lede: 'Двенадцать домов гороскопа — двенадцать сфер жизни. Что меняет планета, оказавшись в каждой из них.' },
   { slug: 'chisla', title: 'Числа в нумерологии', lede: 'Значения чисел от 1 до 9 и мастер-чисел 11, 22, 33: как число жизненного пути, выражения и души.' },
-  { slug: 'arkany', title: 'Старшие арканы', lede: 'Двадцать два старших аркана Таро: их смысл в раскладе и в матрице судьбы.' },
+  { slug: 'taro', title: 'Старшие арканы Таро', lede: 'Двадцать две карты от Шута (0) до Мира (XXI) по Уэйту: что изображено на рисунке 1909 года и что карта значит в раскладе.' },
+  { slug: 'matrica-sudby', title: 'Арканы в матрице судьбы', lede: 'Двадцать две энергии матрицы судьбы: что значит аркан в точке личности, в центре, в талантах, в денежном канале, на линии отношений и в кармическом хвосте.' },
   { slug: 'aspekty', title: 'Аспекты', lede: 'Соединение, секстиль, квадрат, трин и оппозиция: как планеты в карте говорят друг с другом.' },
 ] as const
 export type CategorySlug = typeof CATEGORIES[number]['slug']
@@ -234,36 +241,94 @@ function numberEntry(k: string): Entry {
   })
 }
 
-function arcanaEntry(k: string): Entry {
-  const line: string = n.arcana[k]
-  const [name, meaning = ''] = line.split(' — ')
-  const h1 = `${k} аркан — ${name}`
-  const path = `${ROOT}/arkany/arkan-${k}`
-  const x = (ARC_EXT as unknown as Record<string, Record<string, string> | undefined>)[k]
+type TaroCard = { n: number; name: string; id: string; image: string; meaning: string; reading: string; reversed: string; love: string; work: string; question: string }
+type MatrixEnergy = { name: string; taro: string; core: string; portrait: string; center: string; talent: string; money: string; love: string; tail: string; purpose: string }
+const TARO_CARDS = Object.entries(TARO as unknown as Record<string, TaroCard | string>).filter((x): x is [string, TaroCard] => typeof x[1] !== 'string')
+const MATRIX_EN = Object.entries(MATRIX as unknown as Record<string, MatrixEnergy | string>).filter((x): x is [string, MatrixEnergy] => typeof x[1] !== 'string')
+const ROMAN = ['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI']
+const DAY = (T as any).cards as Record<string, { keywords: string[]; essence: string; advice: string; shadow?: string }>
+/** Энергия матрицы для карты Таро Уэйта: 0 → 22 (Шут), VIII Сила → 11, XI Справедливость → 8, остальные совпадают */
+const matrixOf = (taroN: number) => String(taroN === 0 ? 22 : taroN === 8 ? 11 : taroN === 11 ? 8 : taroN)
+const taroPath = (slug: string) => `${ROOT}/taro/${slug}`
+const matrixPath = (k: string) => `${ROOT}/matrica-sudby/arkan-${k}`
+const ord = (k: string) => `${k} аркан`
+
+function taroEntry(slug: string, x: TaroCard): Entry {
+  const R = ROMAN[x.n]
+  const day = DAY[x.id]
+  const mk = matrixOf(x.n)
+  const m = (MATRIX as any)[mk] as MatrixEnergy
+  const path = taroPath(slug)
+  const h1 = `${x.name} (${R}) — значение карты Таро`
+  // 8 и 11 у Уэйта переставлены относительно матрицы: подсказываем это прямо
+  const badge = x.n === 0 ? 'Таро: 0 · В матрице судьбы: 22 аркан' : `Таро: ${R} · В матрице судьбы: ${ord(mk)}`
+  const swap = x.n === 8 || x.n === 11
   return finish({
-    kind: 'arcana', path, h1, glyph: k,
-    title: `${k} аркан ${name}: значение в матрице судьбы — Зеркало`,
-    description: `${k} аркан «${name}»: ${meaning.replace(/\.$/, '')}. Значение в матрице судьбы и в Таро.`.slice(0, 200),
-    answer: `${k} аркан — ${name}: ${meaning}`,
+    kind: 'taro', path, h1, glyph: R, badge,
+    image: { src: `/tarot/${'1909'}/${x.id}.webp`, alt: `Карта ${x.name}, рисунок П. К. Смит, 1909` },
+    title: `${x.name} (${R} аркан Таро): значение карты, перевёрнутая, в любви и работе — Зеркало`,
+    description: `Карта Таро ${x.name} (${R}): что изображено на рисунке, значение по Уэйту, перевёрнутая карта, в любви и в работе. ${day ? day.keywords.join(', ') : ''}.`.slice(0, 200),
+    answer: `${x.name} — ${R} карта старших арканов Таро. Ключевые слова: ${day ? day.keywords.join(', ') : ''}.`,
     sections: [
-      ...(x
-        ? [
-            { h: 'Образ карты', p: [x.essence] },
-            { h: 'Когда аркан в ресурсе', p: [x.plus] },
-            { h: 'Теневая сторона', p: [x.minus] },
-            { h: 'В отношениях', p: [x.love] },
-            { h: 'Дело и деньги', p: [x.work] },
-            { h: 'Совет аркана', p: [x.advice] },
-          ]
-        : [{ h: 'Смысл аркана', p: [meaning.charAt(0).toUpperCase() + meaning.slice(1)] }]),
-      { h: 'Аркан в матрице судьбы', p: [`В матрице судьбы арканы стоят в точках, рассчитанных по дню, месяцу и году рождения. Один и тот же аркан читается по-разному в зависимости от точки: личные качества, задача рода, предназначение. Например, у человека, родившегося ${k}-го числа, ${k} аркан стоит в точке личных качеств.`] },
+      { h: 'Что изображено на карте', p: [x.image] },
+      { h: 'Смысл карты', p: [x.meaning] },
+      { h: 'В раскладе', p: [x.reading] },
+      { h: 'Перевёрнутая карта', p: [x.reversed] },
+      { h: 'В отношениях', p: [x.love] },
+      { h: 'В работе', p: [x.work] },
+      ...(day ? [{ h: 'Если это карта дня', p: [day.essence, day.advice, ...(day.shadow ? [day.shadow] : [])] }] : []),
+      { h: 'Вопрос к себе', p: [x.question] },
+      { h: 'Эта карта в матрице судьбы', p: [swap
+        ? `У Уэйта ${x.name} стоит под номером ${R}, а в матрице судьбы Н. Ладини та же энергия — ${ord(mk)}: Уэйт поменял местами Силу и Справедливость по сравнению со старыми колодами. Не путайте ${x.n === 8 ? '8 аркан матрицы (там это Справедливость)' : '11 аркан матрицы (там это Сила)'} с этой картой.`
+        : x.n === 0
+          ? 'В Таро Шут не имеет номера или стоит под нулём, а в матрице судьбы он двадцать второй: даты рождения не дают нуля, поэтому метод считает от 1 до 22.'
+          : `В матрице судьбы ей соответствует ${ord(mk)} — «${m.name}». Там толкуется не карта в раскладе, а энергия в точке, рассчитанной по дате рождения.`] },
     ],
-    faq: [{ q: `Что значит ${k} аркан в матрице судьбы?`, a: `${name}: ${meaning}` }],
-    related: [{ h: 'Другие арканы', links: Object.keys(n.arcana).filter((x) => x !== k).map((x) => ({ href: `${ROOT}/arkany/arkan-${x}`, label: `${x} — ${String(n.arcana[x]).split(' — ')[0]}` })) }],
-    crumbs: [HOME, HUB, cat('arkany'), [`${k} аркан`, path]],
-    source: n.source,
+    faq: [],
+    related: [
+      { h: 'В матрице судьбы', links: [{ href: matrixPath(mk), label: `${ord(mk)} в матрице судьбы — ${m.name}` }] },
+      { h: 'Другие старшие арканы', links: TARO_CARDS.filter(([s2]) => s2 !== slug).map(([s2, y]) => ({ href: taroPath(s2), label: `${ROMAN[y.n]} — ${y.name}` })) },
+    ],
+    crumbs: [HOME, HUB, cat('taro'), [x.name, path]],
+    source: 'свои тексты «Зеркала» по книге А. Э. Уэйта «Иллюстрированный ключ к Таро» (1910); рисунок П. К. Смит (1909), общественное достояние',
+    cta: { href: '/tarot', label: 'Вытянуть карту дня' },
+    uniqueChars: len(x.image, x.meaning, x.reading, x.reversed, x.love, x.work, x.question, day?.essence, day?.advice, day?.shadow),
+  })
+}
+
+function matrixEntry(k: string, x: MatrixEnergy): Entry {
+  const line: string = n.arcana[k] ?? ''
+  const meaning = line.split(' — ')[1] ?? ''
+  const card = (TARO as any)[x.taro] as TaroCard
+  const R = ROMAN[card.n]
+  const path = matrixPath(k)
+  const h1 = `${ord(k)} в матрице судьбы — ${x.name}`
+  const badge = `Матрица судьбы: ${ord(k)} · В Таро: ${R === '0' ? '0' : R} ${card.name}`
+  return finish({
+    kind: 'matrix', path, h1, glyph: k, badge,
+    title: `${ord(k)} в матрице судьбы (${x.name}): в денежном канале, в любви, в кармическом хвосте — Зеркало`,
+    description: `${ord(k)} «${x.name}» в матрице судьбы: значение в точке личности, в центре, в талантах, в денежном канале, на линии отношений, в кармическом хвосте и предназначении.`.slice(0, 200),
+    answer: `${ord(k)} в матрице судьбы — ${x.name}: ${meaning}`,
+    sections: [
+      { h: 'Суть энергии', p: [x.core] },
+      { h: 'В точке личности', id: 'lichnost', p: [x.portrait] },
+      { h: 'В центре матрицы', id: 'centr', p: [x.center] },
+      { h: 'В зоне талантов', id: 'talanty', p: [x.talent] },
+      { h: 'В денежном канале', id: 'dengi', p: [x.money] },
+      { h: 'На линии отношений', id: 'lyubov', p: [x.love] },
+      { h: 'В кармическом хвосте', id: 'hvost', p: [x.tail] },
+      { h: 'В предназначении', id: 'prednaznachenie', p: [x.purpose] },
+      { h: 'Как найти эту точку у себя', p: ['Матрицу считают по дню, месяцу и году рождения: каждое число сводится к аркану от 1 до 22, а остальные точки получаются сложением. Один и тот же аркан читается по-разному в зависимости от точки. Наш калькулятор показывает все точки на схеме и подписывает, какая из них какая.'] },
+    ],
+    faq: [],
+    related: [
+      { h: 'Карта Таро', links: [{ href: taroPath(x.taro), label: `${card.name} (${R}) — значение карты Таро` }] },
+      { h: 'Другие арканы матрицы', links: MATRIX_EN.filter(([k2]) => k2 !== k).map(([k2, y]) => ({ href: matrixPath(k2), label: `${k2} — ${y.name}` })) },
+    ],
+    crumbs: [HOME, HUB, cat('matrica-sudby'), [ord(k), path]],
+    source: 'свои тексты «Зеркала» по открытым описаниям метода Н. Ладини (2006); «карма» здесь — термин метода',
     cta: NATAL_CTA,
-    uniqueChars: len(meaning, ...(x ? [x.essence, x.plus, x.minus, x.love, x.work, x.advice] : [])),
+    uniqueChars: len(meaning, x.core, x.portrait, x.center, x.talent, x.money, x.love, x.tail, x.purpose),
   })
 }
 
@@ -318,7 +383,8 @@ export function allEntries(): Entry[] {
   for (const p of PLANETS) { if (isOuter(p.id)) out.push(outerOverview(p)); else for (const s of SIGNS) out.push(planetSign(p, s)) }
   for (const p of PLANETS) for (let h = 1; h <= 12; h++) out.push(planetHouse(p, h))
   for (const k of NUMBERS) out.push(numberEntry(k))
-  for (const k of Object.keys(n.arcana)) out.push(arcanaEntry(k))
+  for (const [slug, x] of TARO_CARDS) out.push(taroEntry(slug, x))
+  for (const [k, x] of MATRIX_EN) out.push(matrixEntry(k, x))
   for (const a of ASPECTS) out.push(aspectEntry(a))
   return (cache = out.filter((e) => e.answer && !/undefined/.test(e.answer)))
 }
