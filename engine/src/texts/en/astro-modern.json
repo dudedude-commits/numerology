@@ -1,171 +1,171 @@
 {
- "source": "Высшие планеты, узлы и Лилит в старинных трактатах отсутствуют. Тексты — пересказ своими словами общепринятых значений астрологии XX века (Алан Лео, Дэйн Радьяр, Лиз Грин и др.), без цитирования охраняемых текстов.",
- "planets": {
-  "uranus": {
-   "text": "Уран — свобода, перемены и неожиданные решения. Он показывает, где вам тесно в рамках, где вы хотите делать по-своему и где жизнь любит внезапные повороты.",
-   "since": "открыт в 1781 г."
+  "source": "The outer planets, the Nodes and Lilith do not appear in the old treatises. These texts retell, in our own words, the generally accepted meanings of 20th-century astrology (Alan Leo, Dane Rudhyar, Liz Greene and others), without quoting protected texts.",
+  "planets": {
+    "uranus": {
+      "text": "Uranus stands for freedom, change and unexpected decisions. It shows where you feel hemmed in, where you want to do things your own way and where life likes sudden turns.",
+      "since": "discovered in 1781"
+    },
+    "neptune": {
+      "text": "Neptune stands for imagination, compassion and dreams. It shows where you feel things finely and find inspiration, and where it is easy to be charmed, so it is worth checking the facts.",
+      "since": "discovered in 1846"
+    },
+    "pluto": {
+      "text": "Pluto stands for depth, power and renewal. It shows where you go through serious change and come out of it a different person.",
+      "since": "discovered in 1930"
+    },
+    "node": {
+      "text": "The North Node of the Moon points the way to grow: qualities that come hard at first but bring the most satisfaction. The South Node, the point opposite, is what you can already do and where it is easy to slip back out of habit.",
+      "since": "the Nodes have been known since antiquity as eclipse points; reading them as a \"path of development\" dates from the 20th century"
+    },
+    "lilith": {
+      "text": "The Black Moon (Lilith) is a mathematical point, the apogee of the Moon's orbit. Modern tradition links it with what a person tends to hide or deny in themselves, and with the areas where you want to break the rules.",
+      "since": "interpretation from 20th-century European astrology; there is no generally accepted meaning"
+    },
+    "chiron": {
+      "text": "Chiron is a small body between Saturn and Uranus, discovered in 1977. In modern astrology it shows a sensitive spot where you have been through something yourself, and so understand and support others in a similar situation better than most.",
+      "since": "discovered in 1977; interpretation from late 20th-century astrology (Barbara Hand Clow, Melanie Reinhart)"
+    }
   },
-  "neptune": {
-   "text": "Нептун — воображение, сочувствие и мечта. Он показывает, где вы тонко чувствуете и вдохновляетесь, а где легко очароваться и стоит проверять факты.",
-   "since": "открыт в 1846 г."
+  "generationalNote": "Uranus, Neptune and Pluto move slowly and stay in one sign for years. Their sign describes a generation rather than an individual; for you personally, the house they occupy and the aspects to them matter more.",
+  "planetInSign": {
+    "uranus": {
+      "aries": "A generation of pioneers: the urge to start new things without waiting for permission.",
+      "taurus": "A generation that changes attitudes to money, possessions and nature; change comes through practical action.",
+      "gemini": "A generation of new ideas and ways of connecting; curious about technology and information.",
+      "cancer": "A generation that rethinks the meaning of home and family.",
+      "leo": "A generation of bold self-expression: the wish to be yourself, even against expectations.",
+      "virgo": "A generation of reformers of work, health and everyday routines.",
+      "libra": "A generation looking for new, freer forms of relationship and partnership.",
+      "scorpio": "A generation that talks openly about taboos: power, money, intimacy, change.",
+      "sagittarius": "A generation with new views on faith, education and travel.",
+      "capricorn": "A generation that rebuilds social structures and the rules of careers.",
+      "aquarius": "A generation of inventors and online communities; it values independence and equality.",
+      "pisces": "A generation that seeks freedom through imagination, art and compassion."
+    },
+    "neptune": {
+      "aries": "A generation inspired by the ideal of personal courage.",
+      "taurus": "A generation that idealises nature, beauty and material comfort.",
+      "gemini": "A generation of dreamers about the exchange of ideas and new ways of connecting.",
+      "cancer": "A generation that idealises home, family line and homeland.",
+      "leo": "A generation that dreams of creativity, love and vivid self-expression.",
+      "virgo": "A generation that looks for its ideal in service, work and order.",
+      "libra": "A generation of romantics dreaming of harmony and fairness in relationships.",
+      "scorpio": "A generation drawn to mysteries, psychology and deep experiences.",
+      "sagittarius": "A generation of seekers of meaning, travel and new beliefs.",
+      "capricorn": "A generation that dissolves old authorities and looks for new foundations.",
+      "aquarius": "A generation that dreams of universal brotherhood and technology for all.",
+      "pisces": "A generation of fine sensitivity, art and compassion."
+    },
+    "pluto": {
+      "aries": "A generation that renews the world through personal initiative.",
+      "taurus": "A generation of deep change in the economy and in attitudes to resources.",
+      "gemini": "A generation that transforms the ways we communicate and share knowledge.",
+      "cancer": "A generation that lived through change in the foundations of home and state.",
+      "leo": "A generation that seeks power in self-expression and personal will.",
+      "virgo": "A generation that transforms work, health and the technology of everyday life.",
+      "libra": "A generation that changes the rules of marriage, partnership and justice.",
+      "scorpio": "A generation with a strong pull towards depth, truth and renewal.",
+      "sagittarius": "A generation that rethinks world views, religion and the borders between countries.",
+      "capricorn": "A generation that restructures power, institutions and the economy.",
+      "aquarius": "A generation that transforms society through networks, science and collective decisions.",
+      "pisces": "A generation that seeks renewal through spirituality and compassion."
+    }
   },
-  "pluto": {
-   "text": "Плутон — глубина, сила и обновление. Он показывает, где вы проходите через серьёзные перемены и выходите из них другим человеком.",
-   "since": "открыт в 1930 г."
+  "planetInHouse": {
+    "uranus": {
+      "1": "You stand out and value the freedom to be yourself; people notice that you are different, and your actions can surprise even you.",
+      "2": "Income and spending can be unpredictable, with sharp rises and falls. Unconventional ways of earning suit you, especially ones linked to new ideas and technology.",
+      "3": "A quick, original mind with an interest in new ideas and ways of communicating. Your circle and your usual routes often change.",
+      "4": "Home and family can change unexpectedly: moves, an unusual way of living. You need a home where you can be free.",
+      "5": "Your creative work and hobbies are unusual; in love you value freedom, surprise and relationships without templates.",
+      "6": "You need work with flexible hours and new methods; routine wears you out, while a fresh approach inspires you.",
+      "7": "In partnership, freedom, equality and friendship matter; relationships and meetings can begin suddenly.",
+      "8": "Changes in shared finances and deep matters arrive abruptly but bring renewal. You are drawn to what is hidden from others.",
+      "9": "Free thinking, an interest in new views, distant countries and the sciences; trips and discoveries happen unexpectedly.",
+      "10": "Your career can take unexpected turns and change direction; innovative professions suit you well.",
+      "11": "Your friends are unusual and varied; you value communities of kindred spirits and bold shared plans.",
+      "12": "An inner rebel: the longing for freedom lives deep inside, and original ideas come in solitude."
+    },
+    "neptune": {
+      "1": "Gentleness, artistry and receptiveness; you adapt easily to others, and people see in you what they want to see.",
+      "2": "Money can come through creativity and inspiration, but it can also slip away unnoticed; clear rules for keeping track help.",
+      "3": "Imaginative thinking, poetic speech and strong intuition; it is worth double-checking agreements.",
+      "4": "An idealised picture of home and family; home is your refuge from the world.",
+      "5": "A rich imagination in creative work, a love of art and romance in love.",
+      "6": "A wish to help and to serve; work involving care or the arts suits you. It is important to save your strength and not take on too much.",
+      "7": "The search for an ideal partner; it is important to see a person as they really are.",
+      "8": "Fine intuition in deep matters; trust in shared affairs is best backed up with clarity.",
+      "9": "A pull towards spiritual searching, art and long journeys; dreams of faraway lands.",
+      "10": "Your calling may be linked with art, helping people or inspiration; your career is built around an ideal.",
+      "11": "Dreams of a better world; friendships based on shared ideals and inspiration.",
+      "12": "A deep inner life, compassion, creativity in quiet and a need for solitude."
+    },
+    "pluto": {
+      "1": "Strong inner will and the ability to change; you make a powerful impression, and your life goes through several renewals.",
+      "2": "Your relationship with money and resources goes through major changes; you can build resources from scratch and recover after losses.",
+      "3": "A penetrating mind and the ability to get to the heart of things; your words can persuade.",
+      "4": "Deep family themes and the strength of your lineage, which you rework in your own way; home is a place of renewal.",
+      "5": "Strong passions in creative work and in love.",
+      "6": "A drive to change working methods, habits and way of life at a deep level.",
+      "7": "Relationships change you profoundly; it is important to share influence rather than fight for power.",
+      "8": "An interest in psychology, mysteries and shared resources; the ability to come through crises and be reborn.",
+      "9": "A search for truth and the ability to change your beliefs deeply.",
+      "10": "A drive for influence and large-scale undertakings; your career goes through major changes.",
+      "11": "Influence through groups and communities; friendships change you.",
+      "12": "Hidden strength and deep inner work with your fears and how to overcome them."
+    },
+    "node": {
+      "1": "Your path is learning to rely on yourself and your own decisions.",
+      "2": "Your path is building your own stability and values.",
+      "3": "Your path is to learn, to talk and to ask questions.",
+      "4": "Your path is creating a home and support within the family.",
+      "5": "Your path is creativity, joy and the courage to be seen.",
+      "6": "Your path is order, useful work and looking after your health.",
+      "7": "Your path is partnership and learning to take the other person into account.",
+      "8": "Your path is trust, intimacy and shared resources.",
+      "9": "Your path is widening your horizons and searching for meaning.",
+      "10": "Your path is taking responsibility and building your vocation.",
+      "11": "Your path is friends, a team and shared goals.",
+      "12": "Your path is quiet, compassion and inner work."
+    },
+    "lilith": {
+      "1": "The theme is the right to be yourself without looking for approval.",
+      "2": "The theme is a complicated relationship with money and pleasure.",
+      "3": "The theme is words: what you say and what you keep silent about.",
+      "4": "The theme is family rules you feel like arguing with.",
+      "5": "The theme is passion and daring in creative work and in love.",
+      "6": "The theme is your attitude to duty and to other people's demands.",
+      "7": "The theme is equality and power in relationships.",
+      "8": "The theme is the forbidden, the deep and shared resources.",
+      "9": "The theme is disagreeing with accepted views.",
+      "10": "The theme is your attitude to authority and public life.",
+      "11": "The theme is your place in a group and being unlike the others.",
+      "12": "The theme is what is hidden even from yourself."
+    },
+    "chiron": {
+      "1": "A sensitive theme: the right to be yourself; a gift for supporting those who doubt themselves.",
+      "2": "A sensitive theme: self-worth and money; a gift for helping others find their footing.",
+      "3": "A sensitive theme: words and learning; a gift for explaining complex things simply.",
+      "4": "A sensitive theme: home and family; a gift for creating a safe place for others.",
+      "5": "A sensitive theme: creativity and joy; a gift for inspiring others, especially children.",
+      "6": "A sensitive theme: work and daily routine; a leaning towards the helping professions.",
+      "7": "A sensitive theme: partnership; a gift for understanding the other person in a relationship.",
+      "8": "A sensitive theme: trust and crises; a gift for supporting people in hard times.",
+      "9": "A sensitive theme: faith and meaning; the gift of a mentor.",
+      "10": "A sensitive theme: recognition and career; influence through personal example.",
+      "11": "A sensitive theme: belonging to a group; a gift for bringing different people together.",
+      "12": "A sensitive theme: quiet and the inner world; deep compassion."
+    }
   },
-  "node": {
-   "text": "Северный лунный узел — направление роста: качества, которые сначала даются непросто, но приносят больше всего удовлетворения. Южный узел, точка напротив, — то, что вы уже умеете и куда легко вернуться по привычке.",
-   "since": "узлы известны с древности как точки затмений; трактовка «путь развития» — XX век"
+  "minorAspects": {
+    "semisextile": "A slight link: two themes sit side by side and need fine-tuning.",
+    "semisquare": "A mild irritation that nudges you into action.",
+    "sesquiquadrate": "Hidden tension; it helps to notice where you overdo things.",
+    "quincunx": "Two themes struggle to understand each other; constant adjustment is needed.",
+    "quintile": "A creative gift that unfolds through practice.",
+    "biquintile": "A special talent that shows in details and in your manner."
   },
-  "lilith": {
-   "text": "Чёрная Луна (Лилит) — математическая точка, апогей лунной орбиты. В современной традиции её связывают с тем, что человек склонен прятать или отрицать в себе, и с темами, где хочется нарушать правила.",
-   "since": "трактовка — европейская астрология XX века; общепринятого значения нет"
-  },
-  "chiron": {
-   "text": "Хирон — небольшое тело между Сатурном и Ураном, открыт в 1977 г. В современной астрологии он показывает чувствительное место, где вы сами что-то пережили, и поэтому лучше других умеете понять и поддержать человека в похожей ситуации.",
-   "since": "открыт в 1977 г.; трактовка — астрология конца XX века (Барбара Хэнд Кло, Мелани Рейнхарт)"
+  "chironInSign": {
+    "note": "Chiron spends 2 to 8 years in a sign, so its sign mainly describes a generation; for you personally, the house and aspects matter more."
   }
- },
- "generationalNote": "Уран, Нептун и Плутон движутся медленно и стоят в одном знаке годами. Их знак описывает скорее поколение, чем личность; для вас лично важнее дом, в котором они стоят, и аспекты к ним.",
- "planetInSign": {
-  "uranus": {
-   "aries": "Поколение первооткрывателей: стремление начинать новое и не ждать разрешения.",
-   "taurus": "Поколение, меняющее отношение к деньгам, вещам и природе; перемены — через практические дела.",
-   "gemini": "Поколение новых идей и способов связи; любопытство к технологиям и информации.",
-   "cancer": "Поколение, пересматривающее понятия дома и семьи.",
-   "leo": "Поколение смелого самовыражения: желание быть собой, даже вопреки ожиданиям.",
-   "virgo": "Поколение реформаторов работы, здоровья и повседневных порядков.",
-   "libra": "Поколение, ищущее новые, более свободные формы отношений и партнёрства.",
-   "scorpio": "Поколение, открыто говорящее о табу: власть, деньги, близость, перемены.",
-   "sagittarius": "Поколение новых взглядов на веру, образование и путешествия.",
-   "capricorn": "Поколение, перестраивающее общественные структуры и правила карьеры.",
-   "aquarius": "Поколение изобретателей и сетевых сообществ; ценит независимость и равенство.",
-   "pisces": "Поколение, ищущее свободы через воображение, искусство и сочувствие."
-  },
-  "neptune": {
-   "aries": "Поколение, вдохновлённое идеалом личной смелости.",
-   "taurus": "Поколение, идеализирующее природу, красоту и материальное благополучие.",
-   "gemini": "Поколение мечтателей об обмене идеями и новых способах связи.",
-   "cancer": "Поколение, идеализирующее дом, род и родину.",
-   "leo": "Поколение, мечтающее о творчестве, любви и ярком самовыражении.",
-   "virgo": "Поколение, ищущее идеал в служении, труде и порядке.",
-   "libra": "Поколение романтиков, мечтающих о гармонии и справедливости в отношениях.",
-   "scorpio": "Поколение, тянущееся к тайнам, психологии и глубоким переживаниям.",
-   "sagittarius": "Поколение искателей смысла, путешествий и новых верований.",
-   "capricorn": "Поколение, растворяющее старые авторитеты и ищущее новые опоры.",
-   "aquarius": "Поколение, мечтающее о всеобщем братстве и технологиях для всех.",
-   "pisces": "Поколение тонкой чувствительности, искусства и сострадания."
-  },
-  "pluto": {
-   "aries": "Поколение, обновляющее мир через личную инициативу.",
-   "taurus": "Поколение глубоких перемен в экономике и отношении к ресурсам.",
-   "gemini": "Поколение, преображающее способы общения и обмена знаниями.",
-   "cancer": "Поколение, прошедшее через перемены в основах дома и государства.",
-   "leo": "Поколение, ищущее силу в самовыражении и личной воле.",
-   "virgo": "Поколение, преобразующее работу, здоровье и технологии повседневности.",
-   "libra": "Поколение, меняющее правила брака, партнёрства и справедливости.",
-   "scorpio": "Поколение с сильной тягой к глубине, правде и обновлению.",
-   "sagittarius": "Поколение, пересматривающее мировоззрение, религию и границы между странами.",
-   "capricorn": "Поколение, перестраивающее власть, институты и экономику.",
-   "aquarius": "Поколение, преображающее общество через сети, науку и коллективные решения.",
-   "pisces": "Поколение, ищущее обновления через духовность и сострадание."
-  }
- },
- "planetInHouse": {
-  "uranus": {
-   "1": "Вы выделяетесь и цените свободу быть собой; окружающие замечают вашу непохожесть.",
-   "2": "Доходы и траты бывают непредсказуемы; вам подходят нестандартные способы заработка.",
-   "3": "Быстрый, оригинальный ум; интерес к новым идеям и технологиям общения.",
-   "4": "Дом и семья могут меняться неожиданно; вам нужен дом, где можно быть свободным.",
-   "5": "Творчество и увлечения необычны; в любви цените свободу и неожиданность.",
-   "6": "Нужна работа с гибким графиком и новыми методами; рутина утомляет.",
-   "7": "В партнёрстве важны свобода и дружба; отношения могут начинаться внезапно.",
-   "8": "Перемены в общих финансах и глубоких темах приходят резко, но обновляют.",
-   "9": "Свободомыслие, интерес к новым взглядам, далёким странам и наукам.",
-   "10": "Карьера может делать неожиданные повороты; хорошо подходят новаторские профессии.",
-   "11": "Друзья необычные и разные; вы цените сообщества единомышленников.",
-   "12": "Внутренний бунтарь: оригинальные идеи приходят в уединении."
-  },
-  "neptune": {
-   "1": "Мягкость и восприимчивость; люди видят в вас то, что хотят увидеть.",
-   "2": "Деньги могут приходить и уходить незаметно; полезны ясные правила учёта.",
-   "3": "Образное мышление, поэтичная речь; стоит перепроверять договорённости.",
-   "4": "Идеализация дома и семьи; дом как убежище от мира.",
-   "5": "Богатое воображение в творчестве; романтичность в любви.",
-   "6": "Желание помогать и служить; важно беречь силы и не брать лишнего.",
-   "7": "Идеализация партнёра; важно видеть человека таким, какой он есть.",
-   "8": "Тонкая интуиция в глубоких темах; в общих деньгах полезна ясность.",
-   "9": "Тяга к духовным поискам, искусству и дальним странствиям.",
-   "10": "Призвание может быть связано с искусством, помощью людям или вдохновением.",
-   "11": "Мечты о лучшем мире; дружба на основе общих идеалов.",
-   "12": "Глубокая внутренняя жизнь, сочувствие и потребность в тишине."
-  },
-  "pluto": {
-   "1": "Сильная внутренняя воля и умение меняться; вы производите сильное впечатление.",
-   "2": "Отношение к деньгам и ресурсам проходит через крупные перемены.",
-   "3": "Проницательный ум, умение докапываться до сути.",
-   "4": "Глубокие семейные темы; дом — место перерождения.",
-   "5": "Сильные страсти в творчестве и любви.",
-   "6": "Стремление глубоко менять рабочие процессы и привычки.",
-   "7": "Отношения меняют вас сильно; важно не бороться за власть.",
-   "8": "Интерес к психологии, тайнам и общим ресурсам; умение возрождаться.",
-   "9": "Поиск истины, способность глубоко менять убеждения.",
-   "10": "Стремление к влиянию и масштабным делам в карьере.",
-   "11": "Влияние через группы и сообщества; дружба меняет вас.",
-   "12": "Скрытая сила, работа с внутренними страхами и их преодоление."
-  },
-  "node": {
-   "1": "Путь — учиться опираться на себя и свои решения.",
-   "2": "Путь — строить собственную устойчивость и ценности.",
-   "3": "Путь — учиться, общаться, задавать вопросы.",
-   "4": "Путь — создавать дом и опору в семье.",
-   "5": "Путь — творчество, радость, смелость быть заметным.",
-   "6": "Путь — порядок, полезный труд, забота о здоровье.",
-   "7": "Путь — партнёрство и умение учитывать другого.",
-   "8": "Путь — доверие, близость, совместные ресурсы.",
-   "9": "Путь — расширять горизонты, искать смысл.",
-   "10": "Путь — брать ответственность и строить призвание.",
-   "11": "Путь — друзья, команда, общие цели.",
-   "12": "Путь — тишина, сострадание, внутренняя работа."
-  },
-  "lilith": {
-   "1": "Тема — право быть собой без оглядки на одобрение.",
-   "2": "Тема — непростое отношение к деньгам и удовольствиям.",
-   "3": "Тема — слова: что вы говорите и о чём молчите.",
-   "4": "Тема — семейные правила, с которыми хочется спорить.",
-   "5": "Тема — страсть и смелость в творчестве и любви.",
-   "6": "Тема — отношение к долгу и чужим требованиям.",
-   "7": "Тема — равенство и власть в отношениях.",
-   "8": "Тема — запретное, глубокое, общие ресурсы.",
-   "9": "Тема — несогласие с привычными взглядами.",
-   "10": "Тема — отношение к авторитетам и публичности.",
-   "11": "Тема — своё место в группе, непохожесть на других.",
-   "12": "Тема — то, что скрыто даже от самого себя."
-  },
-  "chiron": {
-   "1": "Чувствительная тема — право быть собой; умение поддерживать тех, кто сомневается в себе.",
-   "2": "Чувствительная тема — самоценность и деньги; умение помогать другим найти опору.",
-   "3": "Чувствительная тема — слова и учёба; дар объяснять сложное просто.",
-   "4": "Чувствительная тема — дом и семья; умение создавать безопасное место для других.",
-   "5": "Чувствительная тема — творчество и радость; дар вдохновлять, особенно детей.",
-   "6": "Чувствительная тема — работа и режим; склонность к помогающим профессиям.",
-   "7": "Чувствительная тема — партнёрство; умение понимать другого в отношениях.",
-   "8": "Чувствительная тема — доверие и кризисы; дар поддерживать в трудные времена.",
-   "9": "Чувствительная тема — вера и смысл; дар наставника.",
-   "10": "Чувствительная тема — признание и карьера; влияние через личный пример.",
-   "11": "Чувствительная тема — принадлежность к группе; умение объединять непохожих.",
-   "12": "Чувствительная тема — тишина и внутренний мир; глубокое сочувствие."
-  }
- },
- "minorAspects": {
-  "semisextile": "Небольшая связь: две темы соседствуют и требуют настройки.",
-  "semisquare": "Лёгкое раздражение, которое подталкивает к действию.",
-  "sesquiquadrate": "Скрытое напряжение; полезно замечать, где вы перегибаете палку.",
-  "quincunx": "Две темы плохо понимают друг друга; нужна постоянная подстройка.",
-  "quintile": "Творческий дар, который раскрывается через практику.",
-  "biquintile": "Особый талант, видимый в деталях и манере."
- },
- "chironInSign": {
-  "note": "Хирон проходит знак за 2–8 лет, поэтому знак описывает в основном поколение; для вас лично важнее дом и аспекты."
- }
 }
