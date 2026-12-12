@@ -39,13 +39,13 @@ export default function Home() {
             <p style={{ marginTop: 'var(--s5)' }}><Link className="btn quiet" href="/primer">Посмотреть пример разбора</Link></p>
           </div>
           <dl>
-            <dt>Ответ на то, что вас занимает</dt>
+            <dt><img className="em" src="/img/generated/emblem-answer.webp" alt="" width={67} height={67} />Ответ на то, что вас занимает</dt>
             <dd>Собран из ваших ответов и карты: хозяин нужного дома, планеты в нём, их сила и связи.</dd>
-            <dt>Когда действовать</dt>
+            <dt><img className="em" src="/img/generated/emblem-year.webp" alt="" width={67} height={67} />Когда действовать</dt>
             <dd>Благоприятные окна и время проверок на ближайший год, с датами.</dd>
-            <dt>Ваши планеты и дома</dt>
+            <dt><img className="em" src="/img/generated/emblem-character.webp" alt="" width={67} height={67} />Ваши планеты и дома</dt>
             <dd>Каждая планета в знаке и доме простыми словами, со ссылкой на источник толкования.</dd>
-            <dt>Числа имени и даты</dt>
+            <dt><img className="em" src="/img/generated/emblem-name.webp" alt="" width={67} height={67} />Числа имени и даты</dt>
             <dd>Число пути, выражения и души, кармические уроки, личный год и каждый месяц года.</dd>
             <dt>Главные связи в карте</dt>
             <dd>Тёплые нити напряжения и лиловые нити поддержки между планетами.</dd>
