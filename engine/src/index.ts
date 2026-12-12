@@ -68,3 +68,5 @@ export function buildFullReport(inp: FullReportInput) {
   }
 }
 export * from './render/wheel.js'
+export * from './tarot/deck.js'
+export * from './tarot/daily.js'
