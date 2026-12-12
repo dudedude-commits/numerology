@@ -31,9 +31,15 @@ export default function Smoke({ strength = 1 }: { strength?: number }) {
   const ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const cv = ref.current!
-    const gl = cv.getContext('webgl', { premultipliedAlpha: false, antialias: false })
+    // Слабое устройство или режим экономии трафика: статичный фон вместо шейдера (бережём INP и батарею)
+    const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } }
+    const weak = (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 4 || !!nav.connection?.saveData
+    const gl = weak ? null : cv.getContext('webgl', { premultipliedAlpha: false, antialias: false })
     if (!gl) { cv.classList.add('smoke-fallback'); return }
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const mobile = matchMedia('(pointer: coarse)').matches
+    const minDt = mobile ? 1000 / 30 : 0 // на телефонах 30 кадров в секунду
+    let visible = true, last = 0
     const sh = (tp: number, src: string) => { const s = gl.createShader(tp)!; gl.shaderSource(s, src); gl.compileShader(s); return s }
     const pr = gl.createProgram()!; gl.attachShader(pr, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(pr); gl.useProgram(pr)
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
@@ -46,6 +52,9 @@ export default function Smoke({ strength = 1 }: { strength?: number }) {
     addEventListener('pointermove', move, { passive: true })
     let cx = 0.6, cy = 0.55, cr = 0.35, raf = 0
     const frame = (ms: number) => {
+      if (!visible || document.hidden) { raf = 0; return } // пауза вне экрана и на скрытой вкладке
+      if (minDt && ms - last < minDt) { raf = requestAnimationFrame(frame); return }
+      last = ms
       mx += (tmx - mx) * 0.07; my += (tmy - my) * 0.07
       const el = document.querySelector('[data-constellation]') as HTMLElement | null
       if (el) {
@@ -58,8 +67,14 @@ export default function Smoke({ strength = 1 }: { strength?: number }) {
       gl.drawArrays(gl.TRIANGLES, 0, 3)
       if (!reduce) raf = requestAnimationFrame(frame)
     }
-    raf = requestAnimationFrame(frame)
-    return () => { cancelAnimationFrame(raf); removeEventListener('resize', resize); removeEventListener('pointermove', move) }
+    const wake = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame) }
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake() })
+    io.observe(cv)
+    document.addEventListener('visibilitychange', wake)
+    // первый кадр — после того как браузер нарисовал страницу (не мешаем LCP)
+    const idle = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback
+    if (idle) idle(() => wake(), { timeout: 600 }); else setTimeout(wake, 200)
+    return () => { cancelAnimationFrame(raf); io.disconnect(); document.removeEventListener('visibilitychange', wake); removeEventListener('resize', resize); removeEventListener('pointermove', move) }
   }, [strength])
   return <canvas ref={ref} className="smoke" aria-hidden />
 }
