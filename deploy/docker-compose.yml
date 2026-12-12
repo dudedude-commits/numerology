@@ -1,0 +1,47 @@
+# Сайт «Зеркало» на TrueNAS: сайт + Cloudflare Tunnel + автообновление.
+# Значения берутся из файла .env рядом (образец — .env.example).
+# Наружу НЕ открыт ни один порт: интернет попадает на сайт только через туннель.
+
+services:
+  web:
+    image: ghcr.io/dudedude-commits/numerology-web:latest
+    container_name: numerology-web
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+    volumes:
+      # Заказы клиентов. ЭТУ папку нужно бэкапить (снапшоты датасета TrueNAS).
+      - ${DATA_DIR:-./data}:/app/web/.data
+    # Для проверки из домашней сети: http://IP-TrueNAS:3080 (можно удалить)
+    ports:
+      - "3080:3000"
+    labels:
+      - com.centurylinklabs.watchtower.enable=true
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: numerology-tunnel
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN}
+    depends_on:
+      - web
+    labels:
+      - com.centurylinklabs.watchtower.enable=true
+
+  watchtower:
+    # Оригинальный containrrr/watchtower заброшен (архив с декабря 2025) и
+    # не работает с Docker 29+, поэтому используется поддерживаемый форк.
+    image: nickfedor/watchtower:latest
+    container_name: numerology-watchtower
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      # Обновлять только контейнеры с меткой выше — остальные приложения TrueNAS не трогаем
+      WATCHTOWER_LABEL_ENABLE: "true"
+      WATCHTOWER_POLL_INTERVAL: "300"   # проверка раз в 5 минут
+      WATCHTOWER_CLEANUP: "true"        # удалять старые образы
+      TZ: Asia/Almaty
