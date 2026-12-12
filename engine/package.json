@@ -1,0 +1,20 @@
+{
+  "name": "@numerology/engine",
+  "version": "0.1.0",
+  "description": "Собственный движок натальной астрологии и нумерологии: VSOP87D + ELP/MPP02, дома Плацидуса и др., пифагорейская/халдейская/русская нумерология.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "validate": "node validate/compare.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0",
+    "@types/node": "^22.0.0"
+  }
+}

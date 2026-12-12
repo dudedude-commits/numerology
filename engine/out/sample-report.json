@@ -1,0 +1,1933 @@
+{
+ "engineVersion": "0.1.0",
+ "disclaimer": "Нумерология — традиция, а не наука: исследования не подтверждают связи чисел с характером или судьбой. Используйте разбор как повод подумать о себе, а не как прогноз.",
+ "chart": {
+  "input": {
+   "year": 1985,
+   "month": 7,
+   "day": 15,
+   "hour": 14,
+   "minute": 30,
+   "timeZone": "Europe/Moscow",
+   "lat": 55.7558,
+   "lon": 37.6173,
+   "placeName": "Москва"
+  },
+  "options": {
+   "houseSystem": "placidus",
+   "node": "true",
+   "lilith": "mean"
+  },
+  "time": {
+   "jdUT": 2446261.9375,
+   "jdTT": 2446261.9381325557,
+   "deltaTsec": 54.65280869267621,
+   "utcISO": "1985-07-15T10:30:00Z",
+   "utcOffsetMinutes": 240,
+   "localSiderealTimeDeg": 128.33844992775036
+  },
+  "points": [
+   {
+    "id": "sun",
+    "lon": 112.87538989833996,
+    "lat": 0.00006202881741843491,
+    "dist": 1.0164660735761193,
+    "speed": 0.9542602884691576,
+    "retrograde": false,
+    "name": "Солнце",
+    "sign": "cancer",
+    "signRu": "Рак",
+    "degInSign": 22.87538989833996,
+    "formatted": "22°52′ Рак",
+    "house": 9,
+    "element": "water",
+    "modality": "cardinal",
+    "dignity": {
+     "kinds": [
+      "peregrine"
+     ],
+     "score": 0,
+     "term": "jupiter",
+     "face": "moon"
+    }
+   },
+   {
+    "id": "moon",
+    "lon": 82.47270726954652,
+    "lat": 3.008872596960648,
+    "dist": 0.0026426076320842846,
+    "speed": 12.457853726345647,
+    "retrograde": false,
+    "name": "Луна",
+    "sign": "gemini",
+    "signRu": "Близнецы",
+    "degInSign": 22.472707269546518,
+    "formatted": "22°28′ Близнецы",
+    "house": 8,
+    "element": "air",
+    "modality": "mutable",
+    "dignity": {
+     "kinds": [
+      "peregrine"
+     ],
+     "score": 0,
+     "term": "mars",
+     "face": "sun"
+    }
+   },
+   {
+    "id": "mercury",
+    "lon": 139.3627887335098,
+    "lat": -0.807248267573188,
+    "dist": 0.8248354929260815,
+    "speed": 0.877777141645737,
+    "retrograde": false,
+    "name": "Меркурий",
+    "sign": "leo",
+    "signRu": "Лев",
+    "degInSign": 19.362788733509802,
+    "formatted": "19°21′ Лев",
+    "house": 10,
+    "element": "fire",
+    "modality": "fixed",
+    "dignity": {
+     "kinds": [
+      "peregrine"
+     ],
+     "score": 2,
+     "term": "mercury",
+     "face": "jupiter"
+    }
+   },
+   {
+    "id": "venus",
+    "lon": 69.88329661685239,
+    "lat": -2.5291712385298006,
+    "dist": 0.9587091315283504,
+    "speed": 1.099357270929886,
+    "retrograde": false,
+    "name": "Венера",
+    "sign": "gemini",
+    "signRu": "Близнецы",
+    "degInSign": 9.883296616852391,
+    "formatted": "9°52′ Близнецы",
+    "house": 8,
+    "element": "air",
+    "modality": "mutable",
+    "dignity": {
+     "kinds": [
+      "peregrine"
+     ],
+     "score": 0,
+     "term": "jupiter",
+     "face": "jupiter"
+    }
+   },
+   {
+    "id": "mars",
+    "lon": 113.69020562073878,
+    "lat": 1.02916183902859,
+    "dist": 2.6398542858586165,
+    "speed": 0.6502669732546451,
+    "retrograde": false,
+    "name": "Марс",
+    "sign": "cancer",
+    "signRu": "Рак",
+    "degInSign": 23.69020562073878,
+    "formatted": "23°41′ Рак",
+    "house": 9,
+    "element": "water",
+    "modality": "cardinal",
+    "dignity": {
+     "kinds": [
+      "fall"
+     ],
+     "score": -4,
+     "term": "jupiter",
+     "face": "moon"
+    }
+   },
+   {
+    "id": "jupiter",
+    "lon": 314.5134630180618,
+    "lat": -0.8027923080653641,
+    "dist": 4.129131872054852,
+    "speed": -0.11152935406329334,
+    "retrograde": true,
+    "name": "Юпитер",
+    "sign": "aquarius",
+    "signRu": "Водолей",
+    "degInSign": 14.513463018061827,
+    "formatted": "14°30′ Водолей",
+    "house": 4,
+    "element": "air",
+    "modality": "fixed",
+    "dignity": {
+     "kinds": [
+      "peregrine"
+     ],
+     "score": 2,
+     "term": "jupiter",
+     "face": "mercury"
+    }
+   },
+   {
+    "id": "saturn",
+    "lon": 231.5549044776019,
+    "lat": 2.198041473235921,
+    "dist": 9.417673700573935,
+    "speed": -0.01672906529435636,
+    "retrograde": true,
+    "name": "Сатурн",
+    "sign": "scorpio",
+    "signRu": "Скорпион",
+    "degInSign": 21.554904477601895,
+    "formatted": "21°33′ Скорпион",
+    "house": 1,
+    "element": "water",
+    "modality": "fixed",
+    "dignity": {
+     "kinds": [
+      "peregrine"
+     ],
+     "score": 0,
+     "term": "jupiter",
+     "face": "venus"
+    }
+   },
+   {
+    "id": "uranus",
+    "lon": 254.5576192782901,
+    "lat": -0.03466399620435478,
+    "dist": 18.279750025821464,
+    "speed": -0.029115317873049662,
+    "retrograde": true,
+    "name": "Уран",
+    "sign": "sagittarius",
+    "signRu": "Стрелец",
+    "degInSign": 14.557619278290105,
+    "formatted": "14°33′ Стрелец",
+    "house": 2,
+    "element": "fire",
+    "modality": "mutable",
+    "dignity": {
+     "kinds": [
+      "peregrine"
+     ],
+     "score": 0,
+     "term": "venus",
+     "face": "moon"
+    }
+   },
+   {
+    "id": "neptune",
+    "lon": 271.6729209108508,
+    "lat": 1.1573938309195688,
+    "dist": 29.30330377516193,
+    "speed": -0.024674535358144567,
+    "retrograde": true,
+    "name": "Нептун",
+    "sign": "capricorn",
+    "signRu": "Козерог",
+    "degInSign": 1.6729209108507916,
+    "formatted": "1°40′ Козерог",
+    "house": 3,
+    "element": "earth",
+    "modality": "cardinal",
+    "dignity": {
+     "kinds": [
+      "peregrine"
+     ],
+     "score": 0,
+     "term": "mercury",
+     "face": "jupiter"
+    }
+   },
+   {
+    "id": "pluto",
+    "lon": 211.9270283185217,
+    "lat": 16.77086953422984,
+    "dist": 29.58988858642049,
+    "speed": 0.00178478695985973,
+    "retrograde": false,
+    "name": "Плутон",
+    "sign": "scorpio",
+    "signRu": "Скорпион",
+    "degInSign": 1.9270283185217068,
+    "formatted": "1°55′ Скорпион",
+    "house": 1,
+    "element": "water",
+    "modality": "fixed",
+    "dignity": {
+     "kinds": [
+      "domicile"
+     ],
+     "score": 5,
+     "term": "mars",
+     "face": "mars"
+    }
+   },
+   {
+    "id": "trueNode",
+    "lon": 46.07044941456805,
+    "lat": 0,
+    "dist": 0,
+    "speed": -0.1051974948239831,
+    "retrograde": true,
+    "name": "Северный узел (истинный)",
+    "sign": "taurus",
+    "signRu": "Телец",
+    "degInSign": 16.070449414568053,
+    "formatted": "16°04′ Телец",
+    "house": 7,
+    "element": "earth",
+    "modality": "fixed"
+   },
+   {
+    "id": "meanLilith",
+    "lon": 34.8377193143504,
+    "lat": -0.8924384413859343,
+    "dist": 0,
+    "speed": 0.11081721592333338,
+    "retrograde": false,
+    "name": "Лилит (средняя)",
+    "sign": "taurus",
+    "signRu": "Телец",
+    "degInSign": 4.837719314350402,
+    "formatted": "4°50′ Телец",
+    "house": 7,
+    "element": "earth",
+    "modality": "fixed"
+   }
+  ],
+  "houses": {
+   "system": "placidus",
+   "cusps": [
+    0,
+    205.43945834376723,
+    231.5624703287036,
+    265.59827521403713,
+    305.96330239098063,
+    340.6071666840062,
+    6.377285602750021,
+    25.439458343767228,
+    51.562470328703625,
+    85.59827521403713,
+    125.96330239098063,
+    160.60716668400616,
+    186.37728560275005
+   ],
+   "asc": 205.43945834376723,
+   "mc": 125.96330239098063,
+   "dsc": 25.439458343767228,
+   "ic": 305.96330239098063,
+   "armc": 128.33844992775036,
+   "vertex": 54.113692065319505,
+   "eastPoint": 220.76113667825922,
+   "obliquity": 23.442847503372022,
+   "warnings": []
+  },
+  "angles": {
+   "asc": {
+    "id": "asc",
+    "lon": 205.43945834376723,
+    "lat": 0,
+    "dist": 0,
+    "speed": 0,
+    "retrograde": false,
+    "name": "Асцендент",
+    "sign": "libra",
+    "signRu": "Весы",
+    "degInSign": 25.439458343767228,
+    "formatted": "25°26′ Весы",
+    "house": 1,
+    "element": "air",
+    "modality": "cardinal"
+   },
+   "mc": {
+    "id": "mc",
+    "lon": 125.96330239098063,
+    "lat": 0,
+    "dist": 0,
+    "speed": 0,
+    "retrograde": false,
+    "name": "Середина неба (MC)",
+    "sign": "leo",
+    "signRu": "Лев",
+    "degInSign": 5.96330239098063,
+    "formatted": "5°57′ Лев",
+    "house": 10,
+    "element": "fire",
+    "modality": "fixed"
+   }
+  },
+  "aspects": [
+   {
+    "a": "jupiter",
+    "b": "uranus",
+    "kind": "sextile",
+    "angle": 60,
+    "orb": 0.044156260228305655,
+    "exactness": 0.9911687479543388,
+    "applying": false
+   },
+   {
+    "a": "neptune",
+    "b": "pluto",
+    "kind": "sextile",
+    "angle": 60,
+    "orb": 0.2541074076709151,
+    "exactness": 0.949178518465817,
+    "applying": false
+   },
+   {
+    "a": "sun",
+    "b": "mars",
+    "kind": "conjunction",
+    "angle": 0,
+    "orb": 0.8148157223988193,
+    "exactness": 0.918518427760118,
+    "applying": true
+   },
+   {
+    "a": "meanLilith",
+    "b": "mc",
+    "kind": "square",
+    "angle": 90,
+    "orb": 1.125583076630221,
+    "exactness": 0.8392024176242541,
+    "applying": true
+   },
+   {
+    "a": "sun",
+    "b": "saturn",
+    "kind": "trine",
+    "angle": 120,
+    "orb": 1.3204854207380663,
+    "exactness": 0.8532793976957704,
+    "applying": false
+   },
+   {
+    "a": "jupiter",
+    "b": "trueNode",
+    "kind": "square",
+    "angle": 90,
+    "orb": 1.556986396506204,
+    "exactness": 0.7775733719276852,
+    "applying": false
+   },
+   {
+    "a": "mars",
+    "b": "asc",
+    "kind": "square",
+    "angle": 90,
+    "orb": 1.749252723028448,
+    "exactness": 0.7501067538530788,
+    "applying": true
+   },
+   {
+    "a": "mars",
+    "b": "saturn",
+    "kind": "trine",
+    "angle": 120,
+    "orb": 2.1353011431368856,
+    "exactness": 0.6949569795518735,
+    "applying": false
+   },
+   {
+    "a": "mercury",
+    "b": "saturn",
+    "kind": "square",
+    "angle": 90,
+    "orb": 2.192115744092092,
+    "exactness": 0.686840607986844,
+    "applying": true
+   },
+   {
+    "a": "sun",
+    "b": "asc",
+    "kind": "square",
+    "angle": 90,
+    "orb": 2.5640684454272673,
+    "exactness": 0.715103506063637,
+    "applying": true
+   },
+   {
+    "a": "pluto",
+    "b": "meanLilith",
+    "kind": "opposition",
+    "angle": 180,
+    "orb": 2.910690995828702,
+    "exactness": 0.6361636255214123,
+    "applying": false
+   },
+   {
+    "a": "moon",
+    "b": "asc",
+    "kind": "trine",
+    "angle": 120,
+    "orb": 2.96675107422071,
+    "exactness": 0.6703609917532545,
+    "applying": true
+   },
+   {
+    "a": "moon",
+    "b": "mercury",
+    "kind": "sextile",
+    "angle": 60,
+    "orb": 3.109918536036716,
+    "exactness": 0.5557259234233263,
+    "applying": false
+   },
+   {
+    "a": "neptune",
+    "b": "meanLilith",
+    "kind": "trine",
+    "angle": 120,
+    "orb": 3.164798403499617,
+    "exactness": 0.5478859423571976,
+    "applying": false
+   },
+   {
+    "a": "mercury",
+    "b": "trueNode",
+    "kind": "square",
+    "angle": 90,
+    "orb": 3.2923393189417425,
+    "exactness": 0.529665811579751,
+    "applying": false
+   },
+   {
+    "a": "venus",
+    "b": "mc",
+    "kind": "sextile",
+    "angle": 60,
+    "orb": 3.9199942258717613,
+    "exactness": 0.21600115482564775,
+    "applying": false
+   },
+   {
+    "a": "pluto",
+    "b": "mc",
+    "kind": "square",
+    "angle": 90,
+    "orb": 4.036274072458923,
+    "exactness": 0.42338941822015386,
+    "applying": true
+   },
+   {
+    "a": "venus",
+    "b": "jupiter",
+    "kind": "trine",
+    "angle": 120,
+    "orb": 4.630166401209436,
+    "exactness": 0.3385476569700805,
+    "applying": true
+   },
+   {
+    "a": "venus",
+    "b": "uranus",
+    "kind": "opposition",
+    "angle": 180,
+    "orb": 4.674322661437714,
+    "exactness": 0.4157096673202858,
+    "applying": true
+   },
+   {
+    "a": "mercury",
+    "b": "uranus",
+    "kind": "trine",
+    "angle": 120,
+    "orb": 4.805169455219698,
+    "exactness": 0.3135472206829003,
+    "applying": false
+   },
+   {
+    "a": "mercury",
+    "b": "jupiter",
+    "kind": "opposition",
+    "angle": 180,
+    "orb": 4.849325715447975,
+    "exactness": 0.39383428556900313,
+    "applying": false
+   },
+   {
+    "a": "saturn",
+    "b": "trueNode",
+    "kind": "opposition",
+    "angle": 180,
+    "orb": 5.484455063033835,
+    "exactness": 0.31444311712077067,
+    "applying": false
+   },
+   {
+    "a": "pluto",
+    "b": "asc",
+    "kind": "conjunction",
+    "angle": 0,
+    "orb": 6.487569974754479,
+    "exactness": 0.18905375315569017,
+    "applying": false
+   },
+   {
+    "a": "sun",
+    "b": "trueNode",
+    "kind": "sextile",
+    "angle": 60,
+    "orb": 6.804940483771929,
+    "exactness": 0.027865645175438658,
+    "applying": false
+   },
+   {
+    "a": "moon",
+    "b": "uranus",
+    "kind": "opposition",
+    "angle": 180,
+    "orb": 7.915087991256428,
+    "exactness": 0.20849120087435724,
+    "applying": false
+   },
+   {
+    "a": "moon",
+    "b": "jupiter",
+    "kind": "trine",
+    "angle": 120,
+    "orb": 7.959244251484677,
+    "exactness": 0.11563952761281371,
+    "applying": false
+   },
+   {
+    "a": "moon",
+    "b": "neptune",
+    "kind": "opposition",
+    "angle": 180,
+    "orb": 9.200213641304288,
+    "exactness": 0.07997863586957121,
+    "applying": true
+   }
+  ],
+  "sect": "day",
+  "lots": {
+   "fortune": 175.03677571497377,
+   "spirit": 235.84214097256068
+  },
+  "chartRuler": "venus",
+  "moonPhase": {
+   "angle": 329.59731737120654,
+   "name": "Убывающий серп",
+   "illumination": 0.06875501229787168
+  },
+  "balance": {
+   "elements": {
+    "fire": 2,
+    "earth": 1,
+    "air": 6,
+    "water": 5
+   },
+   "modalities": {
+    "cardinal": 6,
+    "fixed": 4,
+    "mutable": 4
+   }
+  },
+  "warnings": []
+ },
+ "annual": {
+  "year": 2027,
+  "personalYear": 6,
+  "personalMonths": [
+   {
+    "month": 1,
+    "value": 7
+   },
+   {
+    "month": 2,
+    "value": 8
+   },
+   {
+    "month": 3,
+    "value": 9
+   },
+   {
+    "month": 4,
+    "value": 1
+   },
+   {
+    "month": 5,
+    "value": 11
+   },
+   {
+    "month": 6,
+    "value": 3
+   },
+   {
+    "month": 7,
+    "value": 4
+   },
+   {
+    "month": 8,
+    "value": 5
+   },
+   {
+    "month": 9,
+    "value": 6
+   },
+   {
+    "month": 10,
+    "value": 7
+   },
+   {
+    "month": 11,
+    "value": 8
+   },
+   {
+    "month": 12,
+    "value": 9
+   }
+  ],
+  "solarReturn": {
+   "utcISO": "2027-07-15T13:49:55Z",
+   "asc": "28°32′ Скорпион",
+   "points": [
+    [
+     "Солнце",
+     "22°52′ Рак",
+     8
+    ],
+    [
+     "Луна",
+     "19°02′ Стрелец",
+     1
+    ],
+    [
+     "Меркурий",
+     "2°20′ Рак",
+     8
+    ],
+    [
+     "Венера",
+     "15°18′ Рак",
+     8
+    ],
+    [
+     "Марс",
+     "0°11′ Весы",
+     10
+    ],
+    [
+     "Юпитер",
+     "27°52′ Лев",
+     9
+    ],
+    [
+     "Сатурн",
+     "27°20′ Овен",
+     5
+    ],
+    [
+     "Уран",
+     "8°26′ Близнецы",
+     7
+    ],
+    [
+     "Нептун",
+     "6°39′ Овен",
+     4
+    ],
+    [
+     "Плутон",
+     "6°16′ Водолей",
+     2
+    ],
+    [
+     "Северный узел (истинный)",
+     "11°34′ Водолей",
+     2
+    ],
+    [
+     "Лилит (средняя)",
+     "3°47′ Водолей",
+     2
+    ]
+   ]
+  },
+  "profection": {
+   "age": 42,
+   "sign": "aries",
+   "signRu": "Овен",
+   "lord": "mars",
+   "house": 7
+  },
+  "transits": [
+   {
+    "transiting": "jupiter",
+    "natal": "asc",
+    "aspect": "sextile",
+    "jdUT": 2461419.2021819353,
+    "dateISO": "2027-01-13",
+    "retrogradePass": true
+   },
+   {
+    "transiting": "pluto",
+    "natal": "meanLilith",
+    "aspect": "square",
+    "jdUT": 2461422.329069972,
+    "dateISO": "2027-01-16",
+    "retrogradePass": false
+   },
+   {
+    "transiting": "saturn",
+    "natal": "venus",
+    "aspect": "sextile",
+    "jdUT": 2461432.7434357405,
+    "dateISO": "2027-01-27",
+    "retrogradePass": false
+   },
+   {
+    "transiting": "jupiter",
+    "natal": "moon",
+    "aspect": "sextile",
+    "jdUT": 2461444.256814599,
+    "dateISO": "2027-02-07",
+    "retrogradePass": true
+   },
+   {
+    "transiting": "jupiter",
+    "natal": "saturn",
+    "aspect": "square",
+    "jdUT": 2461451.1826919317,
+    "dateISO": "2027-02-14",
+    "retrogradePass": true
+   },
+   {
+    "transiting": "pluto",
+    "natal": "mc",
+    "aspect": "opposition",
+    "jdUT": 2461458.5795270205,
+    "dateISO": "2027-02-22",
+    "retrogradePass": false
+   },
+   {
+    "transiting": "jupiter",
+    "natal": "mercury",
+    "aspect": "conjunction",
+    "jdUT": 2461468.884676099,
+    "dateISO": "2027-03-04",
+    "retrogradePass": true
+   },
+   {
+    "transiting": "saturn",
+    "natal": "jupiter",
+    "aspect": "sextile",
+    "jdUT": 2461477.824967265,
+    "dateISO": "2027-03-13",
+    "retrogradePass": false
+   },
+   {
+    "transiting": "saturn",
+    "natal": "uranus",
+    "aspect": "trine",
+    "jdUT": 2461478.192069173,
+    "dateISO": "2027-03-13",
+    "retrogradePass": false
+   },
+   {
+    "transiting": "saturn",
+    "natal": "mercury",
+    "aspect": "trine",
+    "jdUT": 2461516.710403323,
+    "dateISO": "2027-04-21",
+    "retrogradePass": false
+   },
+   {
+    "transiting": "saturn",
+    "natal": "moon",
+    "aspect": "sextile",
+    "jdUT": 2461542.7465184927,
+    "dateISO": "2027-05-17",
+    "retrogradePass": false
+   },
+   {
+    "transiting": "neptune",
+    "natal": "mc",
+    "aspect": "trine",
+    "jdUT": 2461545.052454591,
+    "dateISO": "2027-05-19",
+    "retrogradePass": false
+   },
+   {
+    "transiting": "saturn",
+    "natal": "sun",
+    "aspect": "square",
+    "jdUT": 2461546.374918103,
+    "dateISO": "2027-05-20",
+    "retrogradePass": false
+   },
+   {
+    "transiting": "jupiter",
+    "natal": "mercury",
+    "aspect": "conjunction",
+    "jdUT": 2461548.8245061636,
+    "dateISO": "2027-05-23",
+    "retrogradePass": false
+   },
+   {
+    "transiting": "saturn",
+    "natal": "mars",
+    "aspect": "square",
+    "jdUT": 2461554.0170782804,
+    "dateISO": "2027-05-28",
+    "retrogradePass": false
+   },
+   {
+    "transiting": "uranus",
+    "natal": "mc",
+    "aspect": "sextile",
+    "jdUT": 2461556.2116798162,
+    "dateISO": "2027-05-30",
+    "retrogradePass": false
+   },
+   {
+    "transiting": "jupiter",
+    "natal": "saturn",
+    "aspect": "square",
+    "jdUT": 2461565.721040845,
+    "dateISO": "2027-06-09",
+    "retrogradePass": false
+   },
+   {
+    "transiting": "jupiter",
+    "natal": "moon",
+    "aspect": "sextile",
+    "jdUT": 2461571.7692400217,
+    "dateISO": "2027-06-15",
+    "retrogradePass": false
+   },
+   {
+    "transiting": "saturn",
+    "natal": "asc",
+    "aspect": "opposition",
+    "jdUT": 2461572.590159774,
+    "dateISO": "2027-06-16",
+    "retrogradePass": false
+   },
+   {
+    "transiting": "jupiter",
+    "natal": "asc",
+    "aspect": "sextile",
+    "jdUT": 2461589.219983697,
+    "dateISO": "2027-07-02",
+    "retrogradePass": false
+   },
+   {
+    "transiting": "pluto",
+    "natal": "mc",
+    "aspect": "opposition",
+    "jdUT": 2461615.6138762236,
+    "dateISO": "2027-07-29",
+    "retrogradePass": true
+   },
+   {
+    "transiting": "jupiter",
+    "natal": "neptune",
+    "aspect": "trine",
+    "jdUT": 2461620.773871064,
+    "dateISO": "2027-08-03",
+    "retrogradePass": false
+   },
+   {
+    "transiting": "jupiter",
+    "natal": "pluto",
+    "aspect": "sextile",
+    "jdUT": 2461621.9840382338,
+    "dateISO": "2027-08-04",
+    "retrogradePass": false
+   },
+   {
+    "transiting": "jupiter",
+    "natal": "meanLilith",
+    "aspect": "trine",
+    "jdUT": 2461635.635350585,
+    "dateISO": "2027-08-18",
+    "retrogradePass": false
+   },
+   {
+    "transiting": "neptune",
+    "natal": "mc",
+    "aspect": "trine",
+    "jdUT": 2461649.7235957384,
+    "dateISO": "2027-09-01",
+    "retrogradePass": true
+   },
+   {
+    "transiting": "uranus",
+    "natal": "venus",
+    "aspect": "conjunction",
+    "jdUT": 2461650.9121700525,
+    "dateISO": "2027-09-02",
+    "retrogradePass": false
+   },
+   {
+    "transiting": "jupiter",
+    "natal": "venus",
+    "aspect": "square",
+    "jdUT": 2461658.903681159,
+    "dateISO": "2027-09-10",
+    "retrogradePass": false
+   },
+   {
+    "transiting": "uranus",
+    "natal": "venus",
+    "aspect": "conjunction",
+    "jdUT": 2461676.9548271894,
+    "dateISO": "2027-09-28",
+    "retrogradePass": true
+   },
+   {
+    "transiting": "pluto",
+    "natal": "meanLilith",
+    "aspect": "square",
+    "jdUT": 2461677.001402259,
+    "dateISO": "2027-09-28",
+    "retrogradePass": true
+   },
+   {
+    "transiting": "jupiter",
+    "natal": "uranus",
+    "aspect": "square",
+    "jdUT": 2461680.9058464766,
+    "dateISO": "2027-10-02",
+    "retrogradePass": false
+   },
+   {
+    "transiting": "saturn",
+    "natal": "asc",
+    "aspect": "opposition",
+    "jdUT": 2461683.4171339273,
+    "dateISO": "2027-10-04",
+    "retrogradePass": true
+   },
+   {
+    "transiting": "jupiter",
+    "natal": "trueNode",
+    "aspect": "trine",
+    "jdUT": 2461688.3145395517,
+    "dateISO": "2027-10-09",
+    "retrogradePass": false
+   },
+   {
+    "transiting": "saturn",
+    "natal": "mars",
+    "aspect": "square",
+    "jdUT": 2461705.6498092413,
+    "dateISO": "2027-10-27",
+    "retrogradePass": true
+   },
+   {
+    "transiting": "pluto",
+    "natal": "meanLilith",
+    "aspect": "square",
+    "jdUT": 2461716.0695379972,
+    "dateISO": "2027-11-06",
+    "retrogradePass": false
+   },
+   {
+    "transiting": "saturn",
+    "natal": "sun",
+    "aspect": "square",
+    "jdUT": 2461716.5372492075,
+    "dateISO": "2027-11-07",
+    "retrogradePass": true
+   },
+   {
+    "transiting": "jupiter",
+    "natal": "saturn",
+    "aspect": "sextile",
+    "jdUT": 2461717.9375139475,
+    "dateISO": "2027-11-08",
+    "retrogradePass": false
+   },
+   {
+    "transiting": "saturn",
+    "natal": "moon",
+    "aspect": "sextile",
+    "jdUT": 2461722.4421964884,
+    "dateISO": "2027-11-12",
+    "retrogradePass": true
+   },
+   {
+    "transiting": "jupiter",
+    "natal": "moon",
+    "aspect": "square",
+    "jdUT": 2461723.6650482416,
+    "dateISO": "2027-11-14",
+    "retrogradePass": false
+   },
+   {
+    "transiting": "jupiter",
+    "natal": "sun",
+    "aspect": "sextile",
+    "jdUT": 2461726.297517419,
+    "dateISO": "2027-11-16",
+    "retrogradePass": false
+   },
+   {
+    "transiting": "jupiter",
+    "natal": "mars",
+    "aspect": "sextile",
+    "jdUT": 2461731.9105752707,
+    "dateISO": "2027-11-22",
+    "retrogradePass": false
+   },
+   {
+    "transiting": "pluto",
+    "natal": "mc",
+    "aspect": "opposition",
+    "jdUT": 2461771.431712508,
+    "dateISO": "2027-12-31",
+    "retrogradePass": false
+   }
+  ]
+ },
+ "numerology": {
+  "pythagorean": {
+   "lifePath": {
+    "value": 9,
+    "chain": [
+     18,
+     9
+    ],
+    "karmicDebt": [],
+    "trace": "6 + 7 + 5 = 18 → 1+8=9",
+    "parts": {
+     "day": {
+      "value": 6,
+      "chain": [
+       15,
+       6
+      ],
+      "karmicDebt": [],
+      "trace": "15 → 1+5=6"
+     },
+     "month": {
+      "value": 7,
+      "chain": [
+       7
+      ],
+      "karmicDebt": [],
+      "trace": "7"
+     },
+     "year": {
+      "value": 5,
+      "chain": [
+       1985,
+       23,
+       5
+      ],
+      "karmicDebt": [],
+      "trace": "1985 → 1+9+8+5=23 → 2+3=5"
+     }
+    }
+   },
+   "birthday": {
+    "value": 6,
+    "raw": 15
+   },
+   "expression": {
+    "value": 3,
+    "chain": [
+     30,
+     3
+    ],
+    "karmicDebt": [],
+    "trace": "ИВАН 11→11; ИВАНОВИЧ 29→11; ПЕТРОВ 35→8 ⇒ 30 → 3+0=3",
+    "words": [
+     {
+      "text": "ИВАН",
+      "sum": 11,
+      "reduced": 11
+     },
+     {
+      "text": "ИВАНОВИЧ",
+      "sum": 29,
+      "reduced": 11
+     },
+     {
+      "text": "ПЕТРОВ",
+      "sum": 35,
+      "reduced": 8
+     }
+    ]
+   },
+   "soulUrge": {
+    "value": 7,
+    "chain": [
+     7
+    ],
+    "karmicDebt": [
+     13
+    ],
+    "trace": "ИВАН 2→2; ИВАНОВИЧ 10→1; ПЕТРОВ 13→4 ⇒ 7",
+    "words": [
+     {
+      "text": "ИВАН",
+      "sum": 2,
+      "reduced": 2
+     },
+     {
+      "text": "ИВАНОВИЧ",
+      "sum": 10,
+      "reduced": 1
+     },
+     {
+      "text": "ПЕТРОВ",
+      "sum": 13,
+      "reduced": 4
+     }
+    ]
+   },
+   "personality": {
+    "value": 5,
+    "chain": [
+     32,
+     5
+    ],
+    "karmicDebt": [
+     19
+    ],
+    "trace": "ИВАН 9→9; ИВАНОВИЧ 19→1; ПЕТРОВ 22→22 ⇒ 32 → 3+2=5",
+    "words": [
+     {
+      "text": "ИВАН",
+      "sum": 9,
+      "reduced": 9
+     },
+     {
+      "text": "ИВАНОВИЧ",
+      "sum": 19,
+      "reduced": 1
+     },
+     {
+      "text": "ПЕТРОВ",
+      "sum": 22,
+      "reduced": 22
+     }
+    ]
+   },
+   "maturity": {
+    "value": 3,
+    "chain": [
+     12,
+     3
+    ],
+    "karmicDebt": [],
+    "trace": "12 → 1+2=3"
+   },
+   "karmicLessons": [
+    4,
+    5
+   ],
+   "hiddenPassion": [
+    1
+   ],
+   "karmicDebts": [
+    13,
+    19
+   ],
+   "pinnacles": [
+    {
+     "number": 4,
+     "challenge": 1,
+     "fromAge": 0,
+     "toAge": 27
+    },
+    {
+     "number": 11,
+     "challenge": 1,
+     "fromAge": 28,
+     "toAge": 36
+    },
+    {
+     "number": 6,
+     "challenge": 0,
+     "fromAge": 37,
+     "toAge": 45
+    },
+    {
+     "number": 3,
+     "challenge": 2,
+     "fromAge": 46,
+     "toAge": null
+    }
+   ],
+   "integrityOk": true,
+   "alphabet": "Русская (порядок алфавита, циклом 1–9)"
+  },
+  "chaldean": {
+   "compound": 80,
+   "single": 8,
+   "words": [
+    {
+     "text": "IVAN",
+     "sum": 13
+    },
+    {
+     "text": "IVANOVICH",
+     "sum": 35
+    },
+    {
+     "text": "PETROV",
+     "sum": 32
+    }
+   ],
+   "trace": "IVAN=13 + IVANOVICH=35 + PETROV=32 = 80/8"
+  },
+  "vedic": {
+   "mulank": 6,
+   "mulankPlanet": "Венера (Шукра)",
+   "bhagyank": 9,
+   "bhagyankPlanet": "Марс (Мангала)",
+   "bhagyankSum": 36,
+   "nameNumber": {
+    "compound": 80,
+    "single": 8,
+    "words": [
+     {
+      "text": "IVAN",
+      "sum": 13
+     },
+     {
+      "text": "IVANOVICH",
+      "sum": 35
+     },
+     {
+      "text": "PETROV",
+      "sum": 32
+     }
+    ],
+    "trace": "IVAN=13 + IVANOVICH=35 + PETROV=32 = 80/8"
+   }
+  },
+  "loShu": {
+   "counts": {
+    "1": 2,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 2,
+    "6": 0,
+    "7": 1,
+    "8": 1,
+    "9": 1
+   },
+   "missing": [
+    2,
+    3,
+    4,
+    6
+   ],
+   "arrows": [
+    {
+     "id": "mental",
+     "cells": [
+      4,
+      9,
+      2
+     ],
+     "ru": "Плоскость мысли (4-9-2)",
+     "state": "partial"
+    },
+    {
+     "id": "emotional",
+     "cells": [
+      3,
+      5,
+      7
+     ],
+     "ru": "Плоскость чувств (3-5-7)",
+     "state": "partial"
+    },
+    {
+     "id": "practical",
+     "cells": [
+      8,
+      1,
+      6
+     ],
+     "ru": "Практическая плоскость (8-1-6)",
+     "state": "partial"
+    },
+    {
+     "id": "thought",
+     "cells": [
+      4,
+      3,
+      8
+     ],
+     "ru": "Стрела мысли (4-3-8)",
+     "state": "partial"
+    },
+    {
+     "id": "will",
+     "cells": [
+      9,
+      5,
+      1
+     ],
+     "ru": "Стрела воли (9-5-1)",
+     "state": "full"
+    },
+    {
+     "id": "action",
+     "cells": [
+      2,
+      7,
+      6
+     ],
+     "ru": "Стрела действия (2-7-6)",
+     "state": "partial"
+    },
+    {
+     "id": "determination",
+     "cells": [
+      4,
+      5,
+      6
+     ],
+     "ru": "Стрела решимости (4-5-6)",
+     "state": "partial"
+    },
+    {
+     "id": "spirituality",
+     "cells": [
+      2,
+      5,
+      8
+     ],
+     "ru": "Стрела духовности (2-5-8)",
+     "state": "partial"
+    }
+   ]
+  },
+  "kua": {
+   "kua": 6,
+   "solarYear": 1985,
+   "group": "west"
+  },
+  "psychomatrix": {
+   "working": [
+    36,
+    9,
+    34,
+    7
+   ],
+   "cells": {
+    "1": 2,
+    "2": 0,
+    "3": 2,
+    "4": 1,
+    "5": 2,
+    "6": 1,
+    "7": 2,
+    "8": 1,
+    "9": 2
+   },
+   "cellStrings": {
+    "1": "11",
+    "2": "—",
+    "3": "33",
+    "4": "4",
+    "5": "55",
+    "6": "6",
+    "7": "77",
+    "8": "8",
+    "9": "99"
+   },
+   "lines": [
+    {
+     "id": "row147",
+     "cells": [
+      1,
+      4,
+      7
+     ],
+     "ru": "Целеустремлённость",
+     "count": 5
+    },
+    {
+     "id": "row258",
+     "cells": [
+      2,
+      5,
+      8
+     ],
+     "ru": "Семья",
+     "count": 3
+    },
+    {
+     "id": "row369",
+     "cells": [
+      3,
+      6,
+      9
+     ],
+     "ru": "Стабильность, привычки",
+     "count": 5
+    },
+    {
+     "id": "col123",
+     "cells": [
+      1,
+      2,
+      3
+     ],
+     "ru": "Самооценка",
+     "count": 4
+    },
+    {
+     "id": "col456",
+     "cells": [
+      4,
+      5,
+      6
+     ],
+     "ru": "Быт, заработок",
+     "count": 4
+    },
+    {
+     "id": "col789",
+     "cells": [
+      7,
+      8,
+      9
+     ],
+     "ru": "Талант",
+     "count": 5
+    },
+    {
+     "id": "diag159",
+     "cells": [
+      1,
+      5,
+      9
+     ],
+     "ru": "Духовность",
+     "count": 6
+    },
+    {
+     "id": "diag357",
+     "cells": [
+      3,
+      5,
+      7
+     ],
+     "ru": "Темперамент",
+     "count": 6
+    }
+   ],
+   "variant": "classic"
+  },
+  "destinyMatrix": {
+   "A": 15,
+   "B": 7,
+   "C": 5,
+   "D": 9,
+   "E": 9,
+   "ancestral": {
+    "AB": 22,
+    "BC": 12,
+    "CD": 14,
+    "DA": 6
+   },
+   "sky": 16,
+   "earth": 20,
+   "personalPurpose": 9,
+   "method": "digits"
+  }
+ },
+ "text": [
+  {
+   "id": "planets",
+   "title": "Планеты и точки",
+   "intro": "Уран, Нептун и Плутон движутся медленно и стоят в одном знаке годами. Их знак описывает скорее поколение, чем личность; для вас лично важнее дом, в котором они стоят, и аспекты к ним.",
+   "items": [
+    {
+     "key": "sun",
+     "title": "Солнце",
+     "value": "22°52′ Рак, 9 дом",
+     "text": "Солнце — ваша сердцевина: воля, достоинство и то, чем вы хотите светить другим. Оно показывает, где вы ищете признания и как проявляете себя как лидер. Солнце в знаке Рак: Тёплое, заботливое солнце. Вы раскрываетесь среди своих и черпаете силу в семье и памяти. В 9-м доме: Солнце в своей «радости». Путешествия, знания и мировоззрение ведут вас вперёд.",
+     "source": "Классика: Птолемей, Валент, Фирмик, Лилли (пересказ)"
+    },
+    {
+     "key": "moon",
+     "title": "Луна",
+     "value": "22°28′ Близнецы, 8 дом",
+     "text": "Луна — эмоции, привычки и чувство дома. Она говорит о том, что дарит вам спокойствие, как вы заботитесь о себе и других и как реагируете, когда некогда думать. Луна в знаке Близнецы: Чувства через разговор. Вам важно обсудить переживание, чтобы понять его. В 8-м доме: Сильные, скрытые переживания; интерес к тайнам и психологии.",
+     "source": "Классика: Птолемей, Валент, Фирмик, Лилли (пересказ)"
+    },
+    {
+     "key": "mercury",
+     "title": "Меркурий",
+     "value": "19°21′ Лев, 10 дом",
+     "text": "Меркурий — ум и речь: как вы учитесь, думаете, договариваетесь и считаете. Он гибок и подстраивается под окружение, поэтому в карте особенно зависит от соседей. Меркурий в знаке Лев: Уверенная, яркая речь. Вы умеете убеждать и рассказывать так, что слушают. В 10-м доме: Профессия связана со словом, знанием или торговлей.",
+     "source": "Классика: Птолемей, Валент, Фирмик, Лилли (пересказ)"
+    },
+    {
+     "key": "venus",
+     "title": "Венера",
+     "value": "9°52′ Близнецы, 8 дом",
+     "text": "Венера — то, что вы любите и находите красивым: отношения, искусство, удовольствие, умение ладить. Она показывает ваш вкус и то, как вы притягиваете людей. Венера в знаке Близнецы: Любовь через общение. Вас привлекает ум, остроумие и лёгкость. В 8-м доме: Выгода через партнёров, подарки или наследство.",
+     "source": "Классика: Птолемей, Валент, Фирмик, Лилли (пересказ)"
+    },
+    {
+     "key": "mars",
+     "title": "Марс",
+     "value": "23°41′ Рак, 9 дом, в падении",
+     "text": "Марс — энергия, смелость и напор. Он показывает, как вы действуете, защищаете себя и добиваетесь своего; без выхода его сила превращается в раздражение. Марс в знаке Рак: Сила на защиту своих. Гнев часто идёт через обиду; полезно говорить о нём прямо. В 9-м доме: Борьба за убеждения, любовь к приключениям.",
+     "source": "Классика: Птолемей, Валент, Фирмик, Лилли (пересказ)"
+    },
+    {
+     "key": "jupiter",
+     "title": "Юпитер",
+     "value": "14°30′ Водолей, 4 дом, ретроградно",
+     "text": "Юпитер — щедрость, рост и вера в лучшее. Он показывает, где вам легче везёт, где вы готовы учиться и делиться, и предупреждает о склонности к излишествам. Юпитер в знаке Водолей: Щедрость к обществу. Вы растёте через друзей, команды и новые идеи. В 4-м доме: Благополучный дом, хорошая опора в семье.",
+     "source": "Классика: Птолемей, Валент, Фирмик, Лилли (пересказ)"
+    },
+    {
+     "key": "saturn",
+     "title": "Сатурн",
+     "value": "21°33′ Скорпион, 1 дом, ретроградно",
+     "text": "Сатурн — время, дисциплина и ответственность. Там, где он стоит, всё даётся не сразу, но то, что построено с терпением, служит долго. Сатурн в знаке Скорпион: Стойкость. Вы выдерживаете долгие нагрузки и умеете хранить тайны. В 1-м доме: Серьёзность с детства; вы рано взрослеете и учитесь опираться на себя.",
+     "source": "Классика: Птолемей, Валент, Фирмик, Лилли (пересказ)"
+    },
+    {
+     "key": "uranus",
+     "title": "Уран",
+     "value": "14°33′ Стрелец, 2 дом, ретроградно",
+     "text": "Уран — свобода, перемены и неожиданные решения. Он показывает, где вам тесно в рамках, где вы хотите делать по-своему и где жизнь любит внезапные повороты. Уран в знаке Стрелец: Поколение новых взглядов на веру, образование и путешествия. В 2-м доме: Доходы и траты бывают непредсказуемы; вам подходят нестандартные способы заработка.",
+     "source": "Астрология XX века (пересказ своими словами)"
+    },
+    {
+     "key": "neptune",
+     "title": "Нептун",
+     "value": "1°40′ Козерог, 3 дом, ретроградно",
+     "text": "Нептун — воображение, сочувствие и мечта. Он показывает, где вы тонко чувствуете и вдохновляетесь, а где легко очароваться и стоит проверять факты. Нептун в знаке Козерог: Поколение, растворяющее старые авторитеты и ищущее новые опоры. В 3-м доме: Образное мышление, поэтичная речь; стоит перепроверять договорённости.",
+     "source": "Астрология XX века (пересказ своими словами)"
+    },
+    {
+     "key": "pluto",
+     "title": "Плутон",
+     "value": "1°55′ Скорпион, 1 дом, в обители",
+     "text": "Плутон — глубина, сила и обновление. Он показывает, где вы проходите через серьёзные перемены и выходите из них другим человеком. Плутон в знаке Скорпион: Поколение с сильной тягой к глубине, правде и обновлению. В 1-м доме: Сильная внутренняя воля и умение меняться; вы производите сильное впечатление.",
+     "source": "Астрология XX века (пересказ своими словами)"
+    },
+    {
+     "key": "trueNode",
+     "title": "Северный узел (истинный)",
+     "value": "16°04′ Телец, 7 дом",
+     "text": "Северный лунный узел — направление роста: качества, которые сначала даются непросто, но приносят больше всего удовлетворения. Южный узел, точка напротив, — то, что вы уже умеете и куда легко вернуться по привычке. В 7-м доме: Путь — партнёрство и умение учитывать другого.",
+     "source": "Астрология XX века (пересказ своими словами)"
+    },
+    {
+     "key": "meanLilith",
+     "title": "Лилит (средняя)",
+     "value": "4°50′ Телец, 7 дом",
+     "text": "Чёрная Луна (Лилит) — математическая точка, апогей лунной орбиты. В современной традиции её связывают с тем, что человек склонен прятать или отрицать в себе, и с темами, где хочется нарушать правила. В 7-м доме: Тема — равенство и власть в отношениях.",
+     "source": "Астрология XX века (пересказ своими словами)"
+    }
+   ]
+  },
+  {
+   "id": "angles",
+   "title": "Асцендент и дома",
+   "items": [
+    {
+     "key": "asc",
+     "title": "Асцендент",
+     "value": "25°26′ Весы",
+     "text": "Знак на восходе — Весы. Чувство меры, справедливость, ориентация на партнёрство. Ищет баланс и красоту. Вы сами: темперамент, внешность, первое впечатление и то, как вы начинаете любое дело.",
+     "source": "Классика (пересказ)"
+    },
+    {
+     "key": "mc",
+     "title": "Середина неба (MC)",
+     "value": "5°57′ Лев",
+     "text": "Призвание и репутация: карьера, положение в обществе и то, чем вас знают.",
+     "source": "Классика (пересказ)"
+    },
+    {
+     "key": "house1",
+     "title": "1-й дом",
+     "value": "куспид Весы",
+     "text": "Вы сами: темперамент, внешность, первое впечатление и то, как вы начинаете любое дело.",
+     "source": "Валент: Асцендент, «кормило», жизнь, тело, дыхание; Лилли: Жизнь, внешность, нрав"
+    },
+    {
+     "key": "house2",
+     "title": "2-й дом",
+     "value": "куспид Скорпион",
+     "text": "Деньги, вещи и ресурсы, на которые вы опираетесь, а также ваше отношение к заработку и тратам.",
+     "source": "Валент: Средства к жизни, «врата Аида», давать и получать; Лилли: Имущество, деньги, движимое добро"
+    },
+    {
+     "key": "house3",
+     "title": "3-й дом",
+     "value": "куспид Стрелец",
+     "text": "Ближний круг и повседневное общение: братья и сёстры, соседи, учёба, поездки и переписка.",
+     "source": "Валент: «Богиня», братья, родня, друзья, поездки; Лилли: Братья и сёстры, соседи, короткие поездки, письма"
+    },
+    {
+     "key": "house4",
+     "title": "4-й дом",
+     "value": "куспид Водолей",
+     "text": "Корни: семья, дом, родители и то, на что вы опираетесь внутри. Классики видели здесь и итог любого дела.",
+     "source": "Валент: Дом, родители, имущество, недвижимость, перемены места; Лилли: Отец, земля и дома, наследственное, «конец дела»"
+    },
+    {
+     "key": "house5",
+     "title": "5-й дом",
+     "value": "куспид Рыбы",
+     "text": "Радость жизни: творчество, любовь, игра, дети и всё, что вы делаете от души.",
+     "source": "Валент: «Добрая удача», дети, дружба, доброе дело; Лилли: Дети, удовольствия, пиры, подарки"
+    },
+    {
+     "key": "house6",
+     "title": "6-й дом",
+     "value": "куспид Овен",
+     "text": "Будни и труд: работа руками, распорядок, подчинённые, домашние животные и забота о себе.",
+     "source": "Валент: «Злая удача», слуги, вражда, недомогания; Лилли: Слуги, мелкий скот, недуги"
+    },
+    {
+     "key": "house7",
+     "title": "7-й дом",
+     "value": "куспид Овен",
+     "text": "Другие люди лицом к лицу: брак, деловые партнёры, договоры, а также открытые соперники.",
+     "source": "Валент: Десцендент, брак, связь, дружба, поездки; Лилли: Брак, партнёры, открытые противники, тяжбы"
+    },
+    {
+     "key": "house8",
+     "title": "8-й дом",
+     "value": "куспид Телец",
+     "text": "Общие и чужие ресурсы: наследство, долги, кредиты, деньги партнёра и большие перемены.",
+     "source": "Валент: «Праздное место», наследство от умерших, закон; Лилли: Наследства, приданое, чужие деньги"
+    },
+    {
+     "key": "house9",
+     "title": "9-й дом",
+     "value": "куспид Близнецы",
+     "text": "Дальний горизонт: путешествия, высшее образование, мировоззрение, вера и поиск смысла.",
+     "source": "Валент: «Бог», путешествия, чужеземцы, религия, астрология, оракулы; Лилли: Дальние путешествия, вера, учёность, сны"
+    },
+    {
+     "key": "house10",
+     "title": "10-й дом",
+     "value": "куспид Лев",
+     "text": "Призвание и репутация: карьера, положение в обществе и то, чем вас знают.",
+     "source": "Валент: Занятие, положение, успех, новшества в делах; Лилли: Почести, профессия, власть, мать"
+    },
+    {
+     "key": "house11",
+     "title": "11-й дом",
+     "value": "куспид Дева",
+     "text": "Друзья, единомышленники, покровители и ваши надежды на будущее.",
+     "source": "Валент: «Добрый гений», друзья, надежды, подарки; Лилли: Друзья, надежды, покровители, «деньги короля»"
+    },
+    {
+     "key": "house12",
+     "title": "12-й дом",
+     "value": "куспид Весы",
+     "text": "Скрытое и уединённое: то, что происходит за кулисами, тайные противники, внутренняя работа и потребность в тишине.",
+     "source": "Валент: «Злой гений», чужие края, вражда, опасности, тяжбы; Лилли: Тайные враги, печали, заточение, крупный скот"
+    }
+   ]
+  },
+  {
+   "id": "aspects",
+   "title": "Главные аспекты",
+   "items": [
+    {
+     "key": "jupiter-uranus-sextile",
+     "title": "Юпитер ⚹ Уран",
+     "value": "секстиль, орбис 0.0°, расходящийся",
+     "text": "Лёгкая связь и возможность. Планеты помогают друг другу, если вы делаете первый шаг.",
+     "source": "Птолемей, Тетрабиблос I.13 (пересказ)"
+    },
+    {
+     "key": "neptune-pluto-sextile",
+     "title": "Нептун ⚹ Плутон",
+     "value": "секстиль, орбис 0.3°, расходящийся",
+     "text": "Лёгкая связь и возможность. Планеты помогают друг другу, если вы делаете первый шаг.",
+     "source": "Птолемей, Тетрабиблос I.13 (пересказ)"
+    },
+    {
+     "key": "sun-mars-conjunction",
+     "title": "Солнце ☌ Марс",
+     "value": "соединение, орбис 0.8°, сходящийся",
+     "text": "Две планеты действуют как одна. Их качества сливаются, и в этой сфере жизни у вас особенно сильный акцент.",
+     "source": "Птолемей, Тетрабиблос I.13 (пересказ)"
+    },
+    {
+     "key": "meanLilith-mc-square",
+     "title": "Лилит (средняя) □ MC",
+     "value": "квадрат, орбис 1.1°, сходящийся",
+     "text": "Внутреннее напряжение, которое подталкивает к действию. Конфликт двух начал становится источником роста, если найти между ними компромисс.",
+     "source": "Птолемей, Тетрабиблос I.13 (пересказ)"
+    },
+    {
+     "key": "sun-saturn-trine",
+     "title": "Солнце △ Сатурн",
+     "value": "трин, орбис 1.3°, расходящийся",
+     "text": "Естественный талант. Две стороны вашей натуры поддерживают друг друга без усилий.",
+     "source": "Птолемей, Тетрабиблос I.13 (пересказ)"
+    },
+    {
+     "key": "jupiter-trueNode-square",
+     "title": "Юпитер □ Северный узел (истинный)",
+     "value": "квадрат, орбис 1.6°, расходящийся",
+     "text": "Внутреннее напряжение, которое подталкивает к действию. Конфликт двух начал становится источником роста, если найти между ними компромисс.",
+     "source": "Птолемей, Тетрабиблос I.13 (пересказ)"
+    },
+    {
+     "key": "mars-asc-square",
+     "title": "Марс □ Асцендент",
+     "value": "квадрат, орбис 1.7°, сходящийся",
+     "text": "Внутреннее напряжение, которое подталкивает к действию. Конфликт двух начал становится источником роста, если найти между ними компромисс.",
+     "source": "Птолемей, Тетрабиблос I.13 (пересказ)"
+    },
+    {
+     "key": "mars-saturn-trine",
+     "title": "Марс △ Сатурн",
+     "value": "трин, орбис 2.1°, расходящийся",
+     "text": "Естественный талант. Две стороны вашей натуры поддерживают друг друга без усилий.",
+     "source": "Птолемей, Тетрабиблос I.13 (пересказ)"
+    },
+    {
+     "key": "mercury-saturn-square",
+     "title": "Меркурий □ Сатурн",
+     "value": "квадрат, орбис 2.2°, сходящийся",
+     "text": "Внутреннее напряжение, которое подталкивает к действию. Конфликт двух начал становится источником роста, если найти между ними компромисс.",
+     "source": "Птолемей, Тетрабиблос I.13 (пересказ)"
+    },
+    {
+     "key": "sun-asc-square",
+     "title": "Солнце □ Асцендент",
+     "value": "квадрат, орбис 2.6°, сходящийся",
+     "text": "Внутреннее напряжение, которое подталкивает к действию. Конфликт двух начал становится источником роста, если найти между ними компромисс.",
+     "source": "Птолемей, Тетрабиблос I.13 (пересказ)"
+    },
+    {
+     "key": "pluto-meanLilith-opposition",
+     "title": "Плутон ☍ Лилит (средняя)",
+     "value": "оппозиция, орбис 2.9°, расходящийся",
+     "text": "Две силы тянут в разные стороны. Задача — баланс: часто одну из сторон вы видите в других людях.",
+     "source": "Птолемей, Тетрабиблос I.13 (пересказ)"
+    },
+    {
+     "key": "moon-asc-trine",
+     "title": "Луна △ Асцендент",
+     "value": "трин, орбис 3.0°, сходящийся",
+     "text": "Естественный талант. Две стороны вашей натуры поддерживают друг друга без усилий.",
+     "source": "Птолемей, Тетрабиблос I.13 (пересказ)"
+    },
+    {
+     "key": "moon-mercury-sextile",
+     "title": "Луна ⚹ Меркурий",
+     "value": "секстиль, орбис 3.1°, расходящийся",
+     "text": "Лёгкая связь и возможность. Планеты помогают друг другу, если вы делаете первый шаг.",
+     "source": "Птолемей, Тетрабиблос I.13 (пересказ)"
+    },
+    {
+     "key": "neptune-meanLilith-trine",
+     "title": "Нептун △ Лилит (средняя)",
+     "value": "трин, орбис 3.2°, расходящийся",
+     "text": "Естественный талант. Две стороны вашей натуры поддерживают друг друга без усилий.",
+     "source": "Птолемей, Тетрабиблос I.13 (пересказ)"
+    },
+    {
+     "key": "mercury-trueNode-square",
+     "title": "Меркурий □ Северный узел (истинный)",
+     "value": "квадрат, орбис 3.3°, расходящийся",
+     "text": "Внутреннее напряжение, которое подталкивает к действию. Конфликт двух начал становится источником роста, если найти между ними компромисс.",
+     "source": "Птолемей, Тетрабиблос I.13 (пересказ)"
+    }
+   ]
+  },
+  {
+   "id": "numerology",
+   "title": "Нумерологический портрет",
+   "intro": "Нумерология — традиция, а не наука: исследования не подтверждают связи чисел с характером или судьбой. Используйте разбор как повод подумать о себе, а не как прогноз.",
+   "items": [
+    {
+     "key": "lifePath",
+     "title": "Число жизненного пути",
+     "value": "9",
+     "text": "Главное число по дате рождения: общий рисунок пути, темы, к которым вы возвращаетесь. Девятка — широкий взгляд. Вы чувствуете связь с людьми вообще, склонны помогать и делиться. Сильная сторона — великодушие; зона роста — умение отпускать прошлое и заботиться о себе.",
+     "source": "Западная нумерология: Баллиетт 1908, Кэмпбелл 1931, Джордан 1965 (пересказ)"
+    },
+    {
+     "key": "expression",
+     "title": "Число выражения (судьбы)",
+     "value": "3",
+     "text": "Считается по полному имени: ваши природные способности и то, как вы проявляетесь. Тройка — радость и выразительность. Вам важно говорить, творить, делиться идеями. Сильная сторона — оптимизм и талант к слову; зона роста — доводить начатое до конца.",
+     "source": "Западная нумерология: Баллиетт 1908, Кэмпбелл 1931, Джордан 1965 (пересказ)"
+    },
+    {
+     "key": "soulUrge",
+     "title": "Число души",
+     "value": "7",
+     "text": "Считается по гласным имени: внутренние желания и мотивы. Семёрка — исследователь. Вам важно понимать суть вещей, вы цените тишину и самостоятельное размышление. Сильная сторона — глубина ума; зона роста — доверие к людям и открытость.",
+     "source": "Западная нумерология: Баллиетт 1908, Кэмпбелл 1931, Джордан 1965 (пересказ)"
+    },
+    {
+     "key": "personality",
+     "title": "Число личности",
+     "value": "5",
+     "text": "Считается по согласным имени: каким вас видят окружающие при первом знакомстве. Пятёрка — движение и любопытство. Вам нужны разнообразие, поездки, новые люди. Сильная сторона — лёгкость на подъём; зона роста — постоянство и умеренность.",
+     "source": "Западная нумерология: Баллиетт 1908, Кэмпбелл 1931, Джордан 1965 (пересказ)"
+    },
+    {
+     "key": "birthday",
+     "title": "Число дня рождения",
+     "value": "6",
+     "text": "Дополнительный талант, связанный с днём рождения. Шестёрка — число дома и заботы. Вы стремитесь к гармонии, красоте и порядку в отношениях, охотно помогаете близким. Сильная сторона — надёжность; зона роста — не брать на себя чужие обязанности.",
+     "source": "Западная нумерология: Баллиетт 1908, Кэмпбелл 1931, Джордан 1965 (пересказ)"
+    },
+    {
+     "key": "maturity",
+     "title": "Число зрелости",
+     "value": "3",
+     "text": "Жизненный путь плюс выражение: качества, которые раскрываются ближе ко второй половине жизни. Тройка — радость и выразительность. Вам важно говорить, творить, делиться идеями. Сильная сторона — оптимизм и талант к слову; зона роста — доводить начатое до конца.",
+     "source": "Западная нумерология: Баллиетт 1908, Кэмпбелл 1931, Джордан 1965 (пересказ)"
+    },
+    {
+     "key": "debt13",
+     "title": "Кармический долг 13",
+     "value": "13",
+     "text": "13 — урок труда: результат приходит через последовательную работу, а не короткие пути.",
+     "source": "Западная нумерология (пересказ)"
+    },
+    {
+     "key": "debt19",
+     "title": "Кармический долг 19",
+     "value": "19",
+     "text": "19 — урок самостоятельности: учиться принимать помощь и не держаться за гордость.",
+     "source": "Западная нумерология (пересказ)"
+    },
+    {
+     "key": "lesson4",
+     "title": "Кармический урок 4",
+     "value": "4",
+     "text": "Нет четвёрок: стоит развивать системность и привычку доводить дела.",
+     "source": "Западная нумерология (пересказ)"
+    },
+    {
+     "key": "lesson5",
+     "title": "Кармический урок 5",
+     "value": "5",
+     "text": "Нет пятёрок: стоит смелее пробовать новое.",
+     "source": "Западная нумерология (пересказ)"
+    }
+   ]
+  }
+ ]
+}
