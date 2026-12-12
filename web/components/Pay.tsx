@@ -52,13 +52,13 @@ export default function Pay({ id, initialStatus }: { id: string; initialStatus: 
           {status === 'paid' ? 'Оплата получена, открываем ответ…' : status === 'awaiting_confirmation' ? 'Проверяем поступление — обычно это несколько минут.' : 'Ждём оплату…'}
         </div>
         <div className="pay-actions">
-          {inv?.payUrl && <a className="ghost-btn" href={inv.payUrl} target="_blank" rel="noopener">Оплатить с этого телефона</a>}
-          {inv?.mode === 'test' && <button className="ghost-btn" type="button" onClick={confirm}>Провести тестовую оплату</button>}
+          {inv?.payUrl && <a className="btn quiet" href={inv.payUrl} target="_blank" rel="noopener">Оплатить с этого телефона</a>}
+          {inv?.mode === 'test' && <button className="btn quiet" type="button" onClick={confirm}>Провести тестовую оплату</button>}
           {inv?.mode === 'manual' && status !== 'awaiting_confirmation' && (
             <>
               <label className="vh" htmlFor="payer">Имя, как оно видно в Kaspi</label>
               <input id="payer" className="payer" placeholder="Имя в Kaspi, например Анна К." value={payer} onChange={(e) => setPayer(e.target.value)} maxLength={60} />
-              <button className="thread-btn" type="button" onClick={confirm}>Я оплатил(а)</button>
+              <button className="btn solid" type="button" onClick={confirm}>Я оплатил(а)</button>
             </>
           )}
         </div>

@@ -2,13 +2,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { CITIES, searchCities, type City } from '@/lib/cities'
-import { QUIZ, type QuizAnswers } from '@/lib/quiz'
+import { QUIZ, type QuizAnswers, type Topic } from '@/lib/quiz'
 import type { Sky } from '@/lib/sky'
-import Mirror from './Mirror'
+import Constellation from './Constellation'
 
 interface Birth { fullName: string; sex: 'female' | 'male'; date: string; time: string; timeUnknown: boolean; city: City | null }
 
-export default function Ritual() {
+export default function Ritual({ focus }: { focus?: Topic } = {}) {
   const [b, setB] = useState<Birth>({ fullName: '', sex: 'female', date: '', time: '', timeUnknown: false, city: null })
   const [err, setErr] = useState<string | null>(null)
   const [stage, setStage] = useState<'form' | 'quiz'>('form')
@@ -28,7 +28,7 @@ export default function Ritual() {
     const words = b.fullName.trim().split(/\s+/).filter(Boolean)
     if (words.length < 2) return setErr('Назовите имя и фамилию, как в свидетельстве о рождении: числа имени считаются по полному имени.')
     if (!b.date) return setErr('Укажите день рождения.')
-    const year = Number(b.date.slice(0, 4)); if (year < 1900 || year > new Date().getFullYear()) return setErr('Зеркало видит небо с 1900 года по сегодняшний день.')
+    const year = Number(b.date.slice(0, 4)); if (year < 1900 || year > new Date().getFullYear()) return setErr('Мы считаем небо с 1900 года по сегодняшний день.')
     if (!b.timeUnknown && !b.time) return setErr('Укажите час рождения или отметьте «не знаю»: без часа не строятся дома.')
     if (!b.city) return setErr('Выберите город рождения из списка.')
     setErr(null); setBusy(true)
@@ -44,8 +44,8 @@ export default function Ritual() {
   return (
     <>
       <section className="ritual" id="ritual" aria-labelledby="ritual-h">
-        <h2 id="ritual-h" className="display">Назовите себя зеркалу</h2>
-        <p className="lede">Одной фразой, как на святочном гадании. По имени считаются числа, по дню, часу и месту — небо в минуту вашего рождения.</p>
+        <h2 id="ritual-h" className="section-h">Назовите себя</h2>
+        <p className="lede">Одной фразой. По имени считаются числа, по дню, часу и месту — небо в минуту вашего рождения. Регистрация не нужна.</p>
         <form onSubmit={begin} noValidate>
           <p className="sentence">
             Меня зовут{' '}
@@ -65,27 +65,26 @@ export default function Ritual() {
             <CityField value={b.city} onChange={(c) => setB({ ...b, city: c })} />.
           </p>
           <div className="form-foot">
-            <button className="thread-btn" type="submit" disabled={busy}>
-              <ThreadIcon />{busy ? 'Зеркало смотрит…' : 'Подойти к зеркалу'}
-            </button>
+            <button className="btn solid" type="submit" disabled={busy}>{busy ? 'Дым расходится…' : 'Развеять дым'}</button>
             {err ? <span className="form-err" role="alert">{err}</span>
               : <span className="form-note">Карта и первые строки ответа бесплатно. Данные нужны только для расчёта.</span>}
           </div>
         </form>
       </section>
-      {stage === 'quiz' && <div ref={quizRef}><Oracle sky={sky} birth={birthPayload} /></div>}
+      {stage === 'quiz' && <div ref={quizRef}><Oracle sky={sky} birth={birthPayload} focus={focus} /></div>}
     </>
   )
 }
 
-function Oracle({ sky, birth }: { sky: Sky | null; birth: () => Record<string, unknown> }) {
+function Oracle({ sky, birth, focus }: { sky: Sky | null; birth: () => Record<string, unknown>; focus?: Topic }) {
   const router = useRouter()
-  const [i, setI] = useState(0)
-  const [a, setA] = useState<Partial<QuizAnswers>>({})
+  const first = focus ? 1 : 0
+  const [i, setI] = useState(first)
+  const [a, setA] = useState<Partial<QuizAnswers>>(focus ? { focus } : {})
   const [note, setNote] = useState('')
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
-  const total = QUIZ.length + 1
+  const total = QUIZ.length + 1 - first
   const q = QUIZ[i]
 
   const pick = (v: string) => {
@@ -103,27 +102,27 @@ function Oracle({ sky, birth }: { sky: Sky | null; birth: () => Record<string, u
   }
   return (
     <section className="oracle" aria-live="polite">
-      <Mirror sky={sky} candle={false} delay={0.2} fogLevel={0.9} caption="ваше небо проявляется" />
+      {sky ? <Constellation sky={sky} label="Ваше небо в минуту рождения" /> : <div className="constellation" />}
       <div className="oracle-q">
         {q ? (
           <div key={q.id} className="q-enter">
-            <p className="oracle-step num">Вопрос {i + 1} из {total}</p>
+            <p className="oracle-step num">Вопрос {i + 1 - first} из {total}</p>
             <h3 className="oracle-ask display">{q.ask}</h3>
             <div className="oracle-opts" role="group" aria-label={q.ask}>
               {q.options.map((o) => (
                 <button key={o.v} type="button" className="opt" aria-pressed={a[q.id] === o.v} onClick={() => pick(o.v)}>{o.label}</button>
               ))}
             </div>
-            {i > 0 && <div className="oracle-nav"><button type="button" className="linkish" onClick={() => setI(i - 1)}>вернуться к прошлому вопросу</button></div>}
+            {i > first && <div className="oracle-nav"><button type="button" className="linkish" onClick={() => setI(i - 1)}>вернуться к прошлому вопросу</button></div>}
           </div>
         ) : (
           <div key="note" className="q-enter oracle-note">
             <p className="oracle-step num">Вопрос {total} из {total}</p>
-            <h3 className="oracle-ask display">Хотите сказать зеркалу что-то своими словами?</h3>
+            <h3 className="oracle-ask display">Хотите добавить что-то своими словами?</h3>
             <label className="vh" htmlFor="note">Ваши слова</label>
             <textarea id="note" maxLength={600} placeholder="Например: стоит ли менять работу этой весной" value={note} onChange={(e) => setNote(e.target.value)} />
             <div className="oracle-nav">
-              <button className="thread-btn" type="button" onClick={finish} disabled={busy}><ThreadIcon />{busy ? 'Зеркало собирает ответ…' : 'Увидеть ответ'}</button>
+              <button className="btn solid" type="button" onClick={finish} disabled={busy}>{busy ? 'Собираем ответ…' : 'Увидеть ответ'}</button>
               <button type="button" className="linkish" onClick={() => setI(i - 1)}>назад</button>
             </div>
             {err && <p className="form-err" role="alert">{err}</p>}
@@ -163,14 +162,5 @@ function CityField({ value, onChange }: { value: City | null; onChange: (c: City
         </ul>
       )}
     </span>
-  )
-}
-
-export function ThreadIcon() {
-  // красная нить, завязанная узелком
-  return (
-    <svg width="22" height="14" viewBox="0 0 22 14" fill="none" aria-hidden>
-      <path d="M1 9c3-5 6-5 8-2s3 4 5 1 2-6 0-6-2 4 1 6 5 1 6-1" stroke="#ffe9d6" strokeWidth="1.4" strokeLinecap="round" />
-    </svg>
   )
 }

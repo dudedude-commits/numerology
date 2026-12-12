@@ -18,7 +18,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
           {!process.env.ADMIN_TOKEN && <p className="form-err">Задайте переменную ADMIN_TOKEN на сервере, чтобы включить эту страницу.</p>}
           <label className="form-note" htmlFor="t">Пароль владельца</label>
           <input id="t" name="token" type="password" autoComplete="current-password" style={{ padding: '.8rem 1rem', borderRadius: 12, border: '1px solid var(--smoke)', background: 'var(--soot-2)' }} />
-          <button className="thread-btn" type="submit" style={{ justifyContent: 'center' }}>Войти</button>
+          <button className="btn solid" type="submit" style={{ justifyContent: 'center' }}>Войти</button>
         </form>
       </main>
     )
@@ -37,8 +37,8 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
       {o.status !== 'paid' && (
         <form method="post" action="/api/admin/confirm" style={{ display: 'flex', gap: '.5rem' }}>
           <input type="hidden" name="token" value={token} /><input type="hidden" name="id" value={o.id} />
-          <button className="thread-btn" name="action" value="confirm" type="submit">Подтвердить</button>
-          {o.status === 'awaiting_confirmation' && <button className="ghost-btn" name="action" value="reject" type="submit">Не пришло</button>}
+          <button className="btn solid" name="action" value="confirm" type="submit">Подтвердить</button>
+          {o.status === 'awaiting_confirmation' && <button className="btn quiet" name="action" value="reject" type="submit">Не пришло</button>}
         </form>
       )}
     </div>

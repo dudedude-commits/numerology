@@ -1,8 +1,11 @@
-import Room from '@/components/Room'
-import Mirror from '@/components/Mirror'
-import Ritual, { ThreadIcon } from '@/components/Ritual'
+import Link from 'next/link'
+import Smoke from '@/components/Smoke'
+import Bar, { DISCLAIMER } from '@/components/Bar'
+import Constellation from '@/components/Constellation'
+import Ritual from '@/components/Ritual'
 import { skyNow } from '@/lib/engine'
 import { PRICE_KZT } from '@/lib/payments'
+import { TOPICS } from '@/lib/topics'
 
 export const revalidate = 60
 
@@ -11,22 +14,18 @@ export default function Home() {
   const sun = sky.points.find((p) => p.id === 'sun')!, moon = sky.points.find((p) => p.id === 'moon')!
   return (
     <>
-      <Room />
-      <main>
+      <Smoke />
+      <main className="page">
         <section className="hero" aria-labelledby="h">
-          <div className="hero-copy">
-            <h1 id="h" className="display">Спросите зеркало<span>о себе</span></h1>
-            <p>Назовите имя, день, час и место рождения. Зеркало покажет небо в минуту, когда вы родились, задаст пять вопросов о вашей жизни и ответит по карте.</p>
-            <a className="thread-btn" href="#ritual"><ThreadIcon />Подойти к зеркалу</a>
-            <div className="hero-meta">
-              <span>В стекле сейчас</span><b>{sky.label}</b>
+          <Bar note={`Солнце ${sun.deg} · Луна ${moon.deg} · ${sky.moonPhase.toLowerCase()}`} />
+          <Constellation sky={sky} label={`Небо сейчас, ${sky.label ?? 'над Алматы'}`} />
+          <div />
+          <div className="hero-foot">
+            <h1 id="h" className="display">Небо, под которым вы родились, всё ещё помнит вас</h1>
+            <div className="hero-side">
+              <p>Проведите рукой по дыму, и проступит небо этой минуты. Назовите имя, день, час и место рождения, ответьте на пять вопросов о своей жизни, и мы прочтём вашу карту вместе.</p>
+              <a className="btn" href="#ritual">Развеять дым</a>
             </div>
-            <div className="hero-meta" style={{ marginTop: 'var(--s2)' }}>
-              <span>Солнце <b className="num">{sun.deg}</b>, Луна <b className="num">{moon.deg}</b>, {sky.moonPhase.toLowerCase()}</span>
-            </div>
-          </div>
-          <div className="hero-stage">
-            <Mirror sky={sky} />
           </div>
         </section>
 
@@ -34,22 +33,40 @@ export default function Home() {
 
         <section className="contents" aria-labelledby="c-h">
           <div>
-            <h2 id="c-h" className="display" style={{ fontSize: 'clamp(2.2rem, 4vw, 3.4rem)', margin: 0 }}>Что зеркало расскажет целиком</h2>
+            <h2 id="c-h" className="section-h">Что откроется целиком</h2>
             <div className="price num">{PRICE_KZT.toLocaleString('ru-RU')} <small>₸</small></div>
-            <p className="form-note">Оплата через Kaspi QR. Карту и первые строки ответа вы увидите бесплатно, до оплаты.</p>
+            <p className="form-note">Карту и первые строки ответа вы увидите бесплатно и без регистрации. Полный разбор открывается после оплаты через Kaspi QR. Расчёт детерминированный: одни и те же данные всегда дают один и тот же разбор.</p>
+            <p style={{ marginTop: 'var(--s5)' }}><Link className="btn quiet" href="/primer">Посмотреть пример разбора</Link></p>
           </div>
-          <ol>
-            <li><div><b>Ответ на то, что вас тревожит</b><span>По вашим ответам и карте: хозяин нужного дома, планеты в нём, их сила и связи.</span></div></li>
-            <li><div><b>Когда действовать</b><span>Благоприятные окна и время проверок на ближайший год, с датами.</span></div></li>
-            <li><div><b>Ваши планеты и дома</b><span>Каждая планета в знаке и доме простыми словами, со ссылкой на источник.</span></div></li>
-            <li><div><b>Числа имени и даты</b><span>Число пути, выражения, души; кармические уроки; личный год и месяцы.</span></div></li>
-            <li><div><b>Главные связи в карте</b><span>Красные нити напряжения и серебряные нити поддержки.</span></div></li>
-          </ol>
+          <dl>
+            <dt>Ответ на то, что вас занимает</dt>
+            <dd>Собран из ваших ответов и карты: хозяин нужного дома, планеты в нём, их сила и связи.</dd>
+            <dt>Когда действовать</dt>
+            <dd>Благоприятные окна и время проверок на ближайший год, с датами.</dd>
+            <dt>Ваши планеты и дома</dt>
+            <dd>Каждая планета в знаке и доме простыми словами, со ссылкой на источник толкования.</dd>
+            <dt>Числа имени и даты</dt>
+            <dd>Число пути, выражения и души, кармические уроки, личный год и каждый месяц года.</dd>
+            <dt>Главные связи в карте</dt>
+            <dd>Тёплые нити напряжения и лиловые нити поддержки между планетами.</dd>
+          </dl>
+        </section>
+
+        <section className="contents" aria-labelledby="day-h" style={{ paddingTop: 0 }}>
+          <div>
+            <h2 id="day-h" className="section-h">Каждый день</h2>
+          </div>
+          <dl>
+            <dt>Разбор по одной теме</dt>
+            <dd>Тот же расчёт, но сразу про то, что болит.<span className="topics">{TOPICS.map((t) => <Link key={t.slug} className="btn quiet" href={`/tema/${t.slug}`}>{t.title}</Link>)}</span></dd>
+            <dt><Link href="/tarot">Карта дня</Link></dt>
+            <dd>Одна карта старинной колоды 1909 года на сегодня, по вашей дате рождения. Бесплатно.</dd>
+          </dl>
         </section>
 
         <footer className="foot">
-          <p>Положения планет считаются собственным движком по теориям VSOP87 и ELP/MPP02 и сверены с эфемеридами NASA JPL. Астрологические и нумерологические толкования — культурная традиция, а не наука: читайте их как повод задуматься, а не как предписание.</p>
-          <p>Данные рождения используются только для расчёта. <a href="/tarot">Карта дня</a></p>
+          <p>{DISCLAIMER}</p>
+          <p>Положения планет считает собственный движок по теориям VSOP87 и ELP/MPP02, сверенный с эфемеридами NASA JPL. Данные рождения нужны только для расчёта.</p>
         </footer>
       </main>
     </>
