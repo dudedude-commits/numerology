@@ -257,3 +257,30 @@ button { cursor: pointer; }
 .rhythm-nums small { display: block; margin-top: var(--s2); font-size: 0.85rem; line-height: 1.4; opacity: 0.75; }
 .rhythm-sub { font-size: 0.9rem; opacity: 0.75; max-width: var(--measure); }
 .rhythm-sub a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Прогноз на неделю и месяц */
+.fc-tabs, .fc-chips { display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0 0 var(--s5); }
+.fc-tabs button, .fc-chips button { font: inherit; color: var(--mist); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: var(--s2) var(--s4); cursor: pointer; transition: border-color .2s, color .2s, background .2s; }
+.fc-tabs button small, .fc-chips button small { color: var(--mist-2); font-size: 0.8rem; }
+.fc-tabs button.on, .fc-chips button.on { color: var(--pale); border-color: var(--lilac); background: rgba(200, 190, 255, 0.08); }
+.fc-tabs button:hover, .fc-chips button:hover { border-color: var(--line-2); }
+.fc-chips button.tone-favorable::before { content: '✦ '; color: var(--star); }
+.fc-chips button.tone-demanding::before { content: '✦ '; color: var(--ember); }
+.fc-sub { margin: var(--s7) 0 var(--s3); font-weight: 500; font-size: 1.05rem; color: var(--pale); }
+.fc-ev { list-style: none; padding: 0; margin: var(--s3) 0 0; max-width: var(--measure); }
+.fc-ev li { padding: var(--s2) 0 var(--s2) var(--s4); border-left: 2px solid var(--line); color: var(--mist); margin-bottom: var(--s2); }
+.fc-ev li span { display: block; color: var(--pale); font-size: 0.9rem; }
+.fc-ev li.n-harmonious { border-left-color: var(--star); }
+.fc-ev li.n-tense { border-left-color: var(--ember); }
+.fc-days { list-style: none; padding: 0; margin: 0; }
+.fc-days > li { padding: var(--s4) 0; border-top: 1px solid var(--line); }
+.fc-days > li p { margin: var(--s2) 0 0; color: var(--mist); max-width: var(--measure); }
+.fc-d { display: flex; flex-wrap: wrap; gap: 0 var(--s3); align-items: baseline; }
+.fc-d small { color: var(--mist-2); }
+.fc-days > li.tone-good .fc-d b { color: var(--star); }
+.fc-days > li.tone-hard .fc-d b { color: var(--ember); }
+@media print { .fc-tabs, .fc-chips { display: none; } }
+.fc-more > summary { cursor: pointer; list-style: none; }
+.fc-more > summary::after { content: ' ▾'; color: var(--mist-2); }
+.fc-more[open] > summary::after { content: ' ▴'; }
+@media print { .fc-more:not([open]) > *:not(summary) { display: block; } }

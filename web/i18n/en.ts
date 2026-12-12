@@ -107,6 +107,17 @@ export const en: Dict = {
     yearByMonthsNote: (py: number) => `Personal year ${py}. Each month's number hints at its mood: 1 to begin, 4 to work, 5 to change, 8 to reap, 9 to complete.`,
     accessUntil: (d: string) => `Your reading is available at this link until ${d}. Save it.`,
     findOut: 'Discover yours',
+    fc: {
+      locked: 'a week and month forecast by topic: love, work, money, home, wellbeing, travel, path',
+      h: 'Your week and month ahead',
+      note: 'Recalculated every time you open the reading: planetary transits to your chart, the Moon through your houses and personal days from your birth date. Dates are in Kazakhstan time.',
+      week: 'Week', month: 'Month', topics: 'Topics', days: 'Day by day', highlights: 'Key moments',
+      pm: (name: string, n: number) => `Personal month ${n}, ${name}`,
+      pd: 'personal day', moonIn: 'Moon', best: 'Best days', careful: 'Take care', none: 'none stand out',
+      tone: { good: 'easy day', hard: 'tenser day', even: 'even day' },
+      yourTopic: 'your topic', bg: 'whole period',
+      noTime: 'No birth time given: the forecast is built without houses, from planets and numbers.',
+    },
   },
   sample: { fullName: 'Aliya Seitkali', note: 'Should I leave my job and start my own business' },
   pay: {

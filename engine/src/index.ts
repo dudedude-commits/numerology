@@ -91,3 +91,5 @@ export function buildFullReport(inp: FullReportInput) {
 export * from './render/wheel.js'
 export * from './tarot/deck.js'
 export * from './tarot/daily.js'
+export * from './forecast/period.js'
+export * from './forecast/interpret.js'
