@@ -78,7 +78,6 @@
   position: relative;
   width: 100%;
   height: calc(var(--card-h) + 70px);
-  transition: height 0.9s var(--ease);
 }
 .fanDone { height: calc(var(--card-h) * 1.12 + 24px); }
 
