@@ -4,7 +4,7 @@ import { report, toSky, deg } from '@/lib/engine'
 import { answerQuiz } from '@/lib/answer'
 import { toEngineInput } from '@/lib/validate'
 import type { OrderData } from '@/lib/orders'
-import { getDict, type Lang } from '@/i18n'
+import { getDict, href, type Lang } from '@/i18n'
 
 /** С октября прогноз строится на следующий год, чтобы окна не оказались в прошлом. */
 export function forecastYear() { const d = new Date(); return d.getMonth() >= 9 ? d.getFullYear() + 1 : d.getFullYear() }
@@ -23,6 +23,11 @@ export default function ReadingView({ data, paid, pay, sample = false, lang = 'r
     { g: '☽', t: t.moon, v: deg(P('moon').lon, lang), s: t.moonSub },
     ...(r.chart.houses ? [{ g: 'ASC', t: t.asc, v: deg(r.chart.houses.asc, lang), s: t.ascSub }] : []),
   ]
+  const firstName = i.fullName.trim().split(/\s+/)[0]
+  const pyText = ans.pyText.charAt(0).toUpperCase() + ans.pyText.slice(1)
+  const pad = (n?: number) => String(n ?? 0).padStart(2, '0')
+  const edit = `${href(lang, '/')}?${new URLSearchParams({ n: i.fullName, s: i.sex, d: `${i.year}-${pad(i.month)}-${pad(i.day)}`, ...(i.timeUnknown ? { u: '1' } : { t: `${pad(i.hour)}:${pad(i.minute)}` }) })}#ritual`
+  const locked = [t.lockedMore(ans.paragraphs.length - ans.free.length, ans.topicAcc), t.lockedYear(r.annual.year), ...r.text.map((x) => `${x.title} (${x.items.length})`)]
 
   return (
     <>
@@ -31,7 +36,7 @@ export default function ReadingView({ data, paid, pay, sample = false, lang = 'r
         <div className="lift">
           {sample && <span className="sample-flag">{t.sampleFlag}</span>}
           <p className="who"><b>{i.fullName}</b> · {born}</p>
-          <h1 className="display" style={{ fontSize: 'clamp(2.6rem, 5vw, 4.4rem)', margin: 0 }}>{t.h1}</h1>
+          <h1 className="display reading-h1">{t.h1(firstName)}</h1>
           <div className="big3">
             {big3.map((x) => (
               <div key={x.t}>
@@ -41,24 +46,26 @@ export default function ReadingView({ data, paid, pay, sample = false, lang = 'r
             ))}
             <div>
               <span className="display num" style={{ fontSize: '1.7rem', color: 'var(--star)' }}>{r.annual.personalYear}</span>
-              <span><b>{t.personalYear(r.annual.year)}</b> <span>{t.personalYearSub}</span></span>
+              <span><b>{t.personalYear(r.annual.year, r.annual.personalYear)}</b> <span>{pyText}.</span></span>
             </div>
           </div>
           <a className="btn" href="#answer">{t.readAnswer}</a>
-          {!paid && !i.timeUnknown && <p className="hint">{t.checkTime}</p>}
+          {!paid && !sample && <p className="hint">{i.timeUnknown ? t.timeUnknownHint : t.checkTime} <a href={edit}>{t.editData}</a></p>}
         </div>
       </section>
 
       <section className="reading" id="answer" aria-labelledby="a-h">
-        <h2 id="a-h">{t.about(ans.topicTitle)}</h2>
+        <h2 id="a-h">{t.about(ans.topicAcc)}</h2>
         <ul className="heard" aria-label={t.yourAnswers}>{ans.heard.map((h) => <li key={h}>{h}</li>)}</ul>
         <div className="answer">
-          {(paid ? ans.paragraphs : ans.paragraphs.slice(0, 1)).map((p, k) => <p key={k}>{p}</p>)}
+          {(paid ? ans.paragraphs : ans.free).map((p, k) => <p key={k}>{p}</p>)}
         </div>
         {!paid && pay && (
           <>
-            <div className="veil" aria-hidden>
-              <div className="veil-lines">{[92, 100, 86, 97, 74, 100, 88, 63].map((w, k) => <i key={k} style={{ width: `${w}%` }} />)}</div>
+            <div className="locked">
+              <p>{t.lockedH}</p>
+              <ul>{locked.map((l) => <li key={l}>{l}</li>)}</ul>
+              <p className="form-note">{t.primerHint} <a href={href(lang, '/primer')}>{t.primerLink}</a>.</p>
             </div>
             <Pay id={pay.id} initialStatus={pay.status} lang={lang} />
           </>
