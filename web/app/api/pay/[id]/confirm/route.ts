@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server'
 import { getOrder, updateOrder } from '@/lib/orders'
-import { notifyOwner, paymentMode, PRICE_KZT } from '@/lib/payments'
+import { paymentMode, PRICE_KZT } from '@/lib/payments'
 import { getDict, toLang } from '@/i18n'
+import { notifyClaim } from '@/lib/telegram'
 
 /**
  * test   — проводит тестовую оплату сразу;
@@ -24,7 +25,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   if (mode === 'manual' && before.status !== 'awaiting_confirmation' && before.status !== 'paid') {
     const origin = process.env.PUBLIC_URL || new URL(req.url).origin
     const t = new Date(now).toLocaleTimeString('ru-RU', { timeZone: 'Asia/Almaty', hour: '2-digit', minute: '2-digit' })
-    await notifyOwner(`Заявлена оплата ${PRICE_KZT} ₸ в ${t} (Алматы)${payerName ? `, плательщик в Kaspi: ${payerName}` : ''}${before.lang && before.lang !== 'ru' ? `, язык сайта: ${before.lang}` : ''}. Сверьте в Kaspi Pay и подтвердите: ${origin}/admin`)
+    await notifyClaim(o!, PRICE_KZT, t, `${origin.replace(/\/+$/, '')}/admin`)
   }
   return NextResponse.json({ status: o!.status })
 }

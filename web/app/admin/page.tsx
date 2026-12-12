@@ -1,6 +1,7 @@
 import { listOrders, type Order } from '@/lib/orders'
 import { isAdmin } from '@/lib/admin'
 import { paymentMode, PRICE_KZT } from '@/lib/payments'
+import { telegramEnabled, ownerChat, bindCode, botUsername } from '@/lib/telegram'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Оплаты — Зеркало', robots: { index: false } }
@@ -8,8 +9,8 @@ export const metadata = { title: 'Оплаты — Зеркало', robots: { in
 const fmt = (iso?: string) => iso ? new Date(iso).toLocaleString('ru-RU', { timeZone: 'Asia/Almaty', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—'
 const ST: Record<Order['status'], string> = { new: 'смотрит разбор', pending: 'открыл оплату', awaiting_confirmation: 'ждёт подтверждения', paid: 'оплачено', failed: 'ошибка' }
 
-export default async function Admin({ searchParams }: { searchParams: Promise<{ token?: string }> }) {
-  const { token } = await searchParams
+export default async function Admin({ searchParams }: { searchParams: Promise<{ token?: string; tg?: string }> }) {
+  const { token, tg } = await searchParams
   if (!isAdmin(token)) {
     return (
       <main style={{ minHeight: '100svh', display: 'grid', placeItems: 'center', padding: '2rem' }}>
@@ -49,6 +50,32 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
       <p className="form-note">Режим: {paymentMode()}. Сверяйте поступления {PRICE_KZT.toLocaleString('ru-RU')} ₸ в приложении Kaspi Pay по времени и имени плательщика, затем нажимайте «Подтвердить» — клиенту ответ откроется сам. Время — Алматы.</p>
       <div className="sect" style={{ marginTop: '2rem' }}><h3>Ждут подтверждения · {waiting.length}</h3>{waiting.length ? waiting.map((o) => <Row key={o.id} o={o} />) : <p>Пока никого.</p>}</div>
       <div className="sect"><h3>Остальные</h3>{rest.map((o) => <Row key={o.id} o={o} />)}</div>
+      <Telegram token={token!} result={tg} />
     </main>
+  )
+}
+
+/** Привязка Telegram-бота владельца: уведомления о заявленных оплатах с кнопками. */
+async function Telegram({ token, result }: { token: string; result?: string }) {
+  if (!telegramEnabled()) {
+    return (
+      <div className="sect"><h3>Уведомления в Telegram</h3>
+        <p>Выключены. Создайте бота у @BotFather, впишите его токен в TELEGRAM_BOT_TOKEN в файле .env на сервере и перезапустите сайт.</p></div>
+    )
+  }
+  const [chat, user] = await Promise.all([ownerChat(), botUsername()])
+  const code = bindCode()
+  return (
+    <div className="sect"><h3>Уведомления в Telegram</h3>
+      {result === 'ok' && <p>Бот подключён к сайту.</p>}
+      {result === 'fail' && <p className="form-err">Не удалось подключить бота: проверьте токен и что сайт открыт по адресу из PUBLIC_URL (https).</p>}
+      {chat ? <p>Бот {user ? `@${user}` : ''} привязан: заявленные оплаты приходят в Telegram с кнопками «Подтвердить» и «Не пришло».</p> : (
+        <>
+          <p>Шаг 1. Подключите бота к сайту (один раз, и после смены адреса сайта).</p>
+          <form method="post" action="/api/admin/telegram"><input type="hidden" name="token" value={token} /><button className="btn" type="submit">Подключить бота</button></form>
+          {user && code && <p style={{ marginTop: '1rem' }}>Шаг 2. Откройте <a href={`https://t.me/${user}?start=${code}`} target="_blank" rel="noopener">t.me/{user}</a> со своего телефона и нажмите «Start». Бот запомнит только вас.</p>}
+        </>
+      )}
+    </div>
   )
 }
