@@ -9,6 +9,9 @@ export type Lang = 'ru' | 'kk' | 'en'
 export const LANGS: readonly Lang[] = ['ru', 'kk', 'en']
 export const DEFAULT_LANG: Lang = 'ru'
 export const SITE_NAME = 'Зеркало'
+/** Авторская методика сайта (решение Андрея, 12.12.2026) */
+export const METHOD_NAME = 'Метод Speculum Caeli — зеркало неба и чисел'
+export const METHOD_NOTE = 'Расчёты делает собственный движок «Зеркала» (астрономия по VSOP87 и ELP, нумерология по классическим школам), толкования написаны редакцией по первоисточникам и проверяются вручную.'
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/+$/, '')
 /**
  * Языки, которые уже открыты на сайте. hreflang и sitemap ссылаются только на них, чтобы не вести поисковики на 404.
@@ -85,6 +88,7 @@ export function ldOrganization(sameAs: string[] = [], logo?: string): Ld {
   return {
     '@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID(),
     name: SITE_NAME, url: SITE_URL, ...(logo ? { logo: absUrl(logo) } : {}),
+    knowsAbout: [METHOD_NAME, 'астрология', 'нумерология', 'Таро', 'матрица судьбы'],
     ...(sameAs.length ? { sameAs } : {}),
   }
 }
@@ -120,6 +124,7 @@ export function ldArticle(o: { lang?: Lang; path: string; headline: string; desc
     ...(o.image ? { image: o.image.startsWith('http') ? o.image : absUrl(o.image) } : {}),
     ...(o.dateModified ? { dateModified: o.dateModified } : {}),
     author: { '@id': ORG_ID() }, publisher: { '@id': ORG_ID() },
+    isBasedOn: { '@type': 'CreativeWork', name: METHOD_NAME, creator: { '@id': ORG_ID() } },
   }
 }
 
