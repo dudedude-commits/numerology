@@ -167,6 +167,6 @@ export const en: Dict = {
     noCity: 'Place not found', answerAll: 'Please answer all the questions', chartFail: (m: string) => `Could not build the chart: ${m}`,
     orderNotFound: 'Order not found', gatewayAuto: 'The payment is confirmed by the bank automatically',
   },
-  footer: { meanings: 'Meanings', destiny: 'Destiny number' },
+  footer: { meanings: 'Meanings', destiny: 'Destiny number', oferta: 'Public offer', privacy: 'Privacy', updated: 'Version of', consentPre: 'By sending the form you agree to the', consentLink: 'privacy policy', payPre: 'By paying you accept the', payLink: 'public offer' },
   langName: 'English',
 }

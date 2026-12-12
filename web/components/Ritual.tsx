@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import type { City } from '@/lib/cities'
 import { quiz, type QuizAnswers, type Topic } from '@/lib/quiz'
 import { getDict, href, type Lang } from '@/i18n'
@@ -75,6 +76,7 @@ export default function Ritual({ focus, lang = 'ru' }: { focus?: Topic; lang?: L
             {err ? <span className="form-err" role="alert">{err}</span>
               : <span className="form-note">{t.note}</span>}
           </div>
+          <p className="form-legal">{getDict(lang).footer.consentPre} <Link href={href(lang, '/privacy')} target="_blank">{getDict(lang).footer.consentLink}</Link>.</p>
         </form>
       </section>
       {stage === 'quiz' && <div ref={quizRef}><Oracle lang={lang} sky={sky} birth={birthPayload} focus={focus} /></div>}

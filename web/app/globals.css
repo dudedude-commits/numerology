@@ -237,3 +237,11 @@ button { cursor: pointer; }
 .bar .lang { display: inline-flex; gap: .55em; font-size: .78rem; letter-spacing: .08em; }
 .bar .lang span[aria-current] { color: var(--star); }
 .bar .lang a { color: var(--mist-2); }
+
+/* Оферта и политика */
+.legal { padding-top: var(--s6); }
+.legal h2 { font-size: clamp(1.25rem, 2.2vw, 1.6rem); margin: var(--s6) 0 var(--s3); }
+.legal p { color: var(--pale); line-height: 1.7; max-width: var(--measure); margin: 0 0 var(--s4); }
+.legal-date { font-size: 0.9rem; opacity: 0.7; }
+.legal-links a, .form-legal a, .pay-legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.form-legal, .pay-legal { font-size: 0.85rem; opacity: 0.75; margin: var(--s3) 0 0; }

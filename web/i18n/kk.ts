@@ -167,6 +167,6 @@ export const kk: Dict = {
     noCity: 'Елді мекен табылмады', answerAll: 'Барлық сұраққа жауап беріңіз', chartFail: (m: string) => `Картаны құру мүмкін болмады: ${m}`,
     orderNotFound: 'Тапсырыс табылмады', gatewayAuto: 'Төлемді банк автоматты түрде растайды',
   },
-  footer: { meanings: 'Мағыналар', destiny: 'Тағдыр саны' },
+  footer: { meanings: 'Мағыналар', destiny: 'Тағдыр саны', oferta: 'Жария оферта', privacy: 'Деректерді өңдеу', updated: 'Редакция күні', consentPre: 'Форманы жіберу арқылы сіз келісесіз:', consentLink: 'құпиялылық саясаты', payPre: 'Төлеу арқылы сіз шарттарды қабылдайсыз:', payLink: 'жария оферта' },
   langName: 'Қазақша',
 }

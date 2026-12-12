@@ -167,7 +167,7 @@ export const ru = {
     noCity: 'Город не найден', answerAll: 'Ответьте на все вопросы', chartFail: (m: string) => `Не удалось построить карту: ${m}`,
     orderNotFound: 'Заказ не найден', gatewayAuto: 'Оплата подтверждается банком автоматически',
   },
-  footer: { meanings: 'Значения', destiny: 'Число судьбы' },
+  footer: { meanings: 'Значения', destiny: 'Число судьбы', oferta: 'Публичная оферта', privacy: 'Обработка данных', updated: 'Редакция от', consentPre: 'Отправляя форму, вы соглашаетесь с', consentLink: 'политикой обработки данных', payPre: 'Оплачивая, вы принимаете условия', payLink: 'публичной оферты' },
   langName: 'Русский',
 }
 export type Dict = typeof ru
