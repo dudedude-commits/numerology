@@ -178,6 +178,15 @@ export const en: Dict = {
     copied: 'Copied', share: 'Share', otherDate: 'Another date of birth',
     badDate: 'Invalid date',
   },
+  pdf: {
+    download: 'Download PDF', downloadNote: 'The full reading with your birth chart in one file, ready to save or print.',
+    docTitle: 'Reading', chartTitle: 'Your birth chart in numbers', planets: 'Planets', colPlanet: 'Planet', colPos: 'Position', colHouse: 'House',
+    houses: 'House cusps', houseN: (n: number) => `House ${n}`, aspects: 'Aspects', orb: 'orb',
+    tense: 'tense aspect', soft: 'harmonious aspect', retro: 'retrograde motion',
+    system: (s: string) => `House system: ${s}. The Ascendant is on the left; each house cusp degree is shown outside the circle.`,
+    noHouses: 'Birth time is unknown, so houses and the Ascendant are not drawn: the circle starts at 0° Aries.',
+    notPaid: 'The PDF is available once the reading is paid for.',
+  },
   sky: { house: (n: number) => `house ${n}`, retro: 'retrograde', chart: 'Birth chart' },
   api: {
     noBirth: 'No birth details', needName: 'First and last name are required', badDate: 'Invalid date of birth', badTime: 'Invalid time of birth',

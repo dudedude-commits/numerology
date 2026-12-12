@@ -22,7 +22,7 @@ export default async function ReadingPage({ params }: { params: Promise<{ lang: 
       <Smoke strength={0.85} />
       <Bar lang={lang} />
       <main className="page">
-        <ReadingView data={o} paid={o.status === 'paid'} pay={{ id: o.id, status: o.status }} paidAt={o.payment?.paidAt} lang={lang} />
+        <ReadingView data={o} paid={o.status === 'paid'} pay={{ id: o.id, status: o.status }} paidAt={o.payment?.paidAt} pdfId={o.id} lang={lang} />
       </main>
     </>
   )
