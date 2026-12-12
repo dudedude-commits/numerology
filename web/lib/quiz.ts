@@ -1,8 +1,10 @@
-/** Вопросы, которые зеркало задаёт человеку. Общие для браузера и сервера. */
+/** Вопросы, которые зеркало задаёт человеку. Общие для браузера и сервера; подписи — в словарях i18n (quiz.questions). */
+import { getDict, type Lang } from '@/i18n'
+
 export type Topic = 'love' | 'work' | 'money' | 'home' | 'health' | 'purpose' | 'travel'
 
 export interface QuizOption { v: string; label: string }
-export interface QuizQuestion { id: keyof QuizAnswers; ask: string; options: QuizOption[] }
+export interface QuizQuestion { id: Exclude<keyof QuizAnswers, 'note'>; ask: string; options: QuizOption[] }
 
 export interface QuizAnswers {
   focus: Topic
@@ -13,31 +15,17 @@ export interface QuizAnswers {
   note?: string
 }
 
-export const QUIZ: QuizQuestion[] = [
-  { id: 'focus', ask: 'О чём вы думаете чаще всего, когда не можете уснуть?', options: [
-    { v: 'love', label: 'О любви и отношениях' }, { v: 'work', label: 'О работе и своём деле' }, { v: 'money', label: 'О деньгах' },
-    { v: 'home', label: 'О доме и семье' }, { v: 'health', label: 'О силах и здоровье' }, { v: 'purpose', label: 'О том, туда ли я иду' },
-    { v: 'travel', label: 'О переезде, о другой жизни' },
-  ] },
-  { id: 'phase', ask: 'Какая полоса у вас сейчас?', options: [
-    { v: 'start', label: 'Что-то только начинается' }, { v: 'stuck', label: 'Всё будто застыло' }, { v: 'crisis', label: 'Что-то рушится' },
-    { v: 'rise', label: 'Иду в гору' }, { v: 'end', label: 'Подвожу итоги' },
-  ] },
-  { id: 'decide', ask: 'Как вы принимаете важные решения?', options: [
-    { v: 'head', label: 'Головой, всё взвешиваю' }, { v: 'heart', label: 'Сердцем, по ощущению' }, { v: 'fast', label: 'Сразу, разбираюсь потом' },
-    { v: 'delay', label: 'Долго откладываю' }, { v: 'others', label: 'Советуюсь с близкими' },
-  ] },
-  { id: 'fear', ask: 'Чего вы боитесь сильнее?', options: [
-    { v: 'mistake', label: 'Ошибиться с выбором' }, { v: 'alone', label: 'Остаться одному' }, { v: 'late', label: 'Не успеть' },
-    { v: 'lose', label: 'Потерять то, что есть' }, { v: 'same', label: 'Что ничего не изменится' },
-  ] },
-  { id: 'hope', ask: 'Чего вы ждёте от ближайшего года?', options: [
-    { v: 'change', label: 'Перемен' }, { v: 'calm', label: 'Покоя' }, { v: 'meeting', label: 'Встречи' },
-    { v: 'growth', label: 'Роста и денег' }, { v: 'clarity', label: 'Ясности' },
-  ] },
-]
+const IDS = ['focus', 'phase', 'decide', 'fear', 'hope'] as const
 
-export const label = (q: keyof QuizAnswers, v: string) => QUIZ.find((x) => x.id === q)?.options.find((o) => o.v === v)?.label ?? v
+export function quiz(lang: Lang = 'ru'): QuizQuestion[] {
+  const Q = getDict(lang).quiz.questions
+  return IDS.map((id) => ({ id, ask: Q[id].ask, options: Object.entries(Q[id].options).map(([v, label]) => ({ v, label })) }))
+}
+/** Русская анкета — для проверки ответов и обратной совместимости */
+export const QUIZ: QuizQuestion[] = quiz('ru')
+
+export const label = (q: keyof QuizAnswers, v: string, lang: Lang = 'ru') =>
+  quiz(lang).find((x) => x.id === q)?.options.find((o) => o.v === v)?.label ?? v
 
 export function isAnswers(a: unknown): a is QuizAnswers {
   if (!a || typeof a !== 'object') return false

@@ -30,4 +30,4 @@ export interface TarotDayData {
   cycleDay: number
   disclaimer: string
 }
-export interface DrawInput { birthDate: string; date: string }
+export interface DrawInput { birthDate: string; date: string; lang?: string }

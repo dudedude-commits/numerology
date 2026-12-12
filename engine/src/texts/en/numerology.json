@@ -1,46 +1,46 @@
 {
   "source": "Number meanings are retold in our own words from the Western tradition (L. Dow Balliett, 1908; Florence Campbell, 1931; Juno Jordan, 1965); the psychomatrix follows A. F. Alexandrov; the destiny matrix follows N. Ladini (arcana names from the classic Tarot deck). No book text is copied.",
-  "disclaimer": "Numerology is a tradition, not a science: research has found no link between numbers and character or fate. Treat this reading as a reason to reflect on yourself, not as a forecast.",
+  "disclaimer": "Numerology is a tradition, not a science: research has not confirmed any link between numbers and personality or fate. Treat this reading as a prompt for self-reflection, not as a prediction.",
   "numbers": {
     "1": {
       "keywords": "leadership, independence, beginnings",
-      "text": "One is the energy of the first step. You tend to act on your own, bring in new ideas and take responsibility. Your strength is decisiveness; your growth edge is listening to others and not jumping to conclusions."
+      "text": "One is the energy of the first step. You tend to act on your own, put forward new ideas and take responsibility. Your strength is decisiveness; something to work on is listening to others and not rushing to conclusions."
     },
     "2": {
       "keywords": "partnership, sensitivity, diplomacy",
-      "text": "Two is the number of cooperation. You read people's moods well and know how to make peace and offer support. Your strength is tact and patience; your growth edge is stating what you want with confidence."
+      "text": "Two is the number of cooperation. You read people's moods well and know how to make peace and offer support. Your strength is tact and patience; something to work on is stating what you want with confidence."
     },
     "3": {
       "keywords": "self-expression, creativity, communication",
-      "text": "Three is joy and expressiveness. You need to speak, create and share ideas. Your strength is optimism and a gift for words; your growth edge is seeing things through to the end."
+      "text": "Three is joy and expressiveness. You need to speak, create and share ideas. Your strength is optimism and a gift for words; something to work on is seeing things through."
     },
     "4": {
       "keywords": "order, work, reliability",
-      "text": "Four is the number of foundations. You value structure, honesty and results you can touch. Your strength is diligence; your growth edge is flexibility and letting yourself rest."
+      "text": "Four is the number of foundations. You value structure, honesty and results you can touch. Your strength is diligence; something to work on is flexibility and letting yourself rest."
     },
     "5": {
       "keywords": "freedom, change, experience",
-      "text": "Five is movement and curiosity. You need variety, travel and new people. Your strength is being ready to go at a moment's notice; your growth edge is constancy and moderation."
+      "text": "Five is movement and curiosity. You need variety, travel and new people. Your strength is being ready to go at a moment's notice; something to work on is constancy and moderation."
     },
     "6": {
       "keywords": "care, family, responsibility",
-      "text": "Six is the number of home and care. You seek harmony, beauty and order in relationships and gladly help the people close to you. Your strength is dependability; your growth edge is not taking on other people's duties."
+      "text": "Six is the number of home and care. You seek harmony, beauty and order in relationships and gladly help those close to you. Your strength is dependability; something to work on is not taking on other people's duties."
     },
     "7": {
       "keywords": "analysis, depth, search for truth",
-      "text": "Seven is the explorer. You need to understand the essence of things, and you value quiet and thinking on your own. Your strength is depth of mind; your growth edge is trusting people and opening up."
+      "text": "Seven is the explorer. You need to get to the heart of things, and you value quiet and time alone to think. Your strength is depth of thought; something to work on is trusting people and letting them in."
     },
     "8": {
       "keywords": "results, power, material success",
-      "text": "Eight is the number of enterprise and influence. You can set big goals and manage resources and people. Your strength is practicality and scale; your growth edge is balancing work and life."
+      "text": "Eight is the number of enterprise and influence. You can set big goals and manage resources and people. Your strength is practicality and vision; something to work on is balancing work and life."
     },
     "9": {
       "keywords": "compassion, completion, generosity",
-      "text": "Nine is the wide view. You feel connected to people as a whole and tend to help and share. Your strength is generosity of spirit; your growth edge is letting go of the past and looking after yourself."
+      "text": "Nine is the wide view. You feel connected to people as a whole and like to help and share. Your strength is generosity of spirit; something to work on is letting go of the past and looking after yourself."
     },
     "11": {
       "keywords": "intuition, inspiration (master number)",
-      "text": "Eleven is the master number of inspiration. To the qualities of Two it adds strong intuition and a wish to inspire others. It is considered a demanding number: a lot of nervous energy that is best channelled into real work."
+      "text": "Eleven is the master number of inspiration. It builds on the qualities of Two with strong intuition and a desire to inspire others. It carries a lot of restless energy, which is best channelled into something meaningful."
     },
     "22": {
       "keywords": "master builder (master number)",
@@ -57,12 +57,12 @@
       "intro": "The main number from your date of birth: the overall pattern of your path and the themes you keep returning to."
     },
     "expression": {
-      "title": "Expression Number (Destiny)",
-      "intro": "Calculated from your full name: your natural abilities and the way you show yourself."
+      "title": "Expression (Destiny) Number",
+      "intro": "Calculated from every letter of your full name: your natural talents and how you put them to use."
     },
     "soulUrge": {
       "title": "Soul Urge Number",
-      "intro": "Calculated from the vowels of your name: your inner wishes and motives."
+      "intro": "Calculated from the vowels of your name: your inner desires and what drives you."
     },
     "personality": {
       "title": "Personality Number",
@@ -86,7 +86,7 @@
     "6": "A year of home and responsibility: family, care, making a nest.",
     "7": "A year of reflection: study, analysis, rest and attention to yourself.",
     "8": "A year of results: career, money, recognition for your efforts.",
-    "9": "A year of completion: taking stock and parting with what you no longer need before a new cycle.",
+    "9": "A year of completion: taking stock and letting go of what you no longer need before a new cycle begins.",
     "11": "A year of inspiration (a heightened Two): flashes of insight and heightened sensitivity.",
     "22": "A year of big undertakings (a heightened Four): a chance to lay the groundwork for something large."
   },
@@ -97,7 +97,7 @@
     "3": "Learning to express feelings instead of hiding behind jokes or criticism.",
     "4": "Learning discipline without rigidity.",
     "5": "Learning freedom without losing responsibility.",
-    "6": "Learning to care without controlling.",
+    "6": "Learning to care without trying to control.",
     "7": "Learning to trust without shutting yourself away.",
     "8": "Learning to handle money and power calmly.",
     "9": "Learning to let go and to feel compassion."
@@ -105,74 +105,74 @@
   "karmicDebt": {
     "13": "13 is the lesson of work: results come through steady effort, not shortcuts.",
     "14": "14 is the lesson of measure: freedom calls for moderation and responsibility.",
-    "16": "16 is the lesson of renewal: sudden changes break illusions and open the way to something new.",
+    "16": "16 is the lesson of renewal: unexpected changes can dissolve old illusions and make room for something new.",
     "19": "19 is the lesson of independence: learning to accept help and not cling to pride."
   },
   "karmicLesson": {
-    "1": "No ones in the name: worth developing initiative and confidence.",
-    "2": "No twos: worth developing patience and the ability to cooperate.",
-    "3": "No threes: worth expressing yourself more boldly.",
-    "4": "No fours: worth building system and the habit of finishing things.",
-    "5": "No fives: worth trying new things more boldly.",
-    "6": "No sixes: worth learning to take responsibility for the people close to you.",
-    "7": "No sevens: worth making time for reflection and study.",
-    "8": "No eights: worth learning to handle money and to plan.",
-    "9": "No nines: worth developing a broad outlook and compassion."
+    "1": "No 1s in the name: worth developing initiative and confidence.",
+    "2": "No 2s: worth developing patience and the ability to cooperate.",
+    "3": "No 3s: worth expressing yourself more boldly.",
+    "4": "No 4s: worth building system and the habit of finishing things.",
+    "5": "No 5s: worth trying new things more boldly.",
+    "6": "No 6s: worth learning to take responsibility for the people close to you.",
+    "7": "No 7s: worth making time for reflection and study.",
+    "8": "No 8s: worth learning to handle money and to plan.",
+    "9": "No 9s: worth developing a broad outlook and compassion."
   },
   "psychomatrix": {
     "note": "The method of A. F. Alexandrov (1990s–2000s). The number of digits in a cell is read as the strength of a quality.",
     "cells": {
       "1": {
-        "0": "No ones: the tradition reads this as a gentle character that needs support.",
-        "1": "One one: a gentle, accommodating character.",
+        "0": "No 1s: traditionally read as a gentle nature that draws strength from encouragement.",
+        "1": "One 1: a gentle, accommodating character.",
         "2": "Two: a calm, balanced character.",
         "3": "Three: a confident, firm character.",
         "4": "Four: a strong will and a tendency to insist on your own way.",
         "5": "Five or more: a very strong-willed character; the key is not to press on others."
       },
       "2": {
-        "0": "No twos: the tradition advises saving your strength and taking time to recover.",
+        "0": "No 2s: the tradition advises saving your strength and taking time to recover.",
         "1": "One: a moderate reserve of energy.",
         "2": "Two: a good reserve of energy.",
         "3": "Three or more: plenty of energy that is best given an outlet."
       },
       "3": {
-        "0": "No threes: the exact sciences are not your main pull; your humanities side is stronger.",
+        "0": "No 3s: the exact sciences are not your main pull; your humanities side is stronger.",
         "1": "One: your interest in learning depends on your mood.",
         "2": "Two: a leaning towards precision and order.",
         "3": "Three or more: a vivid interest in science, technology and systems."
       },
       "4": {
-        "0": "No fours: in the tradition, a sign to pay close attention to your lifestyle.",
+        "0": "No 4s: traditionally a sign to pay close attention to your lifestyle.",
         "1": "One: average stamina.",
         "2": "Two or more: the tradition speaks of good stamina."
       },
       "5": {
-        "0": "No fives: decisions are better made on facts and advice.",
+        "0": "No 5s: decisions are better made on facts and advice.",
         "1": "One: intuition is there but sometimes misfires.",
         "2": "Two: well-developed intuition and logic.",
         "3": "Three or more: strong intuition, a knack for seeing ahead."
       },
       "6": {
-        "0": "No sixes: physical work is not your main inclination.",
+        "0": "No 6s: physical work is not your main inclination.",
         "1": "One: work when it is needed.",
         "2": "Two: a love of handiwork and craftsmanship.",
         "3": "Three or more: hard-working, with a love of working with your hands."
       },
       "7": {
-        "0": "No sevens: success comes through effort rather than \"luck\".",
+        "0": "No 7s: success comes through effort rather than \"luck\".",
         "1": "One: there is a talent worth developing.",
         "2": "Two: noticeable giftedness.",
         "3": "Three or more: a bright talent."
       },
       "8": {
-        "0": "No eights: a sense of duty grows with experience.",
+        "0": "No 8s: a sense of duty grows with experience.",
         "1": "One: a moderate sense of responsibility.",
         "2": "Two: a well-developed sense of duty.",
         "3": "Three or more: a keen sense of responsibility and a tendency to help."
       },
       "9": {
-        "0": "No nines: memory and learning need a system.",
+        "0": "No 9s: memory and learning need a system.",
         "1": "One: average memory that benefits from practice.",
         "2": "Two: a good memory and a sharp mind.",
         "3": "Three or more: an outstanding memory."
@@ -203,7 +203,7 @@
     "10": "Wheel of Fortune: cycles, change, luck.",
     "11": "Strength: gentle strength, courage, self-control.",
     "12": "The Hanged Man: a different view, a pause, acceptance.",
-    "13": "Death: the end of the old and renewal (not literal).",
+    "13": "Death: the close of one chapter and the start of another (not literal).",
     "14": "Temperance: balance, patience, healing.",
     "15": "The Devil: passions, temptations, influence and money.",
     "16": "The Tower: the collapse of what is outdated, sudden change.",

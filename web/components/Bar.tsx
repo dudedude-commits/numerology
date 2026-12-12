@@ -1,17 +1,21 @@
 import Link from 'next/link'
+import { getDict, href, LANGS, type Lang } from '@/i18n'
+import LangSwitch from './LangSwitch'
 
-/** Тонкая шапка: имя сайта слева, пара тихих ссылок справа. */
-export default function Bar({ note }: { note?: string }) {
+/** Тонкая шапка: имя сайта слева, пара тихих ссылок и переключатель языка справа. */
+export default function Bar({ lang, note }: { lang: Lang; note?: string }) {
+  const t = getDict(lang)
   return (
     <header className="bar">
-      <Link className="brand" href="/">Зеркало</Link>
-      <nav aria-label="Разделы">
+      <Link className="brand" href={href(lang, '/')}>{t.meta.siteName}</Link>
+      <nav aria-label={t.bar.sections}>
         {note && <span className="sky-now hide-m">{note}</span>}
-        <Link href="/primer">Пример разбора</Link>
-        <Link href="/tarot">Карта дня</Link>
+        <Link href={href(lang, '/primer')}>{t.bar.primer}</Link>
+        <Link href={href(lang, '/tarot')}>{t.bar.tarot}</Link>
+        <LangSwitch lang={lang} label={t.bar.language} names={Object.fromEntries(LANGS.map((l) => [l, getDict(l).langName])) as Record<Lang, string>} />
       </nav>
     </header>
   )
 }
 
-export const DISCLAIMER = 'Это разбор по астрологической и нумерологической традиции, а не гадание и не научный прогноз. Он не заменяет врача, юриста или психолога: читайте его как повод задуматься, а не как предписание.'
+export const disclaimer = (lang: Lang) => getDict(lang).disclaimer

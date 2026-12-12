@@ -9,7 +9,7 @@
     "moon": {
       "nature": "Moistens and warms slightly; nocturnal",
       "themes": "Body, mother, home, household, livelihood, moves",
-      "text": "The Moon is emotion, habit and the feeling of home. It speaks of what brings you calm, how you care for yourself and others, and how you react when there is no time to think."
+      "text": "The Moon is emotion, habit and a sense of home. It speaks of what soothes you, how you care for yourself and others, and how you respond when there is no time to think."
     },
     "mercury": {
       "nature": "Changeable: now drying, now moistening",
@@ -34,7 +34,7 @@
     "saturn": {
       "nature": "Cools and dries; malefic",
       "themes": "Obstacles, delays, land, managing others' property, high posts",
-      "text": "Saturn is time, discipline and responsibility. Where it stands, nothing comes at once, but what is built with patience lasts a long time."
+      "text": "Saturn is time, discipline and responsibility. Its placement shows where results take patience, and what you build steadily tends to last."
     }
   },
   "signs": {
@@ -206,7 +206,7 @@
       "valens": "\"The Bad Spirit\", foreign lands, enmity, dangers, lawsuits",
       "lilly": "Secret enemies, sorrows, confinement, large cattle",
       "joy": "Saturn",
-      "text": "What is hidden and secluded: things that happen behind the scenes, secret opponents, inner work and a need for quiet."
+      "text": "Solitude and what goes on behind the scenes: hidden opposition, self-reflection and the need for quiet."
     }
   },
   "planetInSign": {
@@ -306,7 +306,7 @@
         "note": null
       },
       "pisces": {
-        "text": "Fine receptivity. You absorb the moods around you, so it is important to protect your boundaries.",
+        "text": "Deep sensitivity. You pick up on other people's moods easily, so it helps to keep your own boundaries in mind.",
         "note": null
       }
     },
@@ -382,7 +382,7 @@
         "note": null
       },
       "virgo": {
-        "text": "Love in the small things. You show feelings through care but can be too demanding.",
+        "text": "Love in the little things. You show your feelings through practical care, though your expectations can run high.",
         "note": "fall"
       },
       "libra": {
@@ -524,11 +524,11 @@
         "note": null
       },
       "cancer": {
-        "text": "Responsibility for the family. The lesson is to allow yourself warmth and trust.",
+        "text": "Responsibility for your family. The lesson is to let yourself accept warmth and lean on others.",
         "note": "detriment"
       },
       "leo": {
-        "text": "Recognition through work. The lesson is to show yourself without waiting for permission.",
+        "text": "Recognition through work. The lesson is to express yourself without waiting for permission.",
         "note": "detriment"
       },
       "virgo": {
@@ -792,7 +792,7 @@
     },
     "saturn": {
       "1": {
-        "text": "Seriousness from childhood; you grow up early and learn to rely on yourself."
+        "text": "Serious from an early age; you may have matured early and learnt to rely on yourself."
       },
       "2": {
         "text": "Money comes through work; over time you build a solid reserve."
@@ -840,7 +840,7 @@
     },
     "square": {
       "ptolemy": "Inharmonious; signs of different \"gender\" and quarrelling elements",
-      "text": "Inner tension that pushes you to act. The conflict between two principles becomes a source of growth once you find a compromise between them."
+      "text": "Inner tension that spurs you to act. Finding a way to make room for both impulses turns the conflict into a source of growth."
     },
     "trine": {
       "ptolemy": "The most harmonious; signs of the same element",
@@ -848,7 +848,7 @@
     },
     "opposition": {
       "ptolemy": "Inharmonious; a standing against",
-      "text": "Two forces pull in different directions. The task is balance: you often see one of the sides in other people."
+      "text": "Two forces pull in different directions. The key is balance: you often notice one of these tendencies more readily in other people."
     }
   },
   "strongWeak": {
@@ -870,7 +870,7 @@
     },
     "mercury": {
       "strong": "Wisdom, quick wit, learning, precise calculation",
-      "growth": "Absent-mindedness, inconstancy, a tendency to be cunning"
+      "growth": "Scattered focus, inconsistency, a tendency to resort to tricks"
     }
   }
 }

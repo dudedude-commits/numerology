@@ -21,7 +21,8 @@ export interface Place {
 }
 type Row = [number, string, string, string, string, number, number, number, number, string, string]
 const D = db as unknown as { timeZones: string[]; rows: Row[] }
-const norm = (s: string) => s.toLowerCase().replace(/ё/g, 'е').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’'`ʼ]/g, '').replace(/[\s\-\u2010-\u2015\u2212.,]+/g, ' ').trim()
+const KZ: Record<string, string> = { ә: 'а', ғ: 'г', қ: 'к', ң: 'н', ө: 'о', ұ: 'у', ү: 'у', һ: 'х', і: 'и' }
+const norm = (s: string) => s.toLowerCase().replace(/[әғқңөұүһі]/g, (c) => KZ[c]).replace(/ё/g, 'е').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’'`ʼ]/g, '').replace(/[\s\-\u2010-\u2015\u2212.,]+/g, ' ').trim()
 let index: { keys: string[]; row: Row }[] | null = null
 function build() {
   index = D.rows.map((r) => ({ row: r, keys: [...new Set([r[1], r[2], ...r[9].split('|')].filter(Boolean).map(norm))] }))
@@ -44,7 +45,9 @@ const toPlace = (r: Row): Place => ({ id: r[0], name: r[2] || r[1], nameEn: r[1]
  * Ищет по началу названия (русского, международного или альтернативного). Порядок: точное совпадение,
  * затем начало слова; внутри — по населению. country — фильтр по коду ISO (например 'RU').
  */
-const ALIASES: Record<string, string> = { 'питер': 'санкт петербург', 'спб': 'санкт петербург', 'мск': 'москва', 'екб': 'екатеринбург', 'нск': 'новосибирск', 'ленинград': 'санкт петербург', 'свердловск': 'екатеринбург', 'горький': 'нижний новгород', 'куйбышев': 'самара', 'сталинград': 'волгоград', 'алма ата': 'алматы', 'фрунзе': 'бишкек' }
+const ALIASES: Record<string, string> = { 'питер': 'санкт петербург', 'спб': 'санкт петербург', 'мск': 'москва', 'екб': 'екатеринбург', 'нск': 'новосибирск', 'ленинград': 'санкт петербург', 'свердловск': 'екатеринбург', 'горький': 'нижний новгород', 'куйбышев': 'самара', 'сталинград': 'волгоград', 'алма ата': 'алматы', 'фрунзе': 'бишкек',
+  // казахские названия, которые не сводятся к русским заменой букв
+  'караганды': 'караганда', 'оскемен': 'усть каменогорск', 'орал': 'уральск', 'туркистан': 'туркестан', 'петропавл': 'петропавловск', 'нур султан': 'астана', 'акмола': 'астана', 'целиноград': 'астана' }
 export function searchPlaces(query: string, limit = 10, opts: { country?: string } = {}): Place[] {
   // «Город, регион, страна»: первая часть — название, остальные — уточнения (штат/область/страна/район).
   const parts = query.split(/[,;]/).map(norm).filter(Boolean)
@@ -71,5 +74,10 @@ export function nearestPlace(lat: number, lon: number): Place {
   const cl = Math.cos(lat * Math.PI / 180)
   for (const r of D.rows) { const dy = r[5] - lat, dx = (r[6] - lon) * cl; const d = dx * dx + dy * dy; if (d < bd) { bd = d; best = r } }
   return toPlace(best)
+}
+/** Пункт по id GeoNames (для проверки выбора из подсказок на сервере). */
+export function placeById(id: number): Place | null {
+  const r = D.rows.find((x) => x[0] === id)
+  return r ? toPlace(r) : null
 }
 export const GEO_ATTRIBUTION = 'Данные о населённых пунктах: GeoNames (geonames.org), лицензия CC BY 4.0'

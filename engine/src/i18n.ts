@@ -43,12 +43,12 @@ export const ANGLE_NAMES: L<{ asc: string; mc: string; mcShort: string }> = {
 }
 export const DIGNITY_NAMES: L<Record<DignityKind, string>> = {
   ru: { domicile: 'в обители', exaltation: 'в экзальтации', detriment: 'в изгнании', fall: 'в падении', peregrine: 'без основных достоинств' },
-  kk: { domicile: 'өз мекенінде', exaltation: 'асқақтауда', detriment: 'қуғында', fall: 'құлдырауда', peregrine: 'негізгі күші жоқ' },
+  kk: { domicile: 'өз мекенінде', exaltation: 'өрлеуде', detriment: 'жат мекенде', fall: 'әлсіреуде', peregrine: 'негізгі күші жоқ' },
   en: { domicile: 'in domicile', exaltation: 'in exaltation', detriment: 'in detriment', fall: 'in fall', peregrine: 'peregrine' },
 }
 export const ASPECT_NAMES: L<Record<AspectKind, string>> = {
   ru: { conjunction: 'соединение', sextile: 'секстиль', square: 'квадрат', trine: 'трин', opposition: 'оппозиция', semisextile: 'полусекстиль', semisquare: 'полуквадрат', sesquiquadrate: 'полутораквадрат', quincunx: 'квинконс', quintile: 'квинтиль', biquintile: 'биквинтиль' },
-  kk: { conjunction: 'қосылу', sextile: 'секстиль', square: 'квадрат', trine: 'трин', opposition: 'оппозиция', semisextile: 'жарты секстиль', semisquare: 'жарты квадрат', sesquiquadrate: 'бір жарым квадрат', quincunx: 'квинконс', quintile: 'квинтиль', biquintile: 'биквинтиль' },
+  kk: { conjunction: 'тоғысу', sextile: 'секстиль', square: 'квадрат', trine: 'трин', opposition: 'оппозиция', semisextile: 'жарты секстиль', semisquare: 'жарты квадрат', sesquiquadrate: 'бір жарым квадрат', quincunx: 'квинконс', quintile: 'квинтиль', biquintile: 'биквинтиль' },
   en: { conjunction: 'conjunction', sextile: 'sextile', square: 'square', trine: 'trine', opposition: 'opposition', semisextile: 'semi-sextile', semisquare: 'semi-square', sesquiquadrate: 'sesquiquadrate', quincunx: 'quincunx', quintile: 'quintile', biquintile: 'biquintile' },
 }
 export const ELEMENT_NAMES: L<Record<'fire' | 'earth' | 'air' | 'water', string>> = {
@@ -58,7 +58,7 @@ export const ELEMENT_NAMES: L<Record<'fire' | 'earth' | 'air' | 'water', string>
 }
 export const MODALITY_NAMES: L<Record<'cardinal' | 'fixed' | 'mutable', string>> = {
   ru: { cardinal: 'Кардинальный', fixed: 'Фиксированный', mutable: 'Мутабельный' },
-  kk: { cardinal: 'Кардинал', fixed: 'Тұрақты', mutable: 'Өзгермелі' },
+  kk: { cardinal: 'Кардиналды', fixed: 'Тұрақты', mutable: 'Өзгермелі' },
   en: { cardinal: 'Cardinal', fixed: 'Fixed', mutable: 'Mutable' },
 }
 /** Фазы Луны в порядке chart.moonPhase.index (0 — новолуние) */
@@ -125,7 +125,7 @@ export const REPORT_UI: L<{
 /** Таро: масти, ранги, стихии */
 export const SUIT_NAMES: L<Record<'wands' | 'cups' | 'swords' | 'pentacles', string>> = {
   ru: { wands: 'Жезлы', cups: 'Кубки', swords: 'Мечи', pentacles: 'Пентакли' },
-  kk: { wands: 'Таяқтар', cups: 'Тостағандар', swords: 'Семсерлер', pentacles: 'Пентакльдер' },
+  kk: { wands: 'Асатаяқтар', cups: 'Тостағандар', swords: 'Семсерлер', pentacles: 'Пентакльдер' },
   en: { wands: 'Wands', cups: 'Cups', swords: 'Swords', pentacles: 'Pentacles' },
 }
 export const SUIT_SPHERES: L<Record<'wands' | 'cups' | 'swords' | 'pentacles', string>> = {
@@ -135,6 +135,6 @@ export const SUIT_SPHERES: L<Record<'wands' | 'cups' | 'swords' | 'pentacles', s
 }
 export const RANK_NAMES: L<string[]> = {
   ru: ['', 'Туз', 'Двойка', 'Тройка', 'Четвёрка', 'Пятёрка', 'Шестёрка', 'Семёрка', 'Восьмёрка', 'Девятка', 'Десятка', 'Паж', 'Рыцарь', 'Королева', 'Король'],
-  kk: ['', 'Тұз', 'Екілік', 'Үштік', 'Төрттік', 'Бестік', 'Алтылық', 'Жетілік', 'Сегіздік', 'Тоғыздық', 'Ондық', 'Жасауыл', 'Сері', 'Патшайым', 'Патша'],
+  kk: ['', 'Туз', 'Екілік', 'Үштік', 'Төрттік', 'Бестік', 'Алтылық', 'Жетілік', 'Сегіздік', 'Тоғыздық', 'Ондық', 'Паж', 'Рыцарь', 'Патшайым', 'Патша'],
   en: ['', 'Ace', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Page', 'Knight', 'Queen', 'King'],
 }
