@@ -147,10 +147,10 @@ export const en: Dict = {
     tone: {
       '1': 'A good day to start what you have been putting off: the first call, the first draft, the first "yes".',
       '2': 'A day for agreements. Listen more than you talk, and look for the people going your way.',
-      '3': 'A day of words and ease. Write, tell, invite: what you say today is easily picked up.',
+      '3': 'A day of words and ease. Write, tell, invite: what you say today lands easily.',
       '4': 'A day for order. Finish, count, put things in place: dull work pays off today.',
       '5': 'A day of change and unexpected turns. Leave room in the plan for chance.',
-      '6': 'A day for the people close to you. Home, family, and promises that are overdue.',
+      '6': 'A day for the people close to you. Home, family and overdue promises.',
       '7': 'A quiet day. Better to think it through than to rush a decision.',
       '8': 'A day for business and money. Good for negotiations, accounts and firm decisions.',
       '9': 'A day of endings. Tie up loose ends, settle debts, let go of what has run its course.',
