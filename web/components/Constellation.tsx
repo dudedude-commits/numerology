@@ -49,7 +49,7 @@ export default function Constellation({ sky, className = '', label, lang = 'ru' 
     let raf = 0
     const draw = (ms: number) => {
       const t = reduce ? 99 : (ms - t0) / 1000
-      const ring = Math.min(1, t / 1.6), starIn = Math.min(1, Math.max(0, (t - 0.8) / 1.2)), thread = Math.min(1, Math.max(0, (t - 1.6) / 1.8))
+      const ring = Math.min(1, t / 1), starIn = Math.min(1, Math.max(0, (t - 0.5) / 0.8)), thread = Math.min(1, Math.max(0, (t - 1) / 1.1))
       const focus = focusRef.current
       g.clearRect(0, 0, W, H)
       for (const d of dust) { g.fillStyle = `rgba(230,220,255,${d.a * (0.75 + 0.25 * Math.sin(ms / 900 + d.x))})`; g.fillRect(d.x, d.y, d.s, d.s) }
@@ -113,12 +113,12 @@ export default function Constellation({ sky, className = '', label, lang = 'ru' 
       let best: Star | null = null, bd = 22
       for (const s of stars) { const d = Math.min(Math.hypot(s.x - x, s.y - y), Math.hypot(s.lx - x, s.ly - y)); if (d < bd) { bd = d; best = s } }
       focusRef.current = best?.p.id ?? null
-      setTip(best ? { x: best.x, y: best.y, p: best.p } : null)
+      setTip(best ? { x: Math.min(Math.max(best.x, 95), W - 95), y: best.y, p: best.p } : null)
       if (reduce) raf = requestAnimationFrame(draw)
     }
     const leave = () => { focusRef.current = null; setTip(null) }
-    el.addEventListener('pointermove', hit); el.addEventListener('pointerleave', leave)
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); el.removeEventListener('pointermove', hit); el.removeEventListener('pointerleave', leave) }
+    el.addEventListener('pointermove', hit); el.addEventListener('pointerdown', hit); el.addEventListener('pointerleave', leave)
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); el.removeEventListener('pointermove', hit); el.removeEventListener('pointerdown', hit); el.removeEventListener('pointerleave', leave) }
   }, [sky])
 
   const desc = sky.points.filter((p) => !HIDE.has(p.id)).map((p) => `${p.name} ${p.deg}${p.house ? `, ${t.house(p.house)}` : ''}`).join('; ')

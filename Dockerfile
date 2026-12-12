@@ -15,6 +15,11 @@ RUN cd engine && npm run build && npm prune --omit=dev
 COPY web/package.json web/package-lock.json web/
 RUN cd web && npm ci
 COPY web web
+# Переменные NEXT_PUBLIC_* Next вшивает при сборке, поэтому они передаются как build-args
+ARG NEXT_PUBLIC_SITE_URL=https://mailnew.kz
+ARG NEXT_PUBLIC_LIVE_LANGS=ru,kk,en
+ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
+    NEXT_PUBLIC_LIVE_LANGS=$NEXT_PUBLIC_LIVE_LANGS
 RUN cd web && npm run build && npm prune --omit=dev && rm -rf .next/cache .data
 
 

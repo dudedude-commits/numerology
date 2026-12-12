@@ -68,6 +68,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         <footer className="foot">
           <p>{t.disclaimer}</p>
           <p>{h.engineNote} {h.geonames}</p>
+          {lang === 'ru' && <p><Link href="/znachenie">{t.footer.meanings}</Link> · <Link href="/chislo-sudby">{t.footer.destiny}</Link></p>}
         </footer>
       </main>
     </>

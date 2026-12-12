@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from 'next'
 import { notFound } from 'next/navigation'
 import { Unbounded, Golos_Text, Noto_Sans_Symbols } from 'next/font/google'
 import { LANGS, isLang, getDict } from '@/i18n'
-import { buildMetadata } from '@/lib/seo'
+import { buildMetadata, ldOrganization, ldWebSite, SITE_URL } from '@/lib/seo'
+import JsonLd from '@/components/JsonLd'
 import '../globals.css'
 
 // cyrillic-ext — казахские буквы Ә Ғ Қ Ң Ө Ұ Ү Һ І
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   if (!isLang(lang)) return {}
   const t = getDict(lang).meta
   return {
-    metadataBase: new URL(process.env.PUBLIC_URL || 'http://localhost:3000'),
+    metadataBase: new URL(SITE_URL),
     ...buildMetadata({ lang, path: '/', title: t.title, description: t.description }),
   }
 }
@@ -29,7 +30,10 @@ export default async function RootLayout({ children, params }: { children: React
   if (!isLang(lang)) notFound()
   return (
     <html lang={lang} className={`${display.variable} ${text.variable} ${glyphs.variable}`}>
-      <body>{children}</body>
+      <body>
+        <JsonLd data={[ldOrganization([], '/icon.png'), ldWebSite(lang)]} />
+        {children}
+      </body>
     </html>
   )
 }

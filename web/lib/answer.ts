@@ -27,7 +27,7 @@ const signOfLon = (lon: number) => (['aries', 'taurus', 'gemini', 'cancer', 'leo
 const PHASE_FITS: Record<QuizAnswers['phase'], number[]> = { start: [1, 3, 5, 11], stuck: [4, 7, 2], crisis: [9, 8, 22], rise: [8, 1, 3, 22], end: [9, 7, 6] }
 const DECIDE_FIT: Record<QuizAnswers['decide'], string[]> = { head: ['air', 'earth'], heart: ['water', 'fire'], fast: ['fire', 'air'], delay: ['earth', 'water'], others: ['air', 'water'] }
 
-export interface Answer { topic: Topic; topicTitle: string; heard: string[]; paragraphs: string[]; basis: string[] }
+export interface Answer { topic: Topic; topicTitle: string; topicAcc: string; heard: string[]; note?: string; free: string[]; paragraphs: string[]; basis: string[]; pyText: string }
 
 export function answerQuiz(q: QuizAnswers, r: FullReport, lang: Lang = 'ru'): Answer {
   const X = ANSWER_TEXT[lang]
@@ -39,6 +39,8 @@ export function answerQuiz(q: QuizAnswers, r: FullReport, lang: Lang = 'ru'): An
   const paragraphs: string[] = []
   const basis: string[] = []
   const keyIds = new Set<string>(T.planets)
+  const note = q.note?.trim() || undefined
+  if (note) paragraphs.push(X.noteLine(note, TT.title))
 
   // 1. Хозяин главного дома темы
   if (ch.houses) {
@@ -100,13 +102,17 @@ export function answerQuiz(q: QuizAnswers, r: FullReport, lang: Lang = 'ru'): An
   ts.slice(0, 4).forEach((t) => basis.push(X.basisTransit(X.date(t.dateISO), X.name(t.transiting), ASPECT_NAMES[lang][t.aspect], X.name(t.natal))))
 
   // 5. Что сказали вы — и что говорит карта
-  paragraphs.push(...mirror(q, r, ch, lang))
+  const mir = mirror(q, r, ch, lang)
+  paragraphs.push(...mir)
 
   // 6. Итог
   const lp = r.numerology.pythagorean.lifePath.value
   paragraphs.push(X.summary(closing(topic, kp, ch, lang), lp, X.lpHint[lp] ?? X.lpDefault))
   const heard = (['focus', 'phase', 'decide', 'fear', 'hope'] as const).map((k) => label(k, q[k], lang))
-  return { topic, topicTitle: TT.title, heard, paragraphs, basis }
+  // Бесплатная часть: ваш вопрос, главный вывод по теме и связь с тем, что человек рассказал о себе.
+  const free = paragraphs.slice(0, (note ? 1 : 0) + (ch.houses ? 1 : 2))
+  free.push(mir[0])
+  return { topic, topicTitle: TT.title, topicAcc: TT.acc, heard, note, free, paragraphs, basis, pyText: X.pyText[py] ?? X.pyDefault }
 }
 
 function closing(topic: Topic, kp: { id: string; dignity?: { score: number } }[], ch: NatalChart, lang: Lang) {

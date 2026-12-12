@@ -7,7 +7,6 @@ on:
   push:
     branches:
       - main
-      - claude/project-thread-2ty2ob   # текущая ветка сайта; убрать после слияния в main
     paths:
       - 'web/**'
       - 'engine/**'
@@ -46,6 +45,9 @@ jobs:
           context: .
           push: true
           platforms: linux/amd64
+          build-args: |
+            NEXT_PUBLIC_SITE_URL=${{ vars.NEXT_PUBLIC_SITE_URL || 'https://mailnew.kz' }}
+            NEXT_PUBLIC_LIVE_LANGS=${{ vars.NEXT_PUBLIC_LIVE_LANGS || 'ru,kk,en' }}
           tags: |
             ${{ env.IMAGE }}:latest
             ${{ env.IMAGE }}:sha-${{ github.sha }}

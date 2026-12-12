@@ -25,7 +25,7 @@ export async function POST(req: Request, { params }: Ctx) {
     const inv = await createInvoice(o, origin, lang)
     await updateOrder(id, (x) => ({ ...x, status: x.status === 'awaiting_confirmation' ? x.status : 'pending', payment: { provider: inv.provider, externalId: inv.externalId, payUrl: inv.payUrl, createdAt: new Date().toISOString() } }))
     const qrSvg = inv.qrImageUrl ? null : inv.payUrl ? await QRCode.toString(inv.payUrl, { type: 'svg', margin: 0, color: { dark: '#120d0a', light: '#00000000' }, errorCorrectionLevel: 'M' }) : null
-    return NextResponse.json({ mode: paymentMode(), amount: PRICE_KZT, payUrl: inv.payUrl, qrSvg, qrImageUrl: inv.qrImageUrl ?? null, note: inv.note, status: o.status === 'awaiting_confirmation' ? o.status : 'pending' })
+    return NextResponse.json({ mode: paymentMode(), amount: PRICE_KZT, payUrl: inv.payUrl, qrSvg, qrImageUrl: inv.qrImageUrl ?? null, note: inv.note, merchant: process.env.MERCHANT_NAME || 'ИП BATASH', support: (process.env.SUPPORT_WHATSAPP || '77714294626').replace(/\D/g, ''), status: o.status === 'awaiting_confirmation' ? o.status : 'pending' })
   } catch (e) {
     return NextResponse.json({ error: (e as Error).message }, { status: 503 })
   }
