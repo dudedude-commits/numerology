@@ -89,7 +89,7 @@ export default function ReadingView({ data, paid, pay, paidAt, sample = false, l
                 {s.items.map((it) => (
                   <div className="item" key={it.key}>
                     <h4>{it.title}{it.value && <small>{it.value}</small>}</h4>
-                    <p>{it.text}</p>
+                    {it.text.split(/\n\s*\n/).map((x, k) => <p key={k}>{x}</p>)}
                     <cite>{it.source}</cite>
                   </div>
                 ))}

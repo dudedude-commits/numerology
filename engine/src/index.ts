@@ -4,6 +4,7 @@
  * дома — совпадение со Swiss Ephemeris в пределах 2.5″, включая полярные широты. 45 эталонных карт Astro-Databank
  * совпадают до округления в 1′ (validate/compare-etalons.mjs).
  */
+export * from './deep.js'
 export * from './astro/time.js'
 export * from './astro/bodies.js'
 export * from './astro/houses.js'

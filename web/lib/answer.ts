@@ -1,5 +1,5 @@
 import 'server-only'
-import { ASPECTS, ASPECT_NAMES, DOMICILE, DIGNITY_NAMES, type NatalChart } from '@numerology/engine'
+import { ASPECTS, ASPECT_NAMES, DOMICILE, DIGNITY_NAMES, deep, type NatalChart } from '@numerology/engine'
 import type { FullReport } from './engine'
 import { deg } from './engine'
 import { label, type QuizAnswers, type Topic } from './quiz'
@@ -30,7 +30,7 @@ const DECIDE_FIT: Record<QuizAnswers['decide'], string[]> = { head: ['air', 'ear
 export interface Answer { topic: Topic; topicTitle: string; topicAcc: string; heard: string[]; note?: string; free: string[]; paragraphs: string[]; basis: string[]; pyText: string }
 
 export function answerQuiz(q: QuizAnswers, r: FullReport, lang: Lang = 'ru'): Answer {
-  const X = ANSWER_TEXT[lang]
+  const X = ANSWER_TEXT[lang], D = deep(lang)
   const topic = q.focus
   const T = TOPICS[topic], TT = X.topics[topic]
   const ch = r.chart as NatalChart
@@ -55,6 +55,9 @@ export function answerQuiz(q: QuizAnswers, r: FullReport, lang: Lang = 'ru'): An
       basis.push(X.basisRuler(h, X.name(ruler), pos(rp.lon), rp.house))
     }
     paragraphs.push(s)
+    // развёрнуто: что значит, что хозяин дома темы стоит в этом доме (платная часть)
+    const rd = rp?.house ? D.topicRuler(topic, rp.house) : undefined
+    if (rd) paragraphs.push(...rd.split(/\n\s*\n/))
 
     // 2. Планеты в домах темы
     const inside = ch.points.filter((p) => p.house && T.houses.includes(p.house) && X.planetGift[p.id])
@@ -98,6 +101,8 @@ export function answerQuiz(q: QuizAnswers, r: FullReport, lang: Lang = 'ru'): An
   if (hard.length) ys += X.hardWindows(hard.map(win))
   if (!good.length && !hard.length) ys += X.quietYear
   paragraphs.push(ys)
+  const yd = D.topicYear(topic, py)
+  if (yd) paragraphs.push(...yd.split(/\n\s*\n/))
   basis.push(X.basisYear(year, py))
   ts.slice(0, 4).forEach((t) => basis.push(X.basisTransit(X.date(t.dateISO), X.name(t.transiting), ASPECT_NAMES[lang][t.aspect], X.name(t.natal))))
 
