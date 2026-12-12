@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>B — Астролябия</title>
+<link rel="stylesheet" href="fonts.css">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;color:#efe2c2;font-family:'Golos Text',sans-serif;
+    background:radial-gradient(90% 80% at 62% 50%,#16204a 0%,#0b1130 45%,#060818 100%)}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+  .copy{position:fixed;left:6vw;top:50%;transform:translateY(-50%);max-width:32rem;z-index:2}
+  h1{font-family:Forum,serif;font-weight:400;font-size:clamp(3.2rem,5.8vw,5.4rem);line-height:1;margin:0 0 1.6rem;letter-spacing:.01em;color:#f1e3bd}
+  p{color:#b9b6c8;font-size:1.12rem;line-height:1.65;margin:0 0 2.2rem;max-width:27rem}
+  a{display:inline-flex;padding:1rem 1.8rem;border-radius:4px;background:linear-gradient(180deg,#d9b265,#a77b2f);color:#1a1206;text-decoration:none;font-size:1.05rem;font-weight:500;box-shadow:0 12px 28px -12px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,240,200,.6)}
+  .meta{margin-top:2.2rem;color:#8b8aa3;font-size:.9rem}
+</style></head><body>
+<div class="copy">
+  <h1>Ваше небо на латунной астролябии</h1>
+  <p>Назовите имя, день, час и место рождения. Кольца повернутся и встанут так, как стояли планеты в минуту вашего рождения, а потом астролябия задаст пять вопросов и ответит.</p>
+  <a href="#">Повернуть кольца</a>
+  <div class="meta">Расчёт по теориям VSOP87 и ELP, сверено с NASA JPL</div>
+</div>
+<script type="module">
+import * as THREE from 'three'
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+import { SKY, SIGNS, GLYPH, ang } from './chart.js'
+await document.fonts.load('40px "Noto Sans Symbols"'); await document.fonts.load('40px Forum')
+
+const W = innerWidth, H = innerHeight
+const r = new THREE.WebGLRenderer({ antialias: true, alpha: true })
+r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(W, H); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.85
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap
+document.body.appendChild(r.domElement)
+const scene = new THREE.Scene()
+const pm = new THREE.PMREMGenerator(r); scene.environment = pm.fromScene(new RoomEnvironment(), 0.03).texture; scene.environmentIntensity = 0.55
+const cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 100); cam.position.set(-0.4, 4.4, 8.6); cam.lookAt(1.2, 0.2, 0)
+
+// гравировка по латуни: canvas → map (тёмные линии) + bump
+function engraving(size, draw) {
+  const c = document.createElement('canvas'); c.width = c.height = size; const g = c.getContext('2d')
+  g.fillStyle = '#fff'; g.fillRect(0, 0, size, size); g.translate(size / 2, size / 2); g.scale(size / 1000, size / 1000)
+  g.strokeStyle = '#000'; g.fillStyle = '#000'; g.textAlign = 'center'; g.textBaseline = 'middle'; draw(g)
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 8; return t
+}
+const P = (lon, rr) => { const a = ang(lon); return [rr * Math.cos(a), rr * Math.sin(a)] }
+// плоское кольцо с фаской; UV = планарная проекция (для гравировки)
+function ring(R0, R1, depth, mat) {
+  const s = new THREE.Shape(); s.absarc(0, 0, R1, 0, Math.PI * 2)
+  if (R0 > 0) { const h = new THREE.Path(); h.absarc(0, 0, R0, 0, Math.PI * 2, true); s.holes.push(h) }
+  const geo = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 4, curveSegments: 180 })
+  const pos = geo.attributes.position, uv = geo.attributes.uv
+  for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i) / (2 * R1) + 0.5, pos.getY(i) / (2 * R1) + 0.5)
+  const m = new THREE.Mesh(geo, mat); m.rotation.x = -Math.PI / 2; m.castShadow = m.receiveShadow = true; return m
+}
+const brass = (map, opts = {}) => new THREE.MeshStandardMaterial({ color: 0xb08440, metalness: 1, roughness: 0.42, map, bumpMap: map, bumpScale: -1.2, ...opts })
+
+// основание (матер) с кругом домов
+const RM = 2.25
+const materT = engraving(2048, (g) => {
+  g.lineWidth = 2; g.beginPath(); g.arc(0, 0, 470, 0, 7); g.stroke()
+  g.lineWidth = 1.2; for (const rr of [300, 170]) { g.beginPath(); g.arc(0, 0, rr, 0, 7); g.stroke() }
+  SKY.cusps.forEach((c, i) => { const [x1, y1] = P(c, 170), [x2, y2] = P(c, 470); g.lineWidth = i % 3 === 0 ? 3 : 1.2; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke()
+    const nx = SKY.cusps[(i + 1) % 12]; const mid = c + ((((nx - c) % 360) + 360) % 360) / 2; const [x, y] = P(mid, 235); g.font = '34px Forum'; g.fillText(['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][i], x, y) })
+  // орнамент
+  for (let i = 0; i < 72; i++) { const a = i / 72 * Math.PI * 2; g.beginPath(); g.arc(150 * Math.cos(a), 150 * Math.sin(a), 3, 0, 7); g.fill() }
+})
+const mater = ring(0, RM, 0.08, brass(materT, { color: 0xb88a3c, roughness: 0.38 })); scene.add(mater)
+// лимб: кольцо знаков и градусов (вращается при появлении)
+const limbT = engraving(2048, (g) => {
+  g.lineWidth = 2.5; for (const rr of [496, 400]) { g.beginPath(); g.arc(0, 0, rr, 0, 7); g.stroke() }
+  for (let i = 0; i < 360; i++) { const L = i % 10 === 0 ? 26 : i % 5 === 0 ? 16 : 8; const [x1, y1] = P(i, 496), [x2, y2] = P(i, 496 - L); g.lineWidth = i % 5 ? 1.2 : 2; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke() }
+  for (let i = 0; i < 12; i++) { const [x1, y1] = P(i * 30, 400), [x2, y2] = P(i * 30, 470); g.lineWidth = 2; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); const [x, y] = P(i * 30 + 15, 436); g.font = '54px "Noto Sans Symbols"'; g.fillText(SIGNS[i], x, y) }
+})
+const limb = ring(RM * 0.8, RM, 0.06, brass(limbT, { color: 0xd4a656, roughness: 0.26 })); limb.position.y = 0.1; scene.add(limb)
+
+// ретэ: ажурная решётка — планеты как указатели-языки пламени с камнями, аспекты как латунная проволока
+const rete = new THREE.Group(); rete.position.y = 0.2; scene.add(rete)
+const wireM = new THREE.MeshStandardMaterial({ color: 0xe0b86a, metalness: 1, roughness: 0.22 })
+const ruby = new THREE.MeshPhysicalMaterial({ color: 0x9b1520, roughness: 0.08, metalness: 0, transmission: 0.35, thickness: 0.3, ior: 1.7, clearcoat: 1 })
+const sapph = new THREE.MeshPhysicalMaterial({ color: 0xcbd3e6, roughness: 0.05, metalness: 0.1, transmission: 0.5, thickness: 0.3, ior: 1.6, clearcoat: 1 })
+const RI = RM * 0.555
+const by = Object.fromEntries(SKY.pts.map((p) => [p.id, p]))
+const at = (lon, rr, y = 0) => { const a = ang(lon); return new THREE.Vector3(rr * Math.cos(a), y, rr * Math.sin(a)) }
+const innerRing = new THREE.Mesh(new THREE.TorusGeometry(RI, 0.022, 12, 200), wireM); innerRing.rotation.x = Math.PI / 2; rete.add(innerRing)
+for (const a of SKY.asp) {
+  if (a.n === 'neutral') continue
+  const p1 = at(by[a.a].lon, RI), p2 = at(by[a.b].lon, RI), mid = p1.clone().add(p2).multiplyScalar(0.42); mid.y = 0.04
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(p1, mid, p2), 40, a.n === 'tense' ? 0.016 : 0.01, 8), a.n === 'tense' ? new THREE.MeshStandardMaterial({ color: 0x8e1a1f, metalness: 0.6, roughness: 0.35 }) : wireM)
+  tube.castShadow = true; rete.add(tube)
+}
+// указатели планет
+const glyphTex = {}
+for (const p of SKY.pts) {
+  const tip = at(p.lon, RM * 0.79, 0.02)
+  const base = at(p.lon, RI, 0.02)
+  const dir = tip.clone().sub(base); const len = dir.length()
+  const s = new THREE.Shape(); s.moveTo(-0.05, 0); s.quadraticCurveTo(-0.07, len * 0.55, 0, len); s.quadraticCurveTo(0.07, len * 0.55, 0.05, 0); s.lineTo(-0.05, 0)
+  const geo = new THREE.ExtrudeGeometry(s, { depth: 0.02, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.008, bevelSegments: 2 })
+  const m = new THREE.Mesh(geo, wireM); m.castShadow = true
+  m.rotation.x = -Math.PI / 2; m.position.copy(base)
+  m.rotation.z = Math.atan2(dir.z, dir.x) * -1 - Math.PI / 2
+  rete.add(m)
+  // камень у основания
+  const gem = new THREE.Mesh(new THREE.SphereGeometry(0.06, 24, 16), p.id === 'sun' || p.id === 'mars' ? ruby : sapph); gem.scale.y = 0.55; gem.position.copy(base); gem.position.y = 0.06; rete.add(gem)
+  // медальон со знаком планеты
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#000'; g.font = '84px "Noto Sans Symbols"'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(GLYPH[p.id] ?? '•', 64, 70)
+  const t = new THREE.CanvasTexture(c)
+  const med = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.03, 40), [wireM, new THREE.MeshStandardMaterial({ color: 0xe8c47a, metalness: 1, roughness: 0.3, alphaMap: null, bumpMap: t, bumpScale: 2, map: (() => { const cc = document.createElement('canvas'); cc.width = cc.height = 128; const gg = cc.getContext('2d'); gg.fillStyle = '#fff'; gg.fillRect(0, 0, 128, 128); gg.drawImage(c, 0, 0); return new THREE.CanvasTexture(cc) })() }), wireM])
+  med.position.copy(at(p.lon, RM * 0.67, 0.07)); med.castShadow = true; rete.add(med)
+}
+// алидада (линейка) через ASC
+const alid = new THREE.Mesh(new THREE.BoxGeometry(RM * 2.05, 0.03, 0.09), wireM); alid.position.y = 0.32; alid.rotation.y = -ang(SKY.asc); alid.castShadow = true; scene.add(alid)
+const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.14, 32), wireM); pin.position.y = 0.36; scene.add(pin)
+
+// свет: тёплый софит сверху-слева, холодный контровой
+const key = new THREE.SpotLight(0xffd7a0, 90, 30, 0.42, 0.7, 1.4); key.position.set(-3, 7, 4); key.target.position.set(3.0, 0, 0); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); scene.add(key, key.target)
+const rim = new THREE.DirectionalLight(0x7e9cff, 1.4); rim.position.set(6, 2, -6); scene.add(rim)
+scene.add(new THREE.AmbientLight(0x202a55, 0.6))
+const astro = new THREE.Group(); [mater, limb, rete, alid, pin].forEach((o) => astro.add(o)); astro.position.set(3.0, 0, 0.3); astro.rotation.x = 0.05; scene.add(astro)
+const shadowCatcher = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.45 })); shadowCatcher.rotation.x = -Math.PI / 2; shadowCatcher.position.y = -0.02; shadowCatcher.receiveShadow = true; scene.add(shadowCatcher)
+
+// звёздная пыль
+const N = 900, g = new THREE.BufferGeometry(), arr = new Float32Array(N * 3)
+for (let i = 0; i < N; i++) { arr[i * 3] = (Math.random() - .5) * 26; arr[i * 3 + 1] = Math.random() * 10 - 2; arr[i * 3 + 2] = -6 - Math.random() * 8 }
+g.setAttribute('position', new THREE.BufferAttribute(arr, 3))
+scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xe9e2ff, size: 0.03, transparent: true, opacity: .7, depthWrite: false })))
+
+const t0 = performance.now()
+function loop(ms) {
+  const t = (ms - t0) / 1000
+  const ease = 1 - Math.pow(1 - Math.min(1, t / 4), 4)
+  limb.rotation.z = (1 - ease) * 2.4
+  rete.rotation.y = (1 - ease) * -1.6
+  astro.rotation.y = Math.sin(t * 0.15) * 0.06
+  r.render(scene, cam); requestAnimationFrame(loop)
+}
+requestAnimationFrame(loop)
+</script></body></html>

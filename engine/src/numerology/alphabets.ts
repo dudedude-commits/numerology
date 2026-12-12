@@ -13,7 +13,7 @@ export const CHALDEAN: Alphabet = {
   vowels: 'AEIOU',
 }
 export const RUSSIAN: Alphabet = {
-  id: 'russian', name: 'Русская (порядок алфавита, циклом 1–9)', source: 'Русская нумерологическая традиция (цикл по алфавиту из 33 букв)',
+  id: 'russian', name: 'Русская (порядок алфавита, циклом 1–9)', source: 'Цикл 1–9 по алфавиту из 33 букв (Ё = 7, Ъ = 1, Ь = 3): вариант, приводимый в русской популярной литературе (напр. у М. Владича). В других изданиях Ъ и Ь не имеют чисел или используется 32-буквенный алфавит без Ё',
   values: cyc('АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ'), vowels: 'АЕЁИОУЫЭЮЯ',
 }
 /** Транслитерация по ICAO Doc 9303 (загранпаспорт РФ, приказ МВД с 2014 г.). */
@@ -21,4 +21,4 @@ export const ICAO: Record<string, string> = {
   А: 'A', Б: 'B', В: 'V', Г: 'G', Д: 'D', Е: 'E', Ё: 'E', Ж: 'ZH', З: 'Z', И: 'I', Й: 'I', К: 'K', Л: 'L', М: 'M', Н: 'N', О: 'O', П: 'P', Р: 'R', С: 'S', Т: 'T', У: 'U', Ф: 'F', Х: 'KH', Ц: 'TS', Ч: 'CH', Ш: 'SH', Щ: 'SHCH', Ъ: 'IE', Ы: 'Y', Ь: '', Э: 'E', Ю: 'IU', Я: 'IA',
 }
 export const isCyrillic = (s: string) => /[А-ЯЁа-яё]/.test(s)
-export function transliterateICAO(s: string): string { return [...s.toUpperCase()].map((c) => ICAO[c] ?? c).join('') }
+export function transliterateICAO(s: string): string { return [...s.toUpperCase().normalize('NFC')].map((c) => ICAO[c] ?? c).join('') }
