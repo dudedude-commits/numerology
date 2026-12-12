@@ -126,7 +126,7 @@ export const en: Dict = {
     recipient: (name: string) => `Recipient in Kaspi: ${name}`,
     saveLink: 'Save the link to this page: after payment, your reading remains available at this link for a year.',
     copyLink: 'Copy link', copied: 'Link copied',
-    guarantee: 'Money-back guarantee: if you have not opened the full reading within 24 hours of payment, we will refund you in full on request: just message us on WhatsApp.',
+    guarantee: 'Money-back guarantee: if you have not opened the full reading within 24 hours of payment, we will refund you in full on request. Just message us on WhatsApp.',
     help: 'A question about payment?', whatsapp: 'Message us on WhatsApp',
     night: 'If you paid late in the evening, the reading will open in the morning at this same link.',
     testPay: 'Make a test payment',
