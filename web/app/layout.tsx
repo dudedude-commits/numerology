@@ -7,6 +7,7 @@ const text = Golos_Text({ subsets: ['latin', 'cyrillic'], variable: '--f-text', 
 const glyphs = Noto_Sans_Symbols({ subsets: ['symbols'], weight: ['400', '500'], variable: '--f-glyph', display: 'block' })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.PUBLIC_URL || 'http://localhost:3000'),
   title: 'Зеркало — ваша натальная карта и ответ по ней',
   description: 'Назовите имя, день, час и место рождения и задайте свой вопрос. Мы покажем небо в минуту вашего рождения и ответим по нему.',
 }

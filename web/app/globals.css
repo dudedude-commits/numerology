@@ -27,7 +27,9 @@
 }
 * { box-sizing: border-box; }
 html { background: var(--night); color: var(--pale); -webkit-text-size-adjust: 100%; scrollbar-color: var(--night-3) var(--night); scrollbar-width: thin; }
-body { margin: 0; min-height: 100vh; font-family: var(--f-text), system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url(/img/generated/hero-desktop.webp) center / cover no-repeat; opacity: 0.6; }
+@media (max-aspect-ratio: 3/4) { body::before { background-image: url(/img/generated/hero-mobile.webp); } }
+body { margin: 0; min-height: 100vh; isolation: isolate; font-family: var(--f-text), system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 ::selection { background: rgba(200, 190, 255, 0.35); color: #fff; }
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: var(--night); }
@@ -44,7 +46,7 @@ button { cursor: pointer; }
 
 /* слои: созвездие под дымом, текст над дымом */
 .smoke { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; mix-blend-mode: screen; display: block; }
-.smoke-fallback { background: radial-gradient(80% 60% at 30% 100%, rgba(150, 90, 70, 0.25), transparent 70%), radial-gradient(60% 50% at 80% 10%, rgba(90, 60, 120, 0.3), transparent 70%); }
+.smoke-fallback { background: url(/img/generated/smoke-1.webp) center / 60vmax repeat,  radial-gradient(80% 60% at 30% 100%, rgba(150, 90, 70, 0.25), transparent 70%), radial-gradient(60% 50% at 80% 10%, rgba(90, 60, 120, 0.3), transparent 70%); }
 .lift { position: relative; z-index: 2; }
 .constellation { position: relative; z-index: 0; }
 .constellation canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -128,6 +130,8 @@ button { cursor: pointer; }
 /* ——— что внутри ——— */
 .contents { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: var(--s8) var(--pad); display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: var(--s7); align-items: start; }
 .contents dl { margin: 0; }
+.contents dt .em { float: left; width: 4.2rem; height: 4.2rem; margin: -0.2rem var(--s4) var(--s2) 0; border-radius: 50%; mix-blend-mode: screen; }
+.contents dd { overflow: hidden; }
 .contents dt { font-family: var(--f-display), sans-serif; font-weight: 300; letter-spacing: -0.02em; font-size: 1.2rem; color: var(--pale); padding-top: var(--s5); border-top: 1px solid var(--line); }
 .contents dd { margin: var(--s2) 0 var(--s5); color: var(--mist); }
 .price { font-family: var(--f-display), sans-serif; font-weight: 200; letter-spacing: -0.04em; font-size: clamp(3rem, 6vw, 5rem); line-height: 1; margin: var(--s5) 0 var(--s3); }
