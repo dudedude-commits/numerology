@@ -208,6 +208,7 @@ function numberEntry(k: string): Entry {
   const sections: Section[] = x
     ? [
         { h: 'Символ числа', p: [x.symbol] },
+        ...(x.signs ? [{ h: 'Как узнать это число в себе', p: [x.signs] }] : []),
         { h: 'В равновесии', p: [x.balance] },
         { h: 'Когда этого числа не хватает', p: [x.lack] },
         { h: 'Когда его слишком много', p: [x.excess] },
@@ -237,12 +238,12 @@ function numberEntry(k: string): Entry {
     crumbs: [HOME, HUB, cat('chisla'), [`Число ${k}`, path]],
     source: n.source,
     cta: { href: '/chislo-sudby', label: 'Рассчитать своё число судьбы' },
-    uniqueChars: len(v.text, py, ...(x ? [x.symbol, x.balance, x.lack, x.excess, x.pair, x.love, x.work, x.kin, x.question, x.phrase, x.step] : [])),
+    uniqueChars: len(v.text, py, ...(x ? [x.symbol, x.signs, x.balance, x.lack, x.excess, x.pair, x.love, x.work, x.kin, x.question, x.phrase, x.step] : [])),
   })
 }
 
-type TaroCard = { n: number; name: string; id: string; image: string; meaning: string; reading: string; reversed: string; love: string; work: string; question: string }
-type MatrixEnergy = { name: string; taro: string; core: string; portrait: string; center: string; talent: string; money: string; love: string; tail: string; purpose: string }
+type TaroCard = { n: number; name: string; id: string; image: string; detail: string; meaning: string; reading: string; reversed: string; love: string; work: string; question: string }
+type MatrixEnergy = { name: string; taro: string; core: string; portrait: string; center: string; talent: string; money: string; love: string; tail: string; purpose: string; year: string }
 const TARO_CARDS = Object.entries(TARO as unknown as Record<string, TaroCard | string>).filter((x): x is [string, TaroCard] => typeof x[1] !== 'string')
 const MATRIX_EN = Object.entries(MATRIX as unknown as Record<string, MatrixEnergy | string>).filter((x): x is [string, MatrixEnergy] => typeof x[1] !== 'string')
 const ROMAN = ['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI']
@@ -271,6 +272,7 @@ function taroEntry(slug: string, x: TaroCard): Entry {
     answer: `${x.name} — ${R} карта старших арканов Таро. Ключевые слова: ${day ? day.keywords.join(', ') : ''}.`,
     sections: [
       { h: 'Что изображено на карте', p: [x.image] },
+      { h: 'Деталь, которую легко пропустить', p: [x.detail] },
       { h: 'Смысл карты', p: [x.meaning] },
       { h: 'В раскладе', p: [x.reading] },
       { h: 'Перевёрнутая карта', p: [x.reversed] },
@@ -292,7 +294,7 @@ function taroEntry(slug: string, x: TaroCard): Entry {
     crumbs: [HOME, HUB, cat('taro'), [x.name, path]],
     source: 'свои тексты «Зеркала» по книге А. Э. Уэйта «Иллюстрированный ключ к Таро» (1910); рисунок П. К. Смит (1909), общественное достояние',
     cta: { href: '/tarot', label: 'Вытянуть карту дня' },
-    uniqueChars: len(x.image, x.meaning, x.reading, x.reversed, x.love, x.work, x.question, day?.essence, day?.advice, day?.shadow),
+    uniqueChars: len(x.image, x.detail, x.meaning, x.reading, x.reversed, x.love, x.work, x.question, day?.essence, day?.advice, day?.shadow),
   })
 }
 
@@ -334,7 +336,7 @@ function matrixEntry(k: string, x: MatrixEnergy): Entry {
   const occ = matrixOccurs()
   const can = (q: MatrixPos) => occ[q].has(Number(k))
   const never = (Object.keys(POS_NAME) as MatrixPos[]).filter((q) => !can(q))
-  const pos = (q: MatrixPos, h: string, id: string, text: string): Section[] => (can(q) ? [{ h, id, p: [text] }] : [])
+  const pos = (q: MatrixPos, h: string, id: string, text: string): Section[] => (can(q) && text ? [{ h, id, p: [text] }] : [])
   return finish({
     kind: 'matrix', path, h1, glyph: k, badge,
     title: `${ord(k)} в матрице судьбы (${x.name}): в денежном канале, в любви, в кармическом хвосте — Зеркало`,
@@ -349,6 +351,7 @@ function matrixEntry(k: string, x: MatrixEnergy): Entry {
       ...pos('love', 'На линии отношений', 'lyubov', x.love),
       ...pos('tail', 'В кармическом хвосте', 'hvost', x.tail),
       ...pos('purpose', 'В предназначении', 'prednaznachenie', x.purpose),
+      { h: 'Если это аркан года', id: 'god', p: [x.year] },
       ...(never.length ? [{ h: 'Где этот аркан не выпадает', p: [`При расчёте по дате рождения ${ord(k)} не встречается ${never.map((q) => POS_NAME[q]).join(', ')}: так устроена арифметика метода, где каждая точка — сумма других. Поэтому толкования для ${never.length > 1 ? "этих точек" : "этой точки"} здесь нет.`] }] : []),
       { h: 'Как найти эту точку у себя', p: ['Матрицу считают по дню, месяцу и году рождения: каждое число сводится к аркану от 1 до 22, а остальные точки получаются сложением. Один и тот же аркан читается по-разному в зависимости от точки. Наш калькулятор показывает все точки на схеме и подписывает, какая из них какая.'] },
     ],
@@ -360,7 +363,7 @@ function matrixEntry(k: string, x: MatrixEnergy): Entry {
     crumbs: [HOME, HUB, cat('matrica-sudby'), [ord(k), path]],
     source: 'свои тексты «Зеркала» по открытым описаниям метода Н. Ладини (2006); «карма» здесь — термин метода',
     cta: NATAL_CTA,
-    uniqueChars: len(meaning, x.core, x.portrait, ...(['center', 'talent', 'money', 'love', 'tail', 'purpose'] as MatrixPos[]).filter(can).map((q) => x[q === 'tail' ? 'tail' : q])),
+    uniqueChars: len(meaning, x.core, x.portrait, x.year, ...(['center', 'talent', 'money', 'love', 'tail', 'purpose'] as MatrixPos[]).filter(can).map((q) => x[q === 'tail' ? 'tail' : q])),
   })
 }
 
