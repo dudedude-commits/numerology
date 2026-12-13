@@ -19,6 +19,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 export async function me(token) {
   if (!VIA_FB) return call('GET', '/me', { fields: 'user_id,username', access_token: token })
+  // Задан IG_USER_ID (например, токен системного пользователя портфолио) — берём аккаунт напрямую
+  if (process.env.IG_USER_ID) {
+    const a = await call('GET', `/${process.env.IG_USER_ID}`, { fields: 'id,username', access_token: token })
+    return { user_id: a.id, username: a.username }
+  }
   // Токен страницы: /me — это страница; берём привязанный к ней Instagram
   const page = await call('GET', '/me', { fields: 'instagram_business_account{id,username}', access_token: token })
   const ig = page.instagram_business_account
