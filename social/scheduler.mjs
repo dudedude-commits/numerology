@@ -40,7 +40,7 @@ const schedule = () => JSON.parse(readFileSync(join(HERE, 'schedule.json'), 'utf
 /** Задания на дату: пост дня + статьи из schedule.json */
 function jobsFor(iso) {
   const s = schedule()
-  const jobs = [{ key: `day-${iso}`, time: s.dayPostTime ?? '08:00', build: () => buildDay(iso) }]
+  const jobs = [{ key: `day-${iso}`, time: s.dayTimeOverrides?.[iso] ?? s.dayPostTime ?? '08:00', build: () => buildDay(iso) }]
   for (const a of s.articles.filter((x) => x.date === iso)) {
     const f = join(HERE, 'articles', a.slug + '.json')
     if (!existsSync(f)) { log(`нет статьи ${a.slug}.json`); continue }
@@ -80,8 +80,9 @@ async function tick() {
   if (MODE !== 'on') return
   const state = load()
   for (const j of jobsFor(today)) {
-    if (state.published[j.key]) continue
     const late = m - toMin(j.time)
+    const done = state.published[j.key]
+    if (done && !(done.skipped && late <= LATE_MIN)) continue // пропуск снимается, если время поста перенесли позже
     if (late < 0) continue
     if (late > LATE_MIN) { state.published[j.key] = { skipped: true, at: new Date().toISOString() }; save(state); await notify(`Instagram: пропущен ${j.key} (опоздание ${late} мин)`); continue }
     try {
