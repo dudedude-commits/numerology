@@ -1,3 +1,4 @@
+import { adminFromRequest } from '@/lib/admin'
 import { getOrder, updateOrder } from '@/lib/orders'
 import { buildReadingPdf } from '@/lib/pdf'
 import { sampleOrder } from '@/lib/sample'
@@ -17,7 +18,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     if (!o) return new Response('Not found', { status: 404 })
     if (o.status !== 'paid') return new Response(getDict(lang).pdf.notPaid, { status: 403, headers: { 'content-type': 'text/plain; charset=utf-8' } })
     // скачивание считается открытием разбора (от этого зависит гарантия возврата)
-    if (o.payment && !o.payment.openedAt) await updateOrder(o.id, (x) => ({ ...x, payment: x.payment && { ...x.payment, openedAt: x.payment.openedAt ?? new Date().toISOString() } }))
+    if (o.payment && !o.payment.openedAt && !(await adminFromRequest())) await updateOrder(o.id, (x) => ({ ...x, payment: x.payment && { ...x.payment, openedAt: x.payment.openedAt ?? new Date().toISOString() } }))
     data = { input: o.input, answers: o.answers }; name = o.input.fullName
   }
   const pdf = await buildReadingPdf(data, lang)

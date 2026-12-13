@@ -2,7 +2,7 @@
 // Режимы (переменная IG_MODE): off — ничего не публикует, только готовит картинки (по умолчанию);
 //                              on  — публикует. Включать после одобрения первой недели.
 // Переменные: IG_TOKEN (долгоживущий токен Instagram), IG_PUBLIC_BASE (по умолчанию https://zerkaloneba.com/ig),
-//             IG_DIR (по умолчанию /data/ig), TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID (необязательно: отчёты).
+//             IG_DIR (по умолчанию /data/ig), TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID (необязательно: отчёты; без chat id — владелец бота с /admin).
 // Запуск: node scheduler.mjs           — работает постоянно, проверка раз в минуту
 //         node scheduler.mjs --check   — проверить токен и показать имя аккаунта
 //         node scheduler.mjs --render 2026-12-14 — только подготовить картинки на дату
@@ -30,7 +30,10 @@ const toMin = (hhmm) => { const [h, m] = hhmm.split(':').map(Number); return h *
 const log = (...a) => console.log(new Date().toISOString(), ...a)
 
 async function notify(text) {
-  const { TELEGRAM_BOT_TOKEN: t, TELEGRAM_CHAT_ID: c } = process.env
+  const { TELEGRAM_BOT_TOKEN: t } = process.env
+  // чат: IG_TELEGRAM_CHAT_ID из .env, иначе владелец, привязанный к боту на /admin (сайт кладёт копию в ig/owner-chat.json)
+  let c = process.env.TELEGRAM_CHAT_ID
+  if (!c) try { c = JSON.parse(readFileSync(join(DIR, 'owner-chat.json'), 'utf8')).chatId } catch {}
   if (!t || !c) return
   await fetch(`https://api.telegram.org/bot${t}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: c, text, disable_web_page_preview: true }) }).catch(() => {})
 }
