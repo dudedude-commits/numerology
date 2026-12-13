@@ -1,0 +1,21 @@
+# Автопостинг Instagram «Зеркало неба» (social/scheduler.mjs) — для TrueNAS рядом с сайтом.
+# Собирается из КОРНЯ репозитория: docker build -f Dockerfile.social -t numerology-social .
+# Версия образа Playwright должна совпадать с пакетом playwright ниже.
+FROM mcr.microsoft.com/playwright:v1.63.0-noble
+WORKDIR /app
+ENV TZ=Asia/Almaty IG_DIR=/data/ig
+
+COPY engine/package.json engine/package-lock.json engine/
+RUN cd engine && npm ci
+COPY engine engine
+RUN cd engine && npm run build && npm prune --omit=dev
+
+# Сканы колоды 1909 и шаблоны слайдов
+COPY web/public/tarot/1909 web/public/tarot/1909
+COPY social/package.json social/
+RUN cd social && npm i --omit=dev && npm i --no-save playwright@1.63.0
+COPY social social
+
+VOLUME ["/data/ig"]
+WORKDIR /app/social
+CMD ["node", "scheduler.mjs"]

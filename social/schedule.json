@@ -1,0 +1,66 @@
+{
+  "comment": "Статьи-карусели по датам (время Астаны). Пост «Число и карта дня» выходит каждый день сам, его здесь нет.",
+  "dayPostTime": "08:00",
+  "articles": [
+    {
+      "date": "2026-12-14",
+      "time": "07:00",
+      "slug": "znakomstvo"
+    },
+    {
+      "date": "2026-12-14",
+      "time": "19:00",
+      "slug": "chislo-sudby-za-minutu"
+    },
+    {
+      "date": "2026-12-16",
+      "time": "19:00",
+      "slug": "shut-i-put-geroya-taro"
+    },
+    {
+      "date": "2026-12-18",
+      "time": "19:00",
+      "slug": "zimnee-solncestoyanie-22-dekabrya"
+    },
+    {
+      "date": "2026-12-20",
+      "time": "19:00",
+      "slug": "psihomatrica-pifagora-za-5-minut"
+    },
+    {
+      "date": "2026-12-21",
+      "time": "19:00",
+      "slug": "2027-god-11-master-god"
+    },
+    {
+      "date": "2026-12-22",
+      "time": "19:00",
+      "slug": "solntse-v-kozeroge"
+    },
+    {
+      "date": "2026-12-23",
+      "time": "19:00",
+      "slug": "master-chisla-11-22-33"
+    },
+    {
+      "date": "2026-12-25",
+      "time": "19:00",
+      "slug": "chto-takoe-natalnaya-karta"
+    },
+    {
+      "date": "2026-12-27",
+      "time": "19:00",
+      "slug": "lichnyy-god-2027"
+    },
+    {
+      "date": "2026-12-28",
+      "time": "19:00",
+      "slug": "chislo-9-god-zaversheniy-2026"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "19:00",
+      "slug": "tri-karty-na-novyy-god"
+    }
+  ]
+}

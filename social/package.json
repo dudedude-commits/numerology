@@ -1,0 +1,15 @@
+{
+  "name": "@numerology/social",
+  "private": true,
+  "type": "module",
+  "description": "Instagram «Зеркало неба»: слайды (число и карта дня, статьи-карусели) и автопостинг через Instagram API",
+  "scripts": {
+    "day": "node day.mjs",
+    "article": "node article.mjs",
+    "scheduler": "node scheduler.mjs"
+  },
+  "dependencies": {
+    "@fontsource/golos-text": "^5.1.0",
+    "@fontsource/unbounded": "^5.1.0"
+  }
+}
