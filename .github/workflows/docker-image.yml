@@ -48,7 +48,7 @@ jobs:
           push: true
           platforms: linux/amd64
           build-args: |
-            NEXT_PUBLIC_SITE_URL=${{ vars.NEXT_PUBLIC_SITE_URL || 'https://mailnew.kz' }}
+            NEXT_PUBLIC_SITE_URL=${{ vars.NEXT_PUBLIC_SITE_URL || 'https://zerkaloneba.com' }}
             NEXT_PUBLIC_LIVE_LANGS=${{ vars.NEXT_PUBLIC_LIVE_LANGS || 'ru,kk,en' }}
           tags: |
             ${{ env.IMAGE }}:latest
