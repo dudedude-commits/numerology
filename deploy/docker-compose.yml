@@ -28,6 +28,7 @@ services:
     environment:
       IG_MODE: ${IG_MODE:-off}             # off — только готовит картинки, on — публикует
       IG_TOKEN: ${IG_TOKEN:-}              # долгоживущий токен Instagram (продлевается сам)
+      IG_API: ${IG_API:-instagram}         # instagram (токен IGAA…) или facebook (токен страницы Facebook)
       IG_PUBLIC_BASE: ${IG_PUBLIC_BASE:-https://zerkaloneba.com/ig}
       TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
       TELEGRAM_CHAT_ID: ${IG_TELEGRAM_CHAT_ID:-}  # куда слать отчёты о публикациях (необязательно)

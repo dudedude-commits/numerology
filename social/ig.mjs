@@ -1,7 +1,9 @@
-// Instagram API с входом через Instagram (graph.instagram.com) — бесплатно, своё приложение Meta.
-// Нужны права instagram_business_basic + instagram_business_content_publish.
+// Instagram API — бесплатно, своё приложение Meta. Два варианта входа (переменная IG_API):
+//  instagram (по умолчанию) — graph.instagram.com, токен IGAA… (права instagram_business_basic + instagram_business_content_publish), продлевается раз в 60 дней;
+//  facebook — graph.facebook.com, долгий токен страницы Facebook, к которой привязан Instagram (instagram_basic + instagram_content_publish + pages_show_list), бессрочный.
 // Картинки — только JPEG по публичному URL (Meta скачивает их сама).
-const API = 'https://graph.instagram.com/v23.0'
+export const VIA_FB = process.env.IG_API === 'facebook'
+const API = VIA_FB ? 'https://graph.facebook.com/v23.0' : 'https://graph.instagram.com/v23.0'
 
 async function call(method, path, params) {
   const url = new URL(API + path)
@@ -16,11 +18,17 @@ async function call(method, path, params) {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 export async function me(token) {
-  return call('GET', '/me', { fields: 'user_id,username', access_token: token })
+  if (!VIA_FB) return call('GET', '/me', { fields: 'user_id,username', access_token: token })
+  // Токен страницы: /me — это страница; берём привязанный к ней Instagram
+  const page = await call('GET', '/me', { fields: 'instagram_business_account{id,username}', access_token: token })
+  const ig = page.instagram_business_account
+  if (!ig) throw new Error('К странице Facebook не привязан профессиональный Instagram')
+  return { user_id: process.env.IG_USER_ID || ig.id, username: ig.username }
 }
 
 /** Продлить долгоживущий токен ещё на 60 дней (можно, если токену больше суток). */
 export async function refreshToken(token) {
+  if (VIA_FB) return { token, expiresIn: 0 } // токен страницы бессрочный
   const res = await fetch(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(token)}`)
   const j = await res.json()
   if (!res.ok || j.error) throw new Error(`Продление токена: ${j.error?.message ?? res.status}`)
