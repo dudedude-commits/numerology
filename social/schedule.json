@@ -4,6 +4,11 @@
   "articles": [
     {
       "date": "2026-12-14",
+      "time": "07:00",
+      "slug": "znakomstvo"
+    },
+    {
+      "date": "2026-12-14",
       "time": "19:00",
       "slug": "chislo-sudby-za-minutu"
     },
