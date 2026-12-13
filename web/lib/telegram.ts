@@ -31,9 +31,16 @@ export async function ownerChat(): Promise<string | null> {
   if (process.env.TELEGRAM_CHAT_ID) return process.env.TELEGRAM_CHAT_ID
   try { return (JSON.parse(await fs.readFile(FILE, 'utf8')) as { chatId?: string }).chatId ?? null } catch { return null }
 }
+/** Копия chat_id для контейнера social (ему видна только папка .data/ig): туда же идут отчёты Instagram. */
+const IG_COPY = path.join(process.cwd(), '.data', 'ig', 'owner-chat.json')
 async function saveOwnerChat(chatId: string) {
   await fs.mkdir(path.dirname(FILE), { recursive: true })
   await fs.writeFile(FILE, JSON.stringify({ chatId, boundAt: new Date().toISOString() }))
+  await fs.mkdir(path.dirname(IG_COPY), { recursive: true }).then(() => fs.writeFile(IG_COPY, JSON.stringify({ chatId }))).catch(() => {})
+}
+/** Отвязать бота (кнопка на /admin): следующий /start с кодом привяжет заново. */
+export async function unbindOwner() {
+  await Promise.all([fs.rm(FILE, { force: true }), fs.rm(IG_COPY, { force: true })])
 }
 
 /** Одноразовый по смыслу код привязки: виден только на /admin. */
@@ -46,10 +53,28 @@ export function webhookSecret(): string {
 }
 const same = (a: string, b: string) => a.length === b.length && crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b))
 
+export const COMMANDS = [
+  { command: 'pending', description: 'Ждут подтверждения оплаты' },
+  { command: 'stats', description: 'Заказы и выручка' },
+  { command: 'last', description: 'Последние 10 заказов' },
+  { command: 'help', description: 'Что умеет бот' },
+]
 export async function setupWebhook(origin: string) {
   const ok = await tg<boolean>('setWebhook', { url: `${origin}/api/telegram/webhook`, secret_token: webhookSecret(), allowed_updates: ['message', 'callback_query'], drop_pending_updates: true })
+  await tg('setMyCommands', { commands: COMMANDS })
   const me = await tg<{ username: string }>('getMe')
   return { ok: !!ok, username: me?.username ?? null }
+}
+
+/** Состояние вебхука для /admin: куда смотрит и была ли ошибка доставки (например, Cloudflare Access не пустил). */
+export interface WebhookInfo { url: string; pending_update_count: number; last_error_date?: number; last_error_message?: string }
+export const webhookInfo = () => tg<WebhookInfo>('getWebhookInfo')
+
+/** Пробное сообщение владельцу (кнопка на /admin). */
+export async function sendTest() {
+  const chat = await ownerChat()
+  if (!chat) return false
+  return !!(await tg('sendMessage', { chat_id: chat, text: 'Проверка связи: бот сайта на месте. Команды: /pending, /stats, /last, /help.' }))
 }
 export async function botUsername() { return (await tg<{ username: string }>('getMe'))?.username ?? null }
 
@@ -84,6 +109,13 @@ export async function handleUpdate(secretHeader: string | null, u: Update, decid
     } else await tg('sendMessage', { chat_id: chat, text: 'Это служебный бот сайта. Привязать его может только владелец по ссылке со страницы /admin.' })
     return true
   }
+  const cmd = u.message?.text?.match(/^\/(\w+)/)?.[1]
+  if (cmd && u.message) {
+    const chat = String(u.message.chat.id)
+    if (!owner || chat !== owner) { await tg('sendMessage', { chat_id: chat, text: 'Это служебный бот сайта.' }); return true }
+    await ownerCommand(chat, cmd)
+    return true
+  }
   const q = u.callback_query
   if (q) {
     if (!owner || String(q.from.id) !== owner) { await tg('answerCallbackQuery', { callback_query_id: q.id, text: 'Нет доступа' }); return true }
@@ -97,4 +129,34 @@ export async function handleUpdate(secretHeader: string | null, u: Update, decid
     return true
   }
   return true
+}
+
+const fmtAlmaty = (iso?: string) => iso ? new Date(iso).toLocaleString('ru-RU', { timeZone: 'Asia/Almaty', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—'
+const STATUS: Record<Order['status'], string> = { new: 'смотрит разбор', pending: 'открыл оплату', awaiting_confirmation: 'ждёт подтверждения', paid: 'оплачено', failed: 'ошибка' }
+
+/** Команды владельца в чате бота. */
+async function ownerCommand(chat: string, cmd: string) {
+  const { listOrders } = await import('./orders')
+  const send = (text: string, extra: Record<string, unknown> = {}) => tg('sendMessage', { chat_id: chat, text, disable_web_page_preview: true, ...extra })
+  if (cmd === 'pending') {
+    const xs = (await listOrders(1000)).filter((o) => o.status === 'awaiting_confirmation')
+    if (!xs.length) { await send('Никто не ждёт подтверждения.'); return }
+    for (const o of xs.slice(0, 10)) {
+      await send(describe(o, o.amountKzt, fmtAlmaty(o.payment?.claimedAt)), { reply_markup: { inline_keyboard: [[{ text: '✅ Подтвердить', callback_data: `c:${o.id}` }, { text: '✖️ Не пришло', callback_data: `r:${o.id}` }]] } })
+    }
+    if (xs.length > 10) await send(`…и ещё ${xs.length - 10}. Остальные — на /admin.`)
+    return
+  }
+  if (cmd === 'stats') {
+    const { periods, money } = await import('./stats')
+    const ps = periods(await listOrders(100000))
+    await send(['Заказы · открыли оплату · заявили · оплачено · выручка', ...ps.map((p) => `${p.label}: ${p.orders} · ${p.opened} · ${p.claimed} · ${p.paid} · ${money(p.revenue)}`)].join('\n'))
+    return
+  }
+  if (cmd === 'last') {
+    const xs = await listOrders(10)
+    await send(xs.length ? xs.map((o) => `${fmtAlmaty(o.createdAt)} · ${o.input.fullName} · ${STATUS[o.status]}`).join('\n') : 'Заказов пока нет.')
+    return
+  }
+  await send(['Служебный бот сайта «Зеркало неба».', 'Сам присылает каждое «Я оплатил(а)» с кнопками «Подтвердить» / «Не пришло».', '', ...COMMANDS.map((c) => `/${c.command} — ${c.description}`)].join('\n'))
 }

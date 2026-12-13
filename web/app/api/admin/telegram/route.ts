@@ -1,13 +1,18 @@
 import { NextResponse } from 'next/server'
-import { isAdmin } from '@/lib/admin'
-import { setupWebhook } from '@/lib/telegram'
+import { adminFromRequest } from '@/lib/admin'
+import { setupWebhook, sendTest, unbindOwner } from '@/lib/telegram'
 
-/** Кнопка «Подключить бота» на /admin: регистрирует вебхук на адрес сайта. */
+/** Кнопки блока Telegram на /admin: подключить (вебхук + команды), проверить связь, отвязать. */
 export async function POST(req: Request) {
   const f = await req.formData()
-  const token = String(f.get('token') ?? '')
-  if (!isAdmin(token)) return NextResponse.json({ error: 'Нет доступа' }, { status: 403 })
-  const origin = (process.env.PUBLIC_URL || new URL(req.url).origin).replace(/\/+$/, '')
-  const r = await setupWebhook(origin)
-  return NextResponse.redirect(new URL(`/admin?token=${encodeURIComponent(token)}&tg=${r.ok ? 'ok' : 'fail'}`, req.url), 303)
+  if (!(await adminFromRequest(String(f.get('token') ?? '')))) return NextResponse.json({ error: 'Нет доступа' }, { status: 403 })
+  const op = String(f.get('op') ?? 'connect')
+  let tg = 'fail'
+  if (op === 'test') tg = (await sendTest()) ? 'sent' : 'fail'
+  else if (op === 'unbind') { await unbindOwner(); tg = 'unbound' }
+  else {
+    const origin = (process.env.PUBLIC_URL || new URL(req.url).origin).replace(/\/+$/, '')
+    tg = (await setupWebhook(origin)).ok ? 'ok' : 'fail'
+  }
+  return NextResponse.redirect(new URL(`/admin?tg=${tg}#telegram`, req.url), 303)
 }
