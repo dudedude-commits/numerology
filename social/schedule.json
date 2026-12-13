@@ -3,8 +3,8 @@
   "dayPostTime": "08:00",
   "articles": [
     {
-      "date": "2026-12-14",
-      "time": "07:00",
+      "date": "2026-12-13",
+      "time": "14:50",
       "slug": "znakomstvo"
     },
     {
@@ -62,5 +62,8 @@
       "time": "19:00",
       "slug": "tri-karty-na-novyy-god"
     }
-  ]
+  ],
+  "dayTimeOverrides": {
+    "2026-12-13": "15:00"
+  }
 }
