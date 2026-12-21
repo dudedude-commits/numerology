@@ -19,6 +19,20 @@ export const paymentMode = (): PaymentMode => {
   return process.env.KASPI_PAY_LINK ? 'manual' : 'test'
 }
 
+/**
+ * Режим донатов (решение Андрея 21.12.2026): полный разбор открыт всем бесплатно,
+ * а на странице разбора показывается Kaspi QR магазина для добровольного доната на любую сумму.
+ * Включён по умолчанию; вернуть платный доступ — DONATION=0 (тогда снова работает PAYMENT_MODE).
+ */
+export const donationMode = (): boolean => process.env.DONATION !== '0'
+
+/** Данные для блока доната: ссылка QR магазина (KASPI_PAY_LINK) или готовая картинка (KASPI_QR_IMAGE_URL). */
+export const donationLink = (): { payUrl: string; qrImageUrl?: string } | null => {
+  const payUrl = process.env.KASPI_PAY_LINK || ''
+  const qrImageUrl = process.env.KASPI_QR_IMAGE_URL || undefined
+  return payUrl || qrImageUrl ? { payUrl, qrImageUrl } : null
+}
+
 export interface Invoice { provider: PaymentMode; payUrl: string; qrImageUrl?: string; externalId?: string; note: string }
 
 export async function createInvoice(_order: Order, origin: string, lang: Lang = 'ru'): Promise<Invoice> {

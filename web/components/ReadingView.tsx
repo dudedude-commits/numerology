@@ -1,5 +1,6 @@
 import Constellation from './Constellation'
 import Pay from './Pay'
+import Donate from './Donate'
 import Forecast from './Forecast'
 import { forecasts } from '@/lib/forecast'
 import { report, toSky, deg } from '@/lib/engine'
@@ -11,8 +12,9 @@ import { getDict, href, INTL, type Lang } from '@/i18n'
 /** С октября прогноз строится на следующий год, чтобы окна не оказались в прошлом. */
 export function forecastYear() { const d = new Date(); return d.getMonth() >= 9 ? d.getFullYear() + 1 : d.getFullYear() }
 
-/** Страница ответа: карта-созвездие, главное, ответ на вопрос; без оплаты — только первый абзац и Kaspi QR. */
-export default function ReadingView({ data, paid, pay, paidAt, sample = false, pdfId, lang = 'ru' }: { data: OrderData; paid: boolean; pay?: { id: string; status: string }; paidAt?: string; sample?: boolean; pdfId?: string; lang?: Lang }) {
+/** Страница ответа: карта-созвездие, главное, ответ на вопрос; без оплаты — только первый абзац и Kaspi QR.
+ *  donate: разбор открыт бесплатно, после ответа — блок добровольного доната. */
+export default function ReadingView({ data, paid, pay, paidAt, sample = false, donate = false, pdfId, lang = 'ru' }: { data: OrderData; paid: boolean; pay?: { id: string; status: string }; paidAt?: string; sample?: boolean; donate?: boolean; pdfId?: string; lang?: Lang }) {
   const T = getDict(lang), t = T.reading
   const r = report({ ...toEngineInput(data.input), forecastYear: forecastYear() }, lang)
   const sky = toSky(r.chart, lang)
@@ -54,7 +56,8 @@ export default function ReadingView({ data, paid, pay, paidAt, sample = false, p
           </div>
           <a className="btn" href="#answer">{t.readAnswer}</a>
           {paid && pdfId && <a className="btn quiet" style={{ marginLeft: 'var(--s3)' }} href={`/api/reading/${encodeURIComponent(pdfId)}/pdf?lang=${lang}`} download>{T.pdf.download}</a>}
-          {!paid && !sample && <p className="hint">{i.timeUnknown ? t.timeUnknownHint : t.checkTime} <a href={edit}>{t.editData}</a></p>}
+          {donate && <a className="btn quiet" style={{ marginLeft: 'var(--s3)' }} href="#donate">{T.donate.top}</a>}
+          {(!paid || donate) && !sample && <p className="hint">{i.timeUnknown ? t.timeUnknownHint : t.checkTime} <a href={edit}>{t.editData}</a></p>}
         </div>
       </section>
 
@@ -64,6 +67,7 @@ export default function ReadingView({ data, paid, pay, paidAt, sample = false, p
         <div className="answer">
           {(paid ? ans.paragraphs : ans.free).map((p, k) => <p key={k}>{p}</p>)}
         </div>
+        {paid && donate && <Donate lang={lang} />}
         {!paid && pay && (
           <>
             <div className="locked">

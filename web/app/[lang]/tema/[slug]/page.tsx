@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import Smoke from '@/components/Smoke'
 import Bar from '@/components/Bar'
 import Ritual from '@/components/Ritual'
+import { donationMode } from '@/lib/payments'
 import { TOPICS, findTopic } from '@/lib/topics'
 import { getDict, LANGS, toLang } from '@/i18n'
 import { buildMetadata } from '@/lib/seo'
@@ -29,7 +30,7 @@ export default async function TopicPage({ params }: { params: Promise<{ lang: st
           <h1 className="section-h" style={{ fontSize: 'clamp(2.4rem, 5vw, 4.4rem)' }}>{t.h1}</h1>
           <p className="lede" style={{ marginBottom: 0 }}>{t.lede}</p>
         </section>
-        <Ritual focus={tp.focus} lang={lang} />
+        <Ritual focus={tp.focus} donate={donationMode()} lang={lang} />
         <footer className="foot"><p>{d.disclaimer}</p></footer>
       </main>
     </>

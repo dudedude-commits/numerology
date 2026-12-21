@@ -10,7 +10,7 @@ import Constellation from './Constellation'
 
 interface Birth { fullName: string; sex: 'female' | 'male'; date: string; time: string; timeUnknown: boolean; city: City | null }
 
-export default function Ritual({ focus, lang = 'ru' }: { focus?: Topic; lang?: Lang }) {
+export default function Ritual({ focus, donate = false, lang = 'ru' }: { focus?: Topic; donate?: boolean; lang?: Lang }) {
   const t = getDict(lang).ritual
   const [b, setB] = useState<Birth>({ fullName: '', sex: 'female', date: '', time: '', timeUnknown: false, city: null })
   const [err, setErr] = useState<string | null>(null)
@@ -74,7 +74,7 @@ export default function Ritual({ focus, lang = 'ru' }: { focus?: Topic; lang?: L
           <div className="form-foot">
             <button className="btn solid" type="submit" disabled={busy}>{busy ? t.busy : t.submit}</button>
             {err ? <span className="form-err" role="alert">{err}</span>
-              : <span className="form-note">{t.note}</span>}
+              : <span className="form-note">{donate ? getDict(lang).donate.note : t.note}</span>}
           </div>
           <p className="form-legal">{getDict(lang).footer.consentPre} <Link href={href(lang, '/privacy')} target="_blank">{getDict(lang).footer.consentLink}</Link>.</p>
         </form>
