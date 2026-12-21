@@ -4,7 +4,7 @@ import Bar from '@/components/Bar'
 import Constellation from '@/components/Constellation'
 import Ritual from '@/components/Ritual'
 import { skyNow } from '@/lib/engine'
-import { PRICE_KZT } from '@/lib/payments'
+import { PRICE_KZT, donationMode } from '@/lib/payments'
 import { TOPICS } from '@/lib/topics'
 import { getDict, href, fmtNumber, toLang } from '@/i18n'
 
@@ -16,6 +16,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const lang = toLang((await params).lang)
   const t = getDict(lang), h = t.home
   const sky = skyNow(lang)
+  const donate = donationMode()
   const sun = sky.points.find((p) => p.id === 'sun')!, moon = sky.points.find((p) => p.id === 'moon')!
   return (
     <>
@@ -28,19 +29,21 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <div className="hero-foot">
             <h1 id="h" className="display">{h.h1}</h1>
             <div className="hero-side">
-              <p>{h.side}</p>
+              <p>{donate ? t.donate.side : h.side}</p>
               <a className="btn" href="#ritual">{h.cta}</a>
             </div>
           </div>
         </section>
 
-        <Ritual lang={lang} />
+        <Ritual donate={donationMode()} lang={lang} />
 
         <section className="contents" aria-labelledby="c-h">
           <div>
             <h2 id="c-h" className="section-h">{h.contentsH}</h2>
-            <div className="price num">{fmtNumber(lang, PRICE_KZT)} <small>₸</small></div>
-            <p className="form-note">{h.contentsNote}</p>
+            {donate
+              ? <div className="price">{t.donate.price}</div>
+              : <div className="price num">{fmtNumber(lang, PRICE_KZT)} <small>₸</small></div>}
+            <p className="form-note">{donate ? t.donate.contentsNote : h.contentsNote}</p>
             <p style={{ marginTop: 'var(--s5)' }}><Link className="btn quiet" href={href(lang, '/primer')}>{h.primerBtn}</Link></p>
           </div>
           <dl>

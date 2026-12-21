@@ -1,6 +1,6 @@
 import { listOrders, type Order } from '@/lib/orders'
 import { isAdmin } from '@/lib/admin'
-import { paymentMode, PRICE_KZT } from '@/lib/payments'
+import { paymentMode, donationMode, PRICE_KZT } from '@/lib/payments'
 import { telegramEnabled, ownerChat, bindCode, botUsername } from '@/lib/telegram'
 
 export const dynamic = 'force-dynamic'
@@ -24,7 +24,8 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
       </main>
     )
   }
-  const orders = (await listOrders(200)).filter((o) => o.status !== 'new')
+  const all = await listOrders(200)
+  const orders = all.filter((o) => o.status !== 'new')
   const waiting = orders.filter((o) => o.status === 'awaiting_confirmation')
   const rest = orders.filter((o) => o.status !== 'awaiting_confirmation')
   const Row = ({ o }: { o: Order }) => (
@@ -47,6 +48,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
   return (
     <main className="reading">
       <h1 className="display" style={{ fontSize: '3rem', margin: '0 0 .5rem' }}>Оплаты</h1>
+      {donationMode() && <p className="form-note">Режим донатов: полный разбор открыт всем бесплатно, оплату подтверждать не нужно. Донаты приходят в Kaspi Pay как обычные переводы по QR магазина. Разборов: {all.length}{all.length >= 200 ? '+' : ''}, последний {fmt(all[0]?.createdAt)}. Вернуть платный доступ: DONATION=0 в .env на NAS.</p>}
       <p className="form-note">Режим: {paymentMode()}. Сверяйте поступления {PRICE_KZT.toLocaleString('ru-RU')} ₸ в приложении Kaspi Pay по времени и имени плательщика, затем нажимайте «Подтвердить» — клиенту ответ откроется сам. Время — Алматы.</p>
       <div className="sect" style={{ marginTop: '2rem' }}><h3>Ждут подтверждения · {waiting.length}</h3>{waiting.length ? waiting.map((o) => <Row key={o.id} o={o} />) : <p>Пока никого.</p>}</div>
       <div className="sect"><h3>Остальные</h3>{rest.map((o) => <Row key={o.id} o={o} />)}</div>

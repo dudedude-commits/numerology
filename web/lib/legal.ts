@@ -1,5 +1,5 @@
 import type { Lang } from '@/i18n'
-import { PRICE_KZT } from '@/lib/payments'
+import { PRICE_KZT, donationMode } from '@/lib/payments'
 
 /**
  * Публичная оферта и политика обработки данных (ru/kk/en).
@@ -7,7 +7,7 @@ import { PRICE_KZT } from '@/lib/payments'
  * MERCHANT_NAME, MERCHANT_ADDRESS, MERCHANT_BIN (ИИН/БИН, необязательно), SUPPORT_WHATSAPP.
  * Пустой MERCHANT_BIN просто не показывается.
  */
-export type Merchant = { name: string; address: string; bin: string; whatsapp: string; price: number; site: string }
+export type Merchant = { name: string; address: string; bin: string; whatsapp: string; price: number; site: string; donation: boolean }
 
 const ADDRESS: Record<Lang, string> = {
   ru: 'Республика Казахстан, г. Костанай, ул. Гоголя, 110',
@@ -22,6 +22,7 @@ export function merchant(lang: Lang = 'ru'): Merchant {
     bin: (process.env.MERCHANT_BIN || '').trim(),
     whatsapp: (process.env.SUPPORT_WHATSAPP || '77714294626').replace(/\D/g, ''),
     price: PRICE_KZT,
+    donation: donationMode(),
     site: (process.env.PUBLIC_URL || process.env.NEXT_PUBLIC_SITE_URL || '').replace(/\/$/, ''),
   }
 }
@@ -30,9 +31,62 @@ export type Section = { h: string; p: string[] }
 export type LegalDoc = { title: string; updated: string; intro: string; sections: Section[] }
 
 const UPDATED = '2026-12-12'
+const UPDATED_DONATION = '2026-12-21'
 const fmt = (n: number) => n.toLocaleString('ru-RU').replace(/ /g, ' ')
 
+/** Разделы 2–4 оферты в режиме донатов: разбор бесплатный, донат добровольный. */
+function donationSections(lang: Lang, m: Merchant): Section[] {
+  const wa = `+${m.whatsapp}`
+  if (lang === 'en') return [
+    { h: '2. Price and donations', p: [
+      'The full reading is provided free of charge. Access does not depend on any payment.',
+      `If you wish, you can support the project with a voluntary donation of any amount by Kaspi QR to the Seller's account (${m.name}). You choose the amount yourself in the Kaspi app. A donation is a gift: it is not payment for the reading and changes nothing in it. The Site does not receive or store your card or bank details.`,
+    ] },
+    { h: '3. Access', p: [
+      'The full reading is available at a personal link. Keep the link: anyone who has it can open the reading. The Seller keeps readings for at least one year.',
+    ] },
+    { h: '4. Returning a donation', p: [
+      `If you sent a donation by mistake or sent the wrong amount, message us on WhatsApp ${wa} within 24 hours with the time and amount of the transfer: we will return it to the Kaspi account it came from.`,
+    ] },
+  ]
+  if (lang === 'kk') return [
+    { h: '2. Бағасы және донат', p: [
+      'Толық талдау тегін беріледі. Қолжетімділік ешқандай төлемге байланысты емес.',
+      `Қаласаңыз, жобаны Kaspi QR арқылы Сатушының шотына (${m.name}) кез келген сомадағы ерікті донатпен қолдай аласыз. Соманы Kaspi қосымшасында өзіңіз таңдайсыз. Донат — сыйлық: ол талдау үшін төлем емес және талдауда ештеңені өзгертпейді. Сайт сіздің карта немесе банк деректеріңізді алмайды және сақтамайды.`,
+    ] },
+    { h: '3. Қолжетімділік', p: [
+      'Толық талдау жеке сілтеме арқылы қолжетімді. Сілтемені сақтап қойыңыз: оны білетін кез келген адам талдауды аша алады. Сатушы талдауларды кемінде бір жыл сақтайды.',
+    ] },
+    { h: '4. Донатты қайтару', p: [
+      `Донатты қателесіп жіберсеңіз немесе соманы қате енгізсеңіз, 24 сағат ішінде WhatsApp ${wa} нөміріне аударым уақыты мен сомасын жазыңыз: оны келген Kaspi шотына қайтарамыз.`,
+    ] },
+  ]
+  return [
+    { h: '2. Цена и донаты', p: [
+      'Полный разбор предоставляется бесплатно. Доступ к нему не зависит от оплаты.',
+      `По желанию вы можете поддержать проект добровольным донатом любой суммы через Kaspi QR на счёт Продавца (${m.name}). Сумму вы выбираете сами в приложении Kaspi. Донат — это подарок: он не является оплатой разбора и ничего в нём не меняет. Сайт не получает и не хранит данные вашей карты или банковского счёта.`,
+    ] },
+    { h: '3. Доступ', p: [
+      'Полный разбор доступен по личной ссылке. Сохраните ссылку: открыть разбор может любой, у кого она есть. Продавец хранит разборы не меньше года.',
+    ] },
+    { h: '4. Возврат доната', p: [
+      `Если вы отправили донат по ошибке или ошиблись суммой, напишите в WhatsApp ${wa} в течение 24 часов, указав время и сумму перевода: вернём его на счёт Kaspi, с которого он пришёл.`,
+    ] },
+  ]
+}
+
 export function oferta(lang: Lang, m: Merchant): LegalDoc {
+  const doc = ofertaPaid(lang, m)
+  if (!m.donation) return doc
+  const d = donationSections(lang, m)
+  const intro = doc.intro
+    .replace('Оплата заказа означает полное принятие оферты.', 'Получение разбора на Сайте означает полное принятие оферты.')
+    .replace('Тапсырысты төлеу офертаны толық қабылдағаныңызды білдіреді.', 'Сайтта талдау алу офертаны толық қабылдағаныңызды білдіреді.')
+    .replace('Paying for an order means you accept the offer in full.', 'Getting a reading on the Site means you accept the offer in full.')
+  return { ...doc, intro, updated: UPDATED_DONATION, sections: doc.sections.map((s, k) => (k >= 1 && k <= 3 ? d[k - 1] : s)) }
+}
+
+function ofertaPaid(lang: Lang, m: Merchant): LegalDoc {
   const wa = `+${m.whatsapp}`, price = fmt(m.price)
   const binRu = m.bin ? `, ИИН/БИН ${m.bin}` : '', binEn = m.bin ? `, IIN/BIN ${m.bin}` : ''
   const site = m.site || (lang === 'en' ? 'this website' : lang === 'kk' ? 'осы сайт' : 'этот сайт')
