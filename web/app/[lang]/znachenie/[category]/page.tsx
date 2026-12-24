@@ -16,7 +16,7 @@ const find = (slug: string) => CATEGORIES.find((c) => c.slug === slug)
 export async function generateMetadata({ params }: { params: Promise<{ lang: string; category: string }> }) {
   const c = find((await params).category)
   if (!c) return {}
-  return buildMetadata({ langs: REF_LANGS, path: `${ROOT}/${c.slug}`, title: `${c.title}: значения — Зеркало`, description: c.lede })
+  return buildMetadata({ langs: REF_LANGS, path: `${ROOT}/${c.slug}`, title: `${c.title}: значения — Зеркало неба`, description: c.lede })
 }
 
 export default async function Category({ params }: { params: Promise<{ lang: string; category: string }> }) {

@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { join, basename } from 'node:path'
 import { HERE, renderSlides, writeJson } from './lib.mjs'
 
-const DISCLAIMER = 'Нумерология и астрология — традиции для самоанализа, а не наука и не предсказание.'
+const DISCLAIMER = 'Развлекательный контент. Нумерология, астрология и таро не имеют научного подтверждения и не предсказывают будущее.'
 export function buildArticle(a, slug) {
   const total = a.slides.length + 2
   const pg = (i) => `${i}/${total}`

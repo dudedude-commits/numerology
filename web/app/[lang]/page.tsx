@@ -6,6 +6,8 @@ import Ritual from '@/components/Ritual'
 import { skyNow } from '@/lib/engine'
 import { PRICE_KZT, donationMode } from '@/lib/payments'
 import { TOPICS } from '@/lib/topics'
+import { GOD, GOD_PATH } from '@/lib/god'
+import { INSTAGRAM_URL } from '@/lib/seo'
 import { getDict, href, fmtNumber, toLang } from '@/i18n'
 
 export const revalidate = 60
@@ -68,6 +70,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <dl>
             <dt>{h.topicDt}</dt>
             <dd>{h.topicDd}<span className="topics">{TOPICS.map((tp) => <Link key={tp.slug} className="btn quiet" href={href(lang, `/tema/${tp.slug}`)}>{t.topics[tp.slug].title}</Link>)}</span></dd>
+            <dt><Link href={href(lang, GOD_PATH)}>{GOD[lang].h1}</Link></dt>
+            <dd>{GOD[lang].homeDd}</dd>
             <dt><Link href={href(lang, '/tarot')}>{h.tarotDt}</Link></dt>
             <dd>{h.tarotDd}</dd>
           </dl>
@@ -77,6 +81,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <p>{t.disclaimer}</p>
           <p>{h.engineNote} {h.geonames}</p>
           {lang === 'ru' && <p><Link href="/znachenie">{t.footer.meanings}</Link> · <Link href="/chislo-sudby">{t.footer.destiny}</Link></p>}
+          <p><a href={INSTAGRAM_URL} target="_blank" rel="noopener">Instagram</a></p>
           <p className="legal-links"><Link href={href(lang, '/oferta')}>{t.footer.oferta}</Link> · <Link href={href(lang, '/privacy')}>{t.footer.privacy}</Link></p>
         </footer>
       </main>

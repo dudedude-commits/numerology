@@ -11,7 +11,7 @@ import { buildMetadata, ldBreadcrumbs, ldWebSite } from '@/lib/seo'
 export const metadata = buildMetadata({
   path: ROOT,
   langs: REF_LANGS,
-  title: 'Значения в астрологии и нумерологии: справочник — Зеркало',
+  title: 'Значения в астрологии и нумерологии: справочник — Зеркало неба',
   description: 'Справочник толкований: планеты в знаках и домах, аспекты, числа судьбы, старшие арканы. Короткий ответ, источник и как прочитать это в своей карте.',
 })
 

@@ -147,7 +147,7 @@ function planetSign(p: (typeof PLANETS)[number], s: Sign): Entry {
   ]
   return finish({
     kind: 'planet-sign', path, h1, glyph: `${p.glyph}${si.glyph}`,
-    title: `${h1}: значение в натальной карте — Зеркало`,
+    title: `${h1}: значение в натальной карте — Зеркало неба`,
     description: `${h1} в натальной карте: ${combo.replace(/\.$/, '').toLowerCase()}. Сила планеты в знаке, сильные стороны и как это читать в своей карте.`.slice(0, 200),
     answer: `${h1} — ${combo.charAt(0).toLowerCase()}${combo.slice(1)}`,
     sections, faq,
@@ -181,7 +181,7 @@ function planetHouse(p: (typeof PLANETS)[number], h: number): Entry {
   ]
   return finish({
     kind: 'planet-house', path, h1, glyph: p.glyph,
-    title: `${h1} натальной карты: значение — Зеркало`,
+    title: `${h1} натальной карты: значение — Зеркало неба`,
     description: `${h1}: ${combo.replace(/\.$/, '').toLowerCase()}. Что значит ${h}-й дом и как читать это положение в своей карте.`.slice(0, 200),
     answer: `${p.ru} в ${houseOrd(h)}: ${combo.charAt(0).toLowerCase()}${combo.slice(1)}`,
     sections, faq,
@@ -226,7 +226,7 @@ function numberEntry(k: string): Entry {
   sections.push({ h: 'Оговорка', p: [n.disclaimer] })
   return finish({
     kind: 'number', path, h1, glyph: k,
-    title: `Число ${k} в нумерологии: значение числа судьбы ${k} — Зеркало`,
+    title: `Число ${k} в нумерологии: значение числа судьбы ${k} — Зеркало неба`,
     description: `Значение числа ${k}: ${v.keywords}. Число ${k} как число жизненного пути, выражения и души, личный год ${k}. Рассчитайте своё число бесплатно.`.slice(0, 200),
     answer: v.text,
     sections,
@@ -267,7 +267,7 @@ function taroEntry(slug: string, x: TaroCard): Entry {
   return finish({
     kind: 'taro', path, h1, glyph: R, badge,
     image: { src: `/tarot/${'1909'}/${x.id}.webp`, alt: `Карта ${x.name}, рисунок П. К. Смит, 1909` },
-    title: `${x.name} (${R} аркан Таро): значение карты, перевёрнутая, в любви и работе — Зеркало`,
+    title: `${x.name} (${R} аркан Таро): значение карты, перевёрнутая, в любви и работе — Зеркало неба`,
     description: `Карта Таро ${x.name} (${R}): что изображено на рисунке, значение по Уэйту, перевёрнутая карта, в любви и в работе. ${day ? day.keywords.join(', ') : ''}.`.slice(0, 200),
     answer: `${x.name} — ${R} карта старших арканов Таро. Ключевые слова: ${day ? day.keywords.join(', ') : ''}.`,
     sections: [
@@ -339,7 +339,7 @@ function matrixEntry(k: string, x: MatrixEnergy): Entry {
   const pos = (q: MatrixPos, h: string, id: string, text: string): Section[] => (can(q) && text ? [{ h, id, p: [text] }] : [])
   return finish({
     kind: 'matrix', path, h1, glyph: k, badge,
-    title: `${ord(k)} в матрице судьбы (${x.name}): в денежном канале, в любви, в кармическом хвосте — Зеркало`,
+    title: `${ord(k)} в матрице судьбы (${x.name}): в денежном канале, в любви, в кармическом хвосте — Зеркало неба`,
     description: `${ord(k)} «${x.name}» в матрице судьбы: значение в точке личности, в центре, в талантах, в денежном канале, на линии отношений, в кармическом хвосте и предназначении.`.slice(0, 200),
     answer: `${ord(k)} в матрице судьбы — ${x.name}: ${meaning}`,
     sections: [
@@ -373,7 +373,7 @@ function aspectEntry(a: (typeof ASPECTS)[number]): Entry {
   const path = `${ROOT}/aspekty/${a.slug}`
   return finish({
     kind: 'aspect', path, h1, glyph: `${a.angle}°`,
-    title: `${a.ru} (${a.angle}°) в астрологии: значение аспекта — Зеркало`,
+    title: `${a.ru} (${a.angle}°) в астрологии: значение аспекта — Зеркало неба`,
     description: `${a.ru} — аспект ${a.angle}°. ${v.text}`.slice(0, 200),
     answer: `${a.ru} — это угол ${a.angle}° между планетами. ${v.text}`,
     sections: [
@@ -395,7 +395,7 @@ function outerOverview(p: (typeof PLANETS)[number]): Entry {
   const items = SIGNS.map((s) => ({ s, t: m.planetInSign[p.id]?.[s] as string })).filter((x) => x.t)
   return finish({
     kind: 'planet-sign', path, h1, glyph: p.glyph,
-    title: `${p.ru} в знаках зодиака: значение для поколения — Зеркало`,
+    title: `${p.ru} в знаках зодиака: значение для поколения — Зеркало неба`,
     description: `${p.ru} в каждом из двенадцати знаков: что знак говорит о поколении и почему для вас лично важнее дом и аспекты ${p.ru === 'Плутон' ? 'Плутона' : p.ru === 'Уран' ? 'Урана' : 'Нептуна'}.`.slice(0, 200),
     answer: `${m.planets[p.id].text} ${m.generationalNote}`,
     sections: items.map(({ s, t }) => ({ h: `${p.ru} в ${SIGN_INFO[s].prep}`, p: [t], id: SIGN_INFO[s].slug })),

@@ -1,0 +1,29 @@
+# После выкладки сообщает Яндексу и Bing адреса из sitemap (IndexNow), чтобы новые страницы обходили сразу.
+# Ждёт 15 минут: Watchtower на TrueNAS проверяет новый образ раз в 5 минут.
+name: IndexNow
+
+on:
+  workflow_run:
+    workflows: ['Docker image (site)']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - if: github.event_name == 'workflow_run'
+        run: sleep 900
+      - run: node web/scripts/indexnow.mjs
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://zerkaloneba.com' }}

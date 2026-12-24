@@ -12,7 +12,7 @@ export const kk: Dict = {
     readingTitle: 'Сіздің талдауыңыз — Айна',
     topicTitle: (h1: string) => `${h1} — Айна`,
   },
-  bar: { sections: 'Бөлімдер', primer: 'Талдау үлгісі', tarot: 'Бүгінгі карта', language: 'Тіл' },
+  bar: { god: '2027 жылыңыз', sections: 'Бөлімдер', primer: 'Талдау үлгісі', tarot: 'Бүгінгі карта', language: 'Тіл' },
   disclaimer: 'Бұл — астрология мен нумерология дәстүріне сүйенген талдау, бал ашу да, ғылыми болжам да емес. Ол дәрігердің, заңгердің не психологтың орнын баспайды: оны нұсқау емес, ой салатын себеп ретінде оқыңыз. Көңіл көтеру және ой толғау үшін.',
   home: {
     skyNote: (sun: string, moon: string, phase: string) => `Күн ${sun} · Ай ${moon} · ${phase.toLowerCase()}`,

@@ -12,7 +12,7 @@ export const en: Dict = {
     readingTitle: 'Your reading | Mirror',
     topicTitle: (h1: string) => `${h1} | Mirror`,
   },
-  bar: { sections: 'Sections', primer: 'Sample reading', tarot: 'Card of the day', language: 'Language' },
+  bar: { god: 'Your 2027', sections: 'Sections', primer: 'Sample reading', tarot: 'Card of the day', language: 'Language' },
   disclaimer: 'This reading follows the astrological and numerological tradition. It is not fortune-telling and not a scientific forecast, and it is no substitute for a doctor, lawyer or therapist: read it as a prompt for reflection, not as a prescription. For entertainment and reflection.',
   home: {
     skyNote: (sun: string, moon: string, phase: string) => `Sun ${sun} · Moon ${moon} · ${phase.toLowerCase()}`,
