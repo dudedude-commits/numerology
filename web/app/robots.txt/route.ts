@@ -18,6 +18,9 @@ export function GET() {
     'User-agent: Yandex', 'Allow: /', block,
     // параметры калькуляторов и рекламных меток не создают новых страниц
     'Clean-param: d /chislo-sudby',
+    'Clean-param: d&m&n /god-2027',
+    'Clean-param: d&m&n /kz/god-2027',
+    'Clean-param: d&m&n /en/god-2027',
     'Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&gclid&fbclid',
     '',
     `Sitemap: ${SITE_URL}/sitemap.xml`, '',

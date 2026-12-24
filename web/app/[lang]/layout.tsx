@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { Unbounded, Golos_Text, Noto_Sans_Symbols } from 'next/font/google'
 import localFont from 'next/font/local'
 import { LANGS, isLang, getDict } from '@/i18n'
-import { buildMetadata, ldOrganization, ldWebSite, SITE_URL } from '@/lib/seo'
+import { buildMetadata, ldOrganization, ldWebSite, INSTAGRAM_URL, SITE_URL } from '@/lib/seo'
 import JsonLd from '@/components/JsonLd'
 import '../globals.css'
 
@@ -44,7 +44,7 @@ export default async function RootLayout({ children, params }: { children: React
   return (
     <html lang={lang} className={`${text.variable} ${glyphs.variable}`} style={{ '--f-display': `${displayKz.style.fontFamily}, ${display.style.fontFamily}` } as React.CSSProperties}>
       <body>
-        <JsonLd data={[ldOrganization([], '/icon.png'), ldWebSite(lang)]} />
+        <JsonLd data={[ldOrganization([INSTAGRAM_URL], '/icon.png'), ldWebSite(lang)]} />
         {children}
       </body>
     </html>

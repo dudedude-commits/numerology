@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { absUrl, pathFor, LIVE_LANGS, DEFAULT_LANG, type Lang } from '@/lib/seo'
 import { allEntries, CATEGORIES, ROOT, REF_LANGS } from '@/lib/znachenie'
+import { GOD_PATH } from '@/lib/god'
 import { TOPICS } from '@/lib/topics'
 
 /**
@@ -17,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const items: Item[] = [
     { path: '/', priority: 1, freq: 'daily' },
     ref({ path: '/chislo-sudby', priority: 0.9, freq: 'monthly' }),
+    { path: GOD_PATH, priority: 0.9, freq: 'monthly' },
     { path: '/tarot', priority: 0.9, freq: 'daily' },
     { path: '/primer', priority: 0.6, freq: 'monthly' },
     { path: '/oferta', priority: 0.2, freq: 'yearly' },

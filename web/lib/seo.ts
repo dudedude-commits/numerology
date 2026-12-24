@@ -8,7 +8,9 @@ import type { Metadata } from 'next'
 export type Lang = 'ru' | 'kk' | 'en'
 export const LANGS: readonly Lang[] = ['ru', 'kk', 'en']
 export const DEFAULT_LANG: Lang = 'ru'
-export const SITE_NAME = 'Зеркало'
+export const SITE_NAME = 'Зеркало неба'
+/** Официальные аккаунты: для schema.org sameAs и ссылки в подвале */
+export const INSTAGRAM_URL = 'https://www.instagram.com/zerkaloneba/'
 /** Авторская методика сайта (решение Андрея, 12.12.2026) */
 export const METHOD_NAME = 'Метод Speculum Caeli — зеркало неба и чисел'
 export const METHOD_NOTE = 'Расчёты делает собственный движок «Зеркала» (астрономия по VSOP87 и ELP, нумерология по классическим школам), толкования написаны редакцией по первоисточникам и проверяются вручную.'
@@ -19,9 +21,10 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3
  */
 export const LIVE_LANGS: readonly Lang[] = (process.env.NEXT_PUBLIC_LIVE_LANGS || 'ru,kk,en').split(',').map((s) => s.trim()).filter((s): s is Lang => (LANGS as readonly string[]).includes(s))
 
+const DEFAULT_OG = '/opengraph-image.jpg'
 const PREFIX: Record<Lang, string> = { ru: '', kk: '/kz', en: '/en' }
 const OG_LOCALE: Record<Lang, string> = { ru: 'ru_RU', kk: 'kk_KZ', en: 'en_US' }
-const SITE_NAME_BY_LANG: Record<Lang, string> = { ru: 'Зеркало', kk: 'Айна', en: 'Mirror' }
+const SITE_NAME_BY_LANG: Record<Lang, string> = { ru: 'Зеркало неба', kk: 'Айна', en: 'Mirror' }
 
 /** Путь страницы на нужном языке: pathFor('kk', '/tarot') → '/kz/tarot', pathFor('ru', '/') → '/'. */
 export function pathFor(lang: Lang, path: string): string {
@@ -47,7 +50,7 @@ export interface SeoInput {
   path: string
   title: string
   description: string
-  /** Путь или абсолютный адрес картинки 1200×630; без него берётся opengraph-image сегмента */
+  /** Путь или абсолютный адрес картинки 1200×630; без него — opengraph-image сегмента, а если его нет, общая DEFAULT_OG */
   ogImage?: string
   /** false → noindex, follow (страница доступна людям, но не просится в индекс) */
   index?: boolean
@@ -58,7 +61,10 @@ export interface SeoInput {
 /** Полные метаданные страницы: title, description, canonical, hreflang, Open Graph, Twitter, robots. */
 export function buildMetadata({ lang = DEFAULT_LANG, path, title, description, ogImage, index = true, langs = LIVE_LANGS, type = 'website' }: SeoInput): Metadata {
   const url = absUrl(pathFor(lang, path))
-  const images = ogImage ? [{ url: ogImage.startsWith('http') ? ogImage : absUrl(ogImage), width: 1200, height: 630, alt: title }] : undefined
+  // Корневой app/opengraph-image.jpg на страницы внутри [lang] не распространяется, поэтому картинку указываем явно:
+  // без неё ссылка в WhatsApp и Telegram приходит голой. Файл opengraph-image сегмента сильнее этой настройки.
+  const img = ogImage ?? DEFAULT_OG
+  const images = [{ url: img.startsWith('http') ? img : absUrl(img), width: 1200, height: 630, alt: title }]
   return {
     metadataBase: new URL(SITE_URL),
     title,
@@ -68,9 +74,9 @@ export function buildMetadata({ lang = DEFAULT_LANG, path, title, description, o
     openGraph: {
       type, url, title, description, siteName: SITE_NAME_BY_LANG[lang], locale: OG_LOCALE[lang],
       alternateLocale: langs.filter((l) => l !== lang).map((l) => OG_LOCALE[l]),
-      ...(images ? { images } : {}),
+      images,
     },
-    twitter: { card: 'summary_large_image', title, description, ...(images ? { images: images.map((i) => i.url) } : {}) },
+    twitter: { card: 'summary_large_image', title, description, images: images.map((i) => i.url) },
     robots: index ? { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } : { index: false, follow: true },
   }
 }

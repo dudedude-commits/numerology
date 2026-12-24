@@ -43,7 +43,7 @@ export function buildDay(iso) {
     { ...common, type: 'dayCover', number: n, numberTitle, cardName: c.name, cardImg: fileUrl(img), page: '1/4', swipe: true },
     { ...common, type: 'number', number: n, numberTitle, calc, numberText, numberMore: v?.more ?? (keywords ? `Ключевые слова числа ${n}: ${keywords}.` : ''), page: '2/4', swipe: true, warm: .6 },
     { ...common, type: 'card', cardName: c.name, cardImg: fileUrl(img), keywords: c.keywords, essence: c.essence, advice: c.advice, page: '3/4', swipe: true, warm: .4 },
-    { ...common, type: 'closing', question: c.question, affirmation: c.affirmation, disclaimer: 'Для самоанализа и вдохновения. Не предсказание и не замена совету врача, юриста или финансиста.', page: '4/4', warm: 1.2 },
+    { ...common, type: 'closing', question: c.question, affirmation: c.affirmation, disclaimer: 'Развлекательный контент, без научного подтверждения. Не предсказание и не замена совету врача, юриста или финансиста.', page: '4/4', warm: 1.2 },
   ]
   const caption = [
     `${day}, ${weekday}. Число дня — ${n}, карта дня — «${c.name}».`,
@@ -58,7 +58,7 @@ export function buildDay(iso) {
     '',
     'Это общее число для всех. Личное число дня и свою карту считаем по вашей дате рождения на zerkaloneba.com (ссылка в шапке профиля).',
     '',
-    'Для самоанализа и вдохновения, не предсказание.',
+    'Развлекательный контент, без научного подтверждения. Для самоанализа, не предсказание.',
     '',
     `#числодня #картадня #нумерология #таро ${c.arcana === 'major' ? '#старшиеарканы' : '#таросовет'} #зеркалонеба #нумерологияказахстан`,
   ].join('\n')

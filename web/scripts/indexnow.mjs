@@ -1,9 +1,12 @@
 // Сообщить Яндексу и Bing о новых/изменённых страницах (IndexNow) после выкладки.
-// Запуск: NEXT_PUBLIC_SITE_URL=https://домен INDEXNOW_KEY=ключ node scripts/indexnow.mjs [адрес ...]
+// Запуск: NEXT_PUBLIC_SITE_URL=https://домен node scripts/indexnow.mjs [адрес ...]
 // Без адресов берёт все адреса из sitemap.xml живого сайта. Лимит протокола — 10 000 адресов за запрос.
 const site = (process.env.NEXT_PUBLIC_SITE_URL || '').replace(/\/+$/, '')
-const key = process.env.INDEXNOW_KEY
-if (!site || !key) { console.error('Нужны NEXT_PUBLIC_SITE_URL и INDEXNOW_KEY'); process.exit(1) }
+if (!site) { console.error('Нужен NEXT_PUBLIC_SITE_URL'); process.exit(1) }
+// Ключ открытый: берём тот, что отдаёт сам сайт, тогда он всегда совпадает с keyLocation
+const keyRes = await fetch(`${site}/indexnow.txt`)
+const key = (await keyRes.text()).trim()
+if (!keyRes.ok || !/^[a-zA-Z0-9-]{8,128}$/.test(key)) { console.error(`${site}/indexnow.txt не отдаёт ключ (${keyRes.status})`); process.exit(1) }
 
 let urls = process.argv.slice(2)
 if (!urls.length) {

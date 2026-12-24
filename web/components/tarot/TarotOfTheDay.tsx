@@ -113,7 +113,7 @@ export default function TarotOfTheDay({ draw, initialBirthDate, title, deck = '1
   async function share() {
     if (!data) return
     const c = data.card.text
-    const text = t.shareText(c.name, c.essence, c.advice, c.affirmation)
+    const text = `${t.shareText(c.name, c.essence, c.advice, c.affirmation)}\n\n${window.location.origin}${window.location.pathname}`
     try {
       if (navigator.share) await navigator.share({ title: t.shareTitle(c.name), text })
       else { await navigator.clipboard.writeText(text); setCopied(true); later(() => setCopied(false), 2200) }

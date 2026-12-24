@@ -24,7 +24,9 @@
 .card small { display: block; color: var(--mist); margin-top: var(--s2); font-size: 0.9rem; }
 .form { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: end; margin: 0 0 var(--s6); }
 .form label { display: grid; gap: var(--s2); color: var(--mist); font-size: 0.95rem; }
-.form input { font: inherit; color: var(--pale); background: rgba(21, 13, 28, 0.7); border: 1px solid var(--line-2); border-radius: 12px; padding: 0.7rem 1rem; color-scheme: dark; }
+.form input, .form select { font: inherit; color: var(--pale); background: rgba(21, 13, 28, 0.7); border: 1px solid var(--line-2); border-radius: 12px; padding: 0.7rem 1rem; color-scheme: dark; }
+.shareH { font-family: var(--f-display), sans-serif; font-weight: 300; letter-spacing: -0.02em; font-size: 1.35rem; margin: 0 0 var(--s3); }
+.form select option { background: #150d1c; color: var(--pale); }
 .result { margin: 0 0 var(--s6); }
 .big { font-family: var(--f-display), sans-serif; font-weight: 200; font-size: clamp(4rem, 12vw, 7rem); line-height: 1; color: var(--star); margin: 0 0 var(--s3); }
 .trace { color: var(--mist-2); font-size: 0.95rem; }
